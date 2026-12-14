@@ -68,6 +68,12 @@
   <div id="harita-ust">
     <div id="baglam" class="cam hap"></div>
     <div class="katman-sarmal">
+      <button id="gecmis-ac" class="cam hap dugme-hap" type="button" aria-expanded="false" title="Geçmişteki bir günde modelin gerçekten ne dediğini oynatın">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg>Geçmişi oynat
+      </button>
+      <div id="gecmis-menu" class="cam acilir" hidden></div>
+    </div>
+    <div class="katman-sarmal">
       <button id="deneme-ac" class="cam hap dugme-hap" type="button" aria-expanded="false" title="Tahmin değerlerini elle değiştirip kararları deneyin">
         <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Deneme
       </button>
@@ -87,6 +93,8 @@
     </div>
   </div>
 
+  <section id="zaman-seridi" class="cam" hidden aria-label="Geçmiş oynatma zaman şeridi"></section>
+  <div id="gecmis-serit" hidden><span id="gecmis-yazi"></span><button id="gecmis-karne" type="button">Gerçekte ne ölçüldü?</button><button id="gecmis-don" type="button">Bugüne dön</button></div>
   <div id="deneme-serit" hidden><b>DENEME MODU</b> · değerler elle girildi, model tahmini değil<button type="button" data-deneme-don>Model tahminine dön</button></div>
 
   <section id="cizelge" class="cam" aria-label="Gün içi saat seçimi"></section>

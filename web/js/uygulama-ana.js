@@ -10,6 +10,8 @@ import { cizelgeKur } from './uygulama-cizelge.js';
 import { ciplerKur } from './uygulama-cipler.js';
 import { sahneKur, RENK } from './uygulama-sahne.js';
 import { denemeBaslat, denemeGunleri, denemeMenuHtml, denemeGuncelle, ciktiYaz } from './uygulama-deneme.js';
+import { geriTestYukle, gecmisUfuklar, eylemPaketiHtml, gecmisMenuHtml, seritMetni, varsayilanEsikler, GECMIS_ILK, GECMIS_SON,
+  surecOlaylari, surecHtml, zamanSeridiHtml, gunEkle, OYNAT_GUN, OYNAT_PLAN_MS, OYNAT_OLCUM_MS } from './uygulama-eylem.js';
 
 const MAKET_BEKLEME_MS = 90000;
 const MAKET_YOKLAMA_MS = 100;
@@ -49,7 +51,7 @@ async function baslat() {
   const ham = await veriYukle();
   const q = new URLSearchParams(location.search);
   const sayiParam = (ad, min, max, vars) => { const n = Number(q.get(ad)); return q.has(ad) && Number.isInteger(n) && n >= min && n <= max ? n : vars; };
-  const modelGunleri = gunListesi(ham.tahmin);
+  let modelGunleri = gunListesi(ham.tahmin);   // geçmişi oynatırken o günün tahminiyle yeniden kurulur
   let gunler = modelGunleri;   // deneme modunda elle girilen değerlerle türetilir
   const isler = ornekIsler(ham.adliYollar, ham.hassas);
   const v = {
@@ -60,7 +62,7 @@ async function baslat() {
   const d = {
     sekme: SEKMELER[q.get('sekme')] ? q.get('sekme') : 'ozet',
     gun: sayiParam('gun', 0, 2, 0), saat: sayiParam('saat', 0, 23, varsayilanSaat),
-    seciliIs: null, vurguIs: null, deneme: null, katmanHassas: q.get('katman') === '1', kanit: sayiParam('kanit', 0, KANIT_GRAFIKLERI.length - 1, 0),
+    seciliIs: null, vurguIs: null, deneme: null, gecmis: null, karne: false, oynat: null, esikler: varsayilanEsikler(), katmanHassas: q.get('katman') === '1', kanit: sayiParam('kanit', 0, KANIT_GRAFIKLERI.length - 1, 0),
   };
   const asistan = asistanKur(() => ({ gunler: gunOzeti(gunler), ...baglamOlustur(v) }));
   const sohbet = { mesajlar: [], yaziyor: false, taslak: '', servisVar: false };
@@ -108,7 +110,10 @@ async function baslat() {
     let html;
     if (d.sekme === 'ozet') {
       const sablon = brifingMetni(gunler, isler, v.degerler);
-      html = ozetHtml(v, d, asistanMetni(`brifing|${isler.map((is) => `${is.gun}${is.saat}`).join('')}`, null, null, sablon));
+      html = ozetHtml(v, d, asistanMetni(`brifing|${d.gecmis ?? ''}|${isler.map((is) => `${is.gun}${is.saat}`).join('')}`, null, null, sablon));
+      const surec = d.gecmis ? surecHtml(surecOlaylari(geriTest, d.oynat?.bas ?? d.gecmis, d.gecmis, d.karne, d.esikler, v.esik), d.oynat?.calisiyor) : '';
+      const paket = eylemPaketiHtml(v, d, geriTest, surec);
+      html = html.includes('<section class="asistan') ? html.replace('<section class="asistan', `${paket}<section class="asistan`) : html + paket;
     } else if (d.sekme === 'harita') {
       const i = isler.findIndex((is) => is.no === d.seciliIs);
       if (i >= 0) {
@@ -143,7 +148,9 @@ async function baslat() {
       const u = s.ist.rol === 'ana' ? gunler[d.gun] : s.ist.ufuklar[d.gun];
       sahne3b.istasyonRengi(s, u.alarm_verildi ? RENK.yuksek : RENK[u.risk_seviyesi] || RENK.orta);
     }
-    sahne3b.atmosferAyarla((gunler[d.gun].tahmin_pm10 - ATMOSFER_TEMIZ_PM) / ATMOSFER_ARALIK_PM);
+    /* geçmiş oynatılırken ölçüm açıldıysa şehrin pusu tahmini değil gerçekte ölçüleni gösterir */
+    const gs = gunler[d.gun], pmSahne = d.gecmis && d.karne && gs.gercek_pm10 != null ? gs.gercek_pm10 : gs.tahmin_pm10;
+    sahne3b.atmosferAyarla((pmSahne - ATMOSFER_TEMIZ_PM) / ATMOSFER_ARALIK_PM);
     cipler.guncelle(v, d);
   }
 
@@ -162,6 +169,7 @@ async function baslat() {
     document.body.classList.toggle('sekme-asistan', d.sekme === 'asistan');
     document.querySelectorAll('#ray [data-sekme]').forEach((b) => b.classList.toggle('etkin', b.dataset.sekme === d.sekme));
     if (panelDe) panelCiz();
+    zamanSeridiCiz();
     cizelge.ciz(v, d);
     baglamCiz();
     sahneyiGuncelle();
@@ -220,6 +228,115 @@ async function baslat() {
     if (!e.target.closest('[data-deneme-don]')) return;
     denemeUygula(null);
     if (!denemeMenu.hidden) denemeMenuCiz();
+  });
+
+  /* ---------- Geçmişi oynat + eylem paketi ---------- */
+  let geriTest = null;
+  const tahminAsil = { karar: ham.tahmin.karar_zamani, ufuklar: ham.tahmin.istasyonlar.map((i) => i.ufuklar) };
+  const olcumAsil = ham.guncel.istasyonlar.map((i) => ({ PM10: i.olcumler.PM10, zaman: i.olcum_zamani }));
+  geriTestYukle().then((g) => { geriTest = g; if (d.sekme === 'ozet') panelCiz(); }).catch(() => {});
+  const gecmisMenu = el('gecmis-menu');
+  const gecmisMenuCiz = () => { gecmisMenu.innerHTML = gecmisMenuHtml(d.gecmis); };
+  async function gecmisUygula(tarih, oynatmadan = false) {
+    if (!oynatmadan) oynatDurdur(true);
+    if (tarih && (tarih < GECMIS_ILK || tarih > GECMIS_SON)) { uyar(`Geçmiş ${GECMIS_ILK} ile ${GECMIS_SON} arasında oynatılabilir.`); return; }
+    if (tarih) {
+      geriTest = await geriTestYukle();
+      if (gecmisUfuklar(geriTest, tarih, 'ana', v.alarmEsigi).length !== 3) { uyar(`${tarih} için geri test kaydı yok.`); return; }
+      ham.tahmin.istasyonlar.forEach((ist, i) => {
+        const u = gecmisUfuklar(geriTest, tarih, ist.rol, v.alarmEsigi);
+        ist.ufuklar = u.length === 3 ? u : tahminAsil.ufuklar[i];
+      });
+      ham.tahmin.karar_zamani = `${tarih}T16:00:00+03:00`;
+      ham.guncel.istasyonlar.forEach((g) => {
+        const u = ham.tahmin.istasyonlar.find((i) => i.rol === g.rol)?.ufuklar[0];
+        if (u?.son24s != null) { g.olcumler.PM10 = u.son24s; g.olcum_zamani = `${tarih}T16:00:00`; }
+      });
+    } else {
+      ham.tahmin.istasyonlar.forEach((ist, i) => { ist.ufuklar = tahminAsil.ufuklar[i]; });
+      ham.tahmin.karar_zamani = tahminAsil.karar;
+      ham.guncel.istasyonlar.forEach((g, i) => { g.olcumler.PM10 = olcumAsil[i].PM10; g.olcum_zamani = olcumAsil[i].zaman; });
+    }
+    d.gecmis = tarih; d.karne = false; d.gun = 0; d.deneme = null;
+    modelGunleri = gunListesi(ham.tahmin);
+    gunler = modelGunleri; v.gunler = gunler; v.deneme = false;
+    isler.forEach((is) => Object.assign(is, { gun: is.ilkGun, saat: is.ilkSaat, karar: null }));
+    document.body.classList.remove('deneme'); el('deneme-serit').hidden = true;
+    document.body.classList.toggle('gecmis', Boolean(tarih));
+    el('gecmis-serit').hidden = !tarih;
+    if (tarih) el('gecmis-yazi').innerHTML = seritMetni(tarih);
+    el('gecmis-karne').textContent = 'Gerçekte ne ölçüldü?';
+    if (!gecmisMenu.hidden) gecmisMenuCiz();
+    if (d.sekme !== 'ozet') d.sekme = 'ozet';
+    guncelle();
+  }
+  /* ---------- Canlı oynatma: her adım ya bir 16:00 kararı ya da ertesi günün ölçümü ---------- */
+  const seritKutu = el('zaman-seridi');
+  function zamanSeridiCiz() {
+    seritKutu.hidden = !(d.gecmis && geriTest);
+    document.body.classList.toggle('zaman-seridi-acik', !seritKutu.hidden);
+    if (!seritKutu.hidden) seritKutu.innerHTML = zamanSeridiHtml(geriTest, d.oynat?.bas ?? d.gecmis, d.gecmis, d.karne, v.esik, d.oynat?.calisiyor);
+  }
+  const ADIM_SAYISI = OYNAT_GUN * 2;
+  async function adimaGit(adim) {
+    const o = d.oynat;
+    o.adim = Math.max(0, Math.min(ADIM_SAYISI - 1, adim));
+    const tarih = gunEkle(o.bas, Math.floor(o.adim / 2));
+    if (d.gecmis !== tarih) await gecmisUygula(tarih, true);
+    karneAc(o.adim % 2 === 1);
+  }
+  function oynatDurdur(sifirla = false) {
+    clearTimeout(oynatDurdur.z);
+    if (d.oynat) d.oynat.calisiyor = false;
+    if (sifirla) d.oynat = null;
+  }
+  function oynatSonraki() {
+    const o = d.oynat;
+    if (!o?.calisiyor) return;
+    if (o.adim >= ADIM_SAYISI - 1) { oynatDurdur(); zamanSeridiCiz(); panelCiz(); return; }
+    oynatDurdur.z = setTimeout(async () => { if (!o.calisiyor) return; await adimaGit(o.adim + 1); oynatSonraki(); }, o.adim % 2 ? OYNAT_OLCUM_MS : OYNAT_PLAN_MS);
+  }
+  async function oynatBaslat() {
+    if (!d.gecmis) return;
+    if (!d.oynat || d.oynat.adim >= ADIM_SAYISI - 1) { d.oynat = { bas: d.gecmis, adim: 0, calisiyor: true }; await adimaGit(0); }
+    else d.oynat.calisiyor = true;
+    zamanSeridiCiz(); panelCiz();
+    oynatSonraki();
+  }
+  seritKutu.addEventListener('click', async (e) => {
+    const b = e.target.closest('button');
+    if (!b || !d.gecmis) return;
+    if (b.id === 'zs-oynat') { if (d.oynat?.calisiyor) { oynatDurdur(); zamanSeridiCiz(); panelCiz(); } else oynatBaslat(); return; }
+    oynatDurdur();
+    if (!d.oynat) d.oynat = { bas: d.gecmis, adim: d.karne ? 1 : 0, calisiyor: false };
+    await adimaGit(d.oynat.adim + (b.id === 'zs-ileri' ? 1 : -1));
+  });
+
+  function karneAc(ac = !d.karne) {
+    d.karne = ac;
+    el('gecmis-karne').textContent = ac ? 'Sonucu gizle' : 'Gerçekte ne ölçüldü?';
+    if (d.sekme !== 'ozet') d.sekme = 'ozet';
+    guncelle();
+  }
+  el('gecmis-ac').addEventListener('click', () => { if (gecmisMenu.hidden) gecmisMenuCiz(); });
+  gecmisMenu.addEventListener('click', (e) => {
+    const h = e.target.closest('[data-gecmis],[data-gecmis-don]');
+    if (!h) return;
+    gecmisMenu.hidden = true;
+    gecmisUygula(h.dataset.gecmis ?? null);
+  });
+  gecmisMenu.addEventListener('change', (e) => { if (e.target.dataset.gecmisTarih != null && e.target.value) { gecmisMenu.hidden = true; gecmisUygula(e.target.value); } });
+  el('gecmis-karne').addEventListener('click', () => karneAc());
+  el('gecmis-don').addEventListener('click', () => gecmisUygula(null));
+  icerik.addEventListener('input', (e) => {
+    const k = e.target.dataset.esik;
+    if (!k) return;
+    d.esikler[k] = Number(e.target.value) / YUZDE;
+    const y = icerik.scrollTop; panelCiz(); icerik.scrollTop = y;
+  });
+  icerik.addEventListener('click', (e) => {
+    if (e.target.closest('[data-karne]')) karneAc(true);
+    else if (e.target.closest('[data-eylem-harita]')) { d.katmanHassas = true; el('katman-hassas').checked = true; guncelle(false); }
   });
 
   /* Panel içi olaylar (tek dinleyici) */
@@ -285,6 +402,7 @@ async function baslat() {
   acKapa(el('kunye-ac'), el('kunye'));
   acKapa(el('katman-ac'), el('katman-menu'));
   acKapa(el('deneme-ac'), denemeMenu);
+  acKapa(el('gecmis-ac'), gecmisMenu);
   el('katman-hassas').checked = d.katmanHassas;
   el('katman-hassas').addEventListener('change', (e) => { d.katmanHassas = e.target.checked; guncelle(false); });
   if (q.get('panel') === '0') document.body.classList.add('panel-kapali');
@@ -299,6 +417,8 @@ async function baslat() {
     denemeUygula(yeni);
   }
   if (q.get('menu') === 'deneme') { denemeMenuCiz(); denemeMenu.hidden = false; }
+  /* ?tarih=2026-11-25: geçmişi oynat · &karne=1: gerçekte ölçüleni de göster */
+  if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('tarih') ?? '')) { await gecmisUygula(q.get('tarih')); if (q.get('karne') === '1') karneAc(true); if (q.get('oynat') === '1') oynatBaslat(); }
 
   guncelle();
 
