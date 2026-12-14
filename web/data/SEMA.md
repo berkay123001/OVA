@@ -344,7 +344,7 @@ Her iki istasyon, 3 ufuk (`d+1`, `d+2`, `d+3`) ve iki protokol (`16:00_karar`, `
         "wind_speed_10m_ort": 3.4,
         "surface_pressure_ort": 888.2,
         "precipitation_toplam": 0.0,
-        "tahmin_kaynagi": "open_meteo_previous_runs_day1"
+        "tahmin_kaynagi": "open_meteo_previous_runs_day2"
       }
     },
     "model_cikti": {
