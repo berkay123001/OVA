@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OVA – Erzincan 3B maket</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #cfd8df; }
+    #sahne { position: fixed; inset: 0; }
+    #kunye { position: fixed; left: 16px; bottom: 14px; font: 11px/1.45 'IBM Plex Mono', ui-monospace, monospace;
+             color: #1f2a2a; background: rgba(243, 238, 226, 0.86); padding: 7px 10px; max-width: 680px; }
+    #kunye b { font-weight: 600; }
+    #yukleniyor { position: fixed; inset: 0; display: grid; place-items: center; font: 13px 'IBM Plex Mono', monospace;
+                  color: #1f2a2a; background: #f3eee2; letter-spacing: 0.08em; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="sahne"></div>
+  <div id="yukleniyor">ERZİNCAN MAKETİ KURULUYOR…</div>
+  <div id="kunye">
+    <b>GERÇEK</b> arazi yüksekliği, arazi örtüsü, bina tabanları, yol, demiryolu, pist, akarsu, park ve mezarlık sınırları ·
+    <b>TEMSİLİ</b> kat sayısı, çatı, cephe, tarla parselleri ve ekin, kar sınırı, ağaçların yeri ve türü<br>
+    Arazi: AWS Terrarium · Örtü: ESA WorldCover 2021 · Bina: Microsoft (ODbL) · © OpenStreetMap katkıcıları (ODbL) · Uydu görüntüsü kullanılmadı
+  </div>
+  <script type="module" src="js/maket.js"></script>
+</body>
+</html>
