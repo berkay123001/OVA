@@ -1,0 +1,276 @@
+{
+"kaynak": "OpenStreetMap (place=suburb/quarter, Overpass, 2026-12-14) · ODbL",
+"not": "Mahalle merkez noktası; sınır değil.",
+"yerler": [
+{
+"ad": "Buğdaylı",
+"dogu": 4137.4,
+"kuzey": 810.2
+},
+{
+"ad": "Çukurkuyu",
+"dogu": -5186.4,
+"kuzey": 3882.9
+},
+{
+"ad": "Hoca Ahmet Yesevi",
+"dogu": -6180.0,
+"kuzey": 3441.3
+},
+{
+"ad": "Hamidiye",
+"dogu": -3167.8,
+"kuzey": 1737.2
+},
+{
+"ad": "Demirkent",
+"dogu": -2429.7,
+"kuzey": 2945.8
+},
+{
+"ad": "Ulalar",
+"dogu": -4156.1,
+"kuzey": 1090.9
+},
+{
+"ad": "Aziz Baba",
+"dogu": -3148.9,
+"kuzey": -1327.1
+},
+{
+"ad": "Üçkonak",
+"dogu": -3483.8,
+"kuzey": -1734.9
+},
+{
+"ad": "Cemal Gürsel",
+"dogu": -4484.3,
+"kuzey": -2819.8
+},
+{
+"ad": "Munzur",
+"dogu": 3679.6,
+"kuzey": 1060.5
+},
+{
+"ad": "Gazi",
+"dogu": 2688.6,
+"kuzey": 1184.7
+},
+{
+"ad": "Yenidoğan",
+"dogu": 2618.9,
+"kuzey": 557.0
+},
+{
+"ad": "Ersevenler",
+"dogu": 1166.1,
+"kuzey": -1121.9
+},
+{
+"ad": "Barış",
+"dogu": 1946.7,
+"kuzey": -1558.0
+},
+{
+"ad": "Bayrak",
+"dogu": 3310.8,
+"kuzey": -3300.8
+},
+{
+"ad": "Sancak",
+"dogu": 3718.7,
+"kuzey": -3337.8
+},
+{
+"ad": "Şehit Cengiz Topel",
+"dogu": 2465.7,
+"kuzey": -1852.4
+},
+{
+"ad": "Mengüceli",
+"dogu": 2316.4,
+"kuzey": -275.9
+},
+{
+"ad": "Yunus Emre",
+"dogu": 1506.0,
+"kuzey": 1105.6
+},
+{
+"ad": "Başbağlar",
+"dogu": 639.4,
+"kuzey": 1630.1
+},
+{
+"ad": "Akşemsettin",
+"dogu": 1356.3,
+"kuzey": 737.2
+},
+{
+"ad": "Fatih",
+"dogu": 1360.2,
+"kuzey": 390.2
+},
+{
+"ad": "İzzetpaşa",
+"dogu": 1145.0,
+"kuzey": -366.6
+},
+{
+"ad": "Barbaros",
+"dogu": 636.3,
+"kuzey": 1002.8
+},
+{
+"ad": "Mimar Sinan",
+"dogu": -2256.7,
+"kuzey": 43.4
+},
+{
+"ad": "Ergenekon",
+"dogu": -2498.9,
+"kuzey": 1423.7
+},
+{
+"ad": "Yavuz Selim",
+"dogu": -2079.8,
+"kuzey": 1259.0
+},
+{
+"ad": "Bahçelievler",
+"dogu": -1746.3,
+"kuzey": 757.3
+},
+{
+"ad": "Halitpaşa",
+"dogu": -1487.7,
+"kuzey": 204.9
+},
+{
+"ad": "Taksim",
+"dogu": -808.3,
+"kuzey": -627.1
+},
+{
+"ad": "Çarşı",
+"dogu": -282.0,
+"kuzey": -585.0
+},
+{
+"ad": "Gülabibey",
+"dogu": -195.1,
+"kuzey": -291.3
+},
+{
+"ad": "Karaağaç",
+"dogu": -42.9,
+"kuzey": 117.6
+},
+{
+"ad": "Atatürk",
+"dogu": 141.3,
+"kuzey": 539.8
+},
+{
+"ad": "Cumhuriyet",
+"dogu": 48.3,
+"kuzey": 1238.6
+},
+{
+"ad": "Kazım Karabekir",
+"dogu": -397.5,
+"kuzey": 2097.8
+},
+{
+"ad": "Arslanlı",
+"dogu": -934.7,
+"kuzey": 1713.5
+},
+{
+"ad": "Yenimahalle",
+"dogu": -398.3,
+"kuzey": 1614.6
+},
+{
+"ad": "İnönü",
+"dogu": -762.5,
+"kuzey": 692.8
+},
+{
+"ad": "Kızılay",
+"dogu": -834.1,
+"kuzey": 166.2
+},
+{
+"ad": "Hocabey",
+"dogu": -916.4,
+"kuzey": -215.7
+},
+{
+"ad": "Kurutilek",
+"dogu": -151.9,
+"kuzey": 3316.8
+},
+{
+"ad": "Menderes",
+"dogu": -1888.9,
+"kuzey": 2380.2
+},
+{
+"ad": "Demetevler",
+"dogu": 2133.1,
+"kuzey": 755.5
+},
+{
+"ad": "Osmanlı",
+"dogu": -2627.4,
+"kuzey": 2063.9
+},
+{
+"ad": "Kavakyolu",
+"dogu": -3157.4,
+"kuzey": 3669.9
+},
+{
+"ad": "Paşa",
+"dogu": -3343.0,
+"kuzey": 2892.4
+},
+{
+"ad": "Gölcük",
+"dogu": -3599.1,
+"kuzey": 1444.1
+},
+{
+"ad": "Özgürlük",
+"dogu": -3592.9,
+"kuzey": 865.3
+},
+{
+"ad": "Mustafa Kemal Paşa",
+"dogu": -3197.0,
+"kuzey": 124.9
+},
+{
+"ad": "Sarıgöl",
+"dogu": -4757.0,
+"kuzey": 3377.3
+},
+{
+"ad": "Bozyazı",
+"dogu": -5792.7,
+"kuzey": 3373.6
+},
+{
+"ad": "Yoğurtlu",
+"dogu": 3406.8,
+"kuzey": -3357.7
+},
+{
+"ad": "Geçit",
+"dogu": 2609.3,
+"kuzey": 1180.4
+}
+]
+}

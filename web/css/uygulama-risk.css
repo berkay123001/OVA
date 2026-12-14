@@ -8,3 +8,5 @@
 .risk-lejant { margin-top: 8px; }
 #panel-icerik.sabit > * { animation: none; }   /* aynı sekmede yeniden çizimde içerik zıplamasın */
 .cip.okul-cip .sira { border-radius: 50%; background: #4b3f8f; }
+.zs-gun[data-zs-adim] { cursor: pointer; }
+.zs-gun[data-zs-adim]:hover { outline: 1.5px solid var(--vurgu, #3e7c6b); outline-offset: -1.5px; }
