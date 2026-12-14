@@ -128,7 +128,14 @@ async function baslat() {
     } else if (d.sekme === 'plan') html = planHtml(v);
     else if (d.sekme === 'asistan') { sohbet.taslak = icerik.querySelector('[data-sohbet-formu] input')?.value ?? sohbet.taslak; sohbet.servisVar = asistan.durum.servisVar; html = sohbetHtml(sohbet); }
     else html = kanitHtml(v, d.kanit, { geriTest, tarih: d.gecmis ?? ham.tahmin.karar_tarihi });   // seçili güne göre o an çizilir
+    // aynı sekmede yeniden çizim: içerik değişmediyse dokunma, değiştiyse kaydırma yeri korunur ve giriş animasyonu oynamaz (panel zıplamasın)
+    const ayniSekme = icerik.dataset.sekme === d.sekme;
+    if (ayniSekme && html === icerik.dataset.sonHtml) return;
+    const y = icerik.scrollTop;
+    icerik.classList.toggle('sabit', ayniSekme);
     icerik.innerHTML = html;
+    icerik.dataset.sonHtml = html; icerik.dataset.sekme = d.sekme;
+    if (ayniSekme) icerik.scrollTop = y;
   }
 
   /* ---------- Tüm görünümü güncelle ---------- */

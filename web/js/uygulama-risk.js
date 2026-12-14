@@ -10,6 +10,7 @@ import { json, sayi } from './uygulama-veri.js';
 
 const K = Math.PI / 180 * 6371008.8;
 const BOLGE_SAYISI = 3;
+const OKUL_ETIKET = 3, SINIR = 50, SIS_BOY_M = 600, SIS_YUKSEKLIK_M = 35;
 const CIP_YUKSEKLIK_M = 6;
 const kac = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -42,6 +43,15 @@ function ortu(R, yuk) {
   return { m, U };
 }
 
+/* Yumuşak sis bulutu dokusu (bir kez çizilir) */
+function sisDokusu() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+  r.addColorStop(0, 'rgba(255,255,255,0.9)'); r.addColorStop(0.45, 'rgba(255,255,255,0.45)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
 export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, sahne3b }) {
   const [binalar, yollar, hava] = await Promise.all([json('data/maket/binalar.json'), json('data/yollar.geojson'), json('data/hava_saatlik.json')]);
   const koken = meta.koken, k0 = Math.cos(koken[1] * Math.PI / 180);
@@ -51,6 +61,39 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
   const O = ortu(R, maket.yuk);
   maket.sahne.add(O.m);
   const blh = new Map(hava.saatler.map((x) => [x.t, x.boundary_layer_height]));
+
+  /* Okul bölgelerinde sis (ÖRNEK): göreli değeri sınırı aşan okulun üstünde bulut; en kirli üçüne etiket */
+  const okullar = hassas.filter((y) => y.tur === 'okul' || y.tur === 'anaokulu');
+  const sisDoku = sisDokusu();
+  const sisler = okullar.map((o) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sisDoku, color: '#8f7f6c', transparent: true, opacity: 0, depthWrite: false, fog: false }));
+    sp.position.copy(sahne3b.yerel(o.dogu, o.kuzey)); sp.position.y += SIS_YUKSEKLIK_M;
+    sp.scale.set(SIS_BOY_M, SIS_BOY_M * 0.55, 1); sp.renderOrder = 9; sp.visible = false;
+    maket.sahne.add(sp);
+    return { o, sp };
+  });
+  const okulCipleri = Array.from({ length: OKUL_ETIKET }, () => {
+    const el = document.createElement('div');
+    el.className = 'cip bolge-cip okul-cip asim';
+    kok.appendChild(el);
+    return { el, nokta: null };
+  });
+  function sisGuncelle(goster) {
+    const degerli = sisler.map((x) => ({ ...x, deger: goster ? R.noktaDegeri(x.o.dogu, x.o.kuzey) ?? 0 : 0 }));
+    for (const x of degerli) {
+      const asim = Math.max(0, (x.deger - SINIR) / SINIR);
+      x.sp.visible = asim > 0;
+      x.sp.material.opacity = Math.min(0.85, 0.45 + asim * 0.9);
+    }
+    const kirli = degerli.filter((x) => x.deger > SINIR).sort((a, b) => b.deger - a.deger);
+    okulCipleri.forEach((c, i) => {
+      const x = kirli[i];
+      c.el.hidden = !x; c.nokta = x ? sahne3b.yerel(x.o.dogu, x.o.kuzey) : null;
+      if (!x) return;
+      c.el.innerHTML = `<span class="sira">O</span>${kac(x.o.ad)} · kirli <b>~${sayi(x.deger)}</b><small>ÖRNEK</small>`;
+      c.el.title = `Okul bölgesi (ÖRNEK): göreli risk ${sayi(x.deger)} µg/m³, sınır ${SINIR}. Okulda ölçüm yok; değer şehir tahmininin arazi + bina + yol verisine göre dağıtılmasıdır.`;
+    });
+  }
 
   const cipler = Array.from({ length: BOLGE_SAYISI }, () => {
     const el = document.createElement('div');
@@ -66,8 +109,9 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
     durum = { ...durum, kapakH: kapakH ?? null };
     const goster = durum.risk && kapakH != null;
     O.U.gorunur.value = goster ? 1 : 0;
-    if (!goster) { cipler.forEach((c) => { c.nokta = null; c.el.hidden = true; }); return; }
+    if (!goster) { cipler.forEach((c) => { c.nokta = null; c.el.hidden = true; }); sisGuncelle(false); return; }
     R.guncelle(kapakH, pm);
+    sisGuncelle(true);
     R.enRiskliler(BOLGE_SAYISI).forEach((b, i) => {
       const c = cipler[i];
       c.nokta = sahne3b.yerel(b.dogu, b.kuzey);
@@ -80,14 +124,14 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
 
   function katman({ risk = durum.risk }) {
     durum = { ...durum, risk };
-    if (!risk) { O.U.gorunur.value = 0; cipler.forEach((c) => { c.el.hidden = true; }); }
+    if (!risk) { O.U.gorunur.value = 0; cipler.forEach((c) => { c.el.hidden = true; }); sisGuncelle(false); }
   }
 
   /* Çipler noktanın altına; istasyon ve iş çipleriyle çakışırsa aşağı kayar, ekran kenarından taşmaz */
   const kesisir = (a, b) => a.x < b.right && b.left < a.x + a.w && a.y < b.bottom && b.top < a.y + a.h;
   function kare(t) {
     const dolu = [...kok.querySelectorAll('.cip.istasyon, .cip:not(.bolge-cip):not(.hassas)')].filter((e) => e.style.visibility !== 'hidden').map((e) => e.getBoundingClientRect());
-    for (const c of cipler) {
+    for (const c of [...okulCipleri, ...cipler]) {
       if (!c.nokta || c.el.hidden) continue;
       const k = sahne3b.ekranKoord(c.nokta, CIP_YUKSEKLIK_M);
       c.el.style.visibility = k.gorunur ? 'visible' : 'hidden';

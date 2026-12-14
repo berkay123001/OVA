@@ -6,3 +6,5 @@
 .cip.bolge-cip small { font-size: 8.5px; letter-spacing: 0.06em; color: var(--silik); font-weight: 700; border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; }
 .cip.bolge-cip[hidden] { display: none; }
 .risk-lejant { margin-top: 8px; }
+#panel-icerik.sabit > * { animation: none; }   /* aynı sekmede yeniden çizimde içerik zıplamasın */
+.cip.okul-cip .sira { border-radius: 50%; background: #4b3f8f; }
