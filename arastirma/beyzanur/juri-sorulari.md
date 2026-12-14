@@ -48,8 +48,7 @@ Kısmen.
 
 **8. Neden Erzincan?**
 - Ana gerekçemiz resmî ölçüm: merkez istasyonda 2023–2025 boyunca her yıl 95–127 gün 50 µg/m³'ü aşan 24 saatlik ortalama PM10.
-- Temiz Hava Hakkı Platformu'nun Kara Rapor 2025'ini aktaran haberler Erzincan'ı Iğdır'dan sonra ikinci sırada veriyor ([Gazete Oksijen](https://gazeteoksijen.com/surdurulebilir-yasam/turkiyede-temiz-hava-kalmadi-kara-rapor-2025-en-kirli-iller-aciklandi-yillik-maliyet-138-milyar-dolar-254210)).
-- Ana gerekçemiz bu sıralama değil, resmî istasyon ölçümleri.
+- Temiz Hava Hakkı Platformu'nun Kara Rapor 2025'inde de Erzincan, hava kirliliği en yüksek iller arasında anılıyor ([Gazete Oksijen](https://gazeteoksijen.com/surdurulebilir-yasam/turkiyede-temiz-hava-kalmadi-kara-rapor-2025-en-kirli-iller-aciklandi-yillik-maliyet-138-milyar-dolar-254210)).
 
 **9. Kirliliğin kaynağı ne?**
 - İki istasyonun verisinden kesin söylenemez; iddia etmiyoruz.
