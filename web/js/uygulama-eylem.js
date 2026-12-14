@@ -224,7 +224,7 @@ export function zamanSeridiHtml(gt, bas, simdi, olcumAcik, sinir, oynuyor) {
     for (let g = 1; g <= 3; g++) { const D = gunEkle(t, -g); if (D <= simdi) { p = olasilik(gt, D, t); kaynak = g; break; } }
     const m = acik ? olculen(gt, t) : null;
     const simdiki = t === gunEkle(simdi, 1);
-    hucreler.push(`<div class="zs-gun${simdiki ? ' simdi' : ''}${acik ? ' acik' : ''}">
+    hucreler.push(`<div class="zs-gun${simdiki ? ' simdi' : ''}${acik ? ' acik' : ''}"${gunEkle(t, -1) <= GECMIS_SON ? ` data-zs-adim="${Math.min(OYNAT_GUN * 2 - 1, 2 * (i - 1) + 1)}" role="button" tabindex="0" title="${kac(tarihUzun(t))}: tıkla, o gün ne ölçüldü gör"` : ' title="Bu gün için henüz veri yok"'}>
       <div class="zs-cubuk">${p == null ? '' : `<i style="height:${Math.round(p * 100)}%;--r:${p >= 0.5 ? 'var(--ertele)' : p >= 0.3 ? 'var(--tasi)' : 'var(--uygun)'}"></i><em>${yuzde(p)}</em>`}</div>
       <b class="zs-olc" style="--r:${m == null ? 'var(--silik)' : m > sinir ? 'var(--ertele)' : 'var(--uygun)'}">${m == null ? '?' : sayi(m)}</b>
       <small>${kac(gunAdi(t).slice(0, 3))} ${tarihUzun(t)}</small>${p != null && !acik ? `<span class="zs-kaynak">${kaynak} gün önceki tahmin</span>` : ''}</div>`);

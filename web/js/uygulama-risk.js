@@ -54,7 +54,7 @@ function sisDokusu() {
 }
 
 export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, sahne3b }) {
-  const [binalar, yollar, hava] = await Promise.all([json('data/maket/binalar.json'), json('data/yollar.geojson'), json('data/hava_saatlik.json')]);
+  const [binalar, yollar, hava, mahalleJ] = await Promise.all([json('data/maket/binalar.json'), json('data/yollar.geojson'), json('data/hava_saatlik.json'), json('data/mahalleler.json')]);
   const koken = meta.koken, k0 = Math.cos(koken[1] * Math.PI / 180);
   const ist = istasyonlar.map((s) => ({ rol: s.rol, dogu: (s.boylam - koken[0]) * K * k0, kuzey: (s.enlem - koken[1]) * K }));
   const saglik = hassas.filter((y) => y.tur === 'hastane');
@@ -141,14 +141,15 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
     if (!goster) { cipler.forEach((c) => { c.nokta = null; c.el.hidden = true; }); sisGuncelle(false); tozGuncelle([]); return; }
     R.guncelle(kapakH, pm);
     sisGuncelle(true);
-    const enRiskli = R.enRiskliler(BOLGE_SAYISI);
+    // bölgeler mahalle adıyla (OSM mahalle merkezleri): merkez noktadaki göreli değer, en yüksek üçü
+    const enRiskli = mahalleJ.yerler.map((m) => ({ ...m, deger: R.noktaDegeri(m.dogu, m.kuzey) ?? 0 })).sort((a, b) => b.deger - a.deger).slice(0, BOLGE_SAYISI);
     tozGuncelle(enRiskli);
     enRiskli.forEach((b, i) => {
       const c = cipler[i];
       c.nokta = sahne3b.yerel(b.dogu, b.kuzey);
       c.el.hidden = false;
       c.el.classList.toggle('asim', b.deger > 50);
-      c.el.innerHTML = `<span class="sira">${i + 1}</span>${kac(b.ad)} çevresi <b>~${sayi(b.deger)}</b><small>GÖRELİ</small>`;
+      c.el.innerHTML = `<span class="sira">${i + 1}</span>${kac(b.ad)} Mah. <b>~${sayi(b.deger)}</b><small>GÖRELİ</small>`;
       c.el.title = `Göreli risk: şehir değeri (${sayi(pm)} µg/m³) bu saatin kapak yüksekliğine (${sayi(kapakH)} m) ve bina + yol yoğunluğuna göre dağıtıldı. Ölçüm değildir.`;
     });
   }

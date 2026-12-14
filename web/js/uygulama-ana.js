@@ -339,6 +339,9 @@ async function baslat() {
     oynatSonraki();
   }
   seritKutu.addEventListener('click', async (e) => {
+    // gün kartı ("?" dahil): o güne atla ve ölçümü aç
+    const kart = e.target.closest('[data-zs-adim]');
+    if (kart && d.gecmis) { oynatDurdur(); if (!d.oynat) d.oynat = { bas: d.gecmis, adim: 0, calisiyor: false }; await adimaGit(Number(kart.dataset.zsAdim)); zamanSeridiCiz(); panelCiz(); return; }
     const b = e.target.closest('button');
     if (!b || !d.gecmis) return;
     if (b.id === 'zs-oynat') { if (d.oynat?.calisiyor) { oynatDurdur(); zamanSeridiCiz(); panelCiz(); } else oynatBaslat(); return; }
