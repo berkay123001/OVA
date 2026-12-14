@@ -371,6 +371,10 @@ function binalariKur(binalar, yuk) {
   for (const b of binalar) {
     let halka = [];
     for (let i = 0; i < b.p.length; i += 2) halka.push([b.p[i], b.p[i + 1]]);
+    // Duvar ve korkuluk yüzlerinin dışa bakması için halka saat yönünün tersine olmalı; veri ne gelirse gelsin düzelt
+    let iki = 0;
+    for (let i = 0; i < halka.length; i++) { const [a1, b1] = halka[i], [a2, b2] = halka[(i + 1) % halka.length]; iki += a1 * b2 - a2 * b1; }
+    if (iki < 0) halka.reverse();
     const o = b.o;
     if (b.t) {  // kırma ve sanayi çatısında duvarlar da aynı dikdörtgenden: çatı duvara birebir otursun
       const [ce, cn, ux, un, a, bb] = o, vx = -un, vn = ux;
