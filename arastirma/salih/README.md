@@ -11,6 +11,7 @@
 | [02-hava-kirliligi.md](02-hava-kirliligi.md) | "Ova Kapanı" konsepti: inversiyon tahmini + 3B hava dijital ikizi, kaynaklarla |
 | [03-veri-ve-teknik.md](03-veri-ve-teknik.md) | Hangi veri bu ağdan çekilebiliyor, hangisi çekilemiyor; önerilen teknik yığın |
 | [05-veri-denetimi.md](05-veri-denetimi.md) | **Önce bunu okuyun:** simülasyondaki her sayının dayanağı, hangileri sunulamaz |
+| [08-protokol-tasarimi.md](08-protokol-tasarimi.md) | **Güncel odak:** protokol kimi etkiler, seviyeler, kurum kartları, günün akışı |
 | [07-tahmin-ne-ise-yarar.md](07-tahmin-ne-ise-yarar.md) | Tahmin sonrası çözüm: kademeli protokol, önlem karnesi, hedefli uyarı, kaynaklarla |
 | [06-berkay-bulgulari-incelemesi.md](06-berkay-bulgulari-incelemesi.md) | Berkay'ın istasyon verisinin doğrulaması; model ölçümün 2–5 katı altında |
 | [04-gemini-incelemesi-ve-veriler.md](04-gemini-incelemesi-ve-veriler.md) | Gemini sohbetindeki makalelerin doğrulaması, arayüz önerileri, veriden çıkan somut rakamlar |
