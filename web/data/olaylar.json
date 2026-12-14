@@ -1,0 +1,321 @@
+{
+  "sema_surumu": "1.0.0",
+  "ornek_veri": true,
+  "zaman_dilimi": "Europe/Istanbul",
+  "uretilme_zamani": "2026-12-14T16:05:00+03:00",
+  "protokol": "16:00_karar",
+  "esik_pm10_ugm3": 50.0,
+  "meteoroloji_notu": "boundary_layer_height (sınır tabakası yüksekliği) doğrudan istasyon ölçümü değil, Open-Meteo hava modeli çıktısıdır.",
+  "istasyonlar": [
+    {
+      "istasyon_id": "e21efb2b-6f82-4f00-8d1e-ea94cacdcfff",
+      "istasyon_kodu": "TR240141",
+      "istasyon_adi": "Erzincan",
+      "rol": "ana",
+      "enlem": 39.7433,
+      "boylam": 39.4953,
+      "pm25_sensoru": false,
+      "uyari": "Bu istasyonda PM2.5 ve CO sensörü bulunmamaktadır; ilgili ölçüm alanları null döner."
+    },
+    {
+      "istasyon_id": "4a5df435-f064-4031-b824-61c84f4aa309",
+      "istasyon_kodu": "TR240231",
+      "istasyon_adi": "Erzincan - Trafik",
+      "rol": "ikincil",
+      "enlem": 39.7465,
+      "boylam": 39.497,
+      "pm25_sensoru": true,
+      "uyari": "İkincil istasyon: 2024'ten itibaren bu noktada yerel bir iri toz artışı (PM10 - PM2.5 farkında yükselme) gözlenmektedir; şehir geneli için ana ölçüt Erzincan istasyonudur. Bu istasyonda O3 sensörü bulunmamaktadır."
+    }
+  ],
+  "olaylar": [
+    {
+      "olay_id": "2024_12_02_09_episodu",
+      "olay_turu": "yuksek_kirlilik_episodu",
+      "baslik": "2–9 Aralık 2024 Yüksek PM10 Epizodu (Örnek Şema Kaydı)",
+      "ozet": "Örnek şema kaydı; 2–9 Aralık 2024 döneminin tam saatlik istasyon, meteoroloji ve 16:00 karar kayıtları İŞ 5'te eklenecektir.",
+      "odak_istasyon": "Erzincan",
+      "baslangic_tarihi": "2024-12-02",
+      "bitis_tarihi": "2024-12-09",
+      "karar_ani_1600": [
+        {
+          "karar_tarihi": "2024-12-01",
+          "karar_zamani": "2024-12-01T16:00:00+03:00",
+          "hedef_tarihi": "2024-12-02",
+          "istasyon_adi": "Erzincan",
+          "modelin_gordugu": {
+            "son24s_1600_pm10": 41.2,
+            "dun_pm10": 36.2,
+            "son7g_pm10": 31.4,
+            "saat_1600_pm10": 48.6,
+            "karar_ani_blh_m": 210.0,
+            "ertesi_gun_hava_tahmini": {
+              "temperature_2m_ort": -1.8,
+              "wind_speed_10m_ort": 4.2,
+              "surface_pressure_ort": 886.5,
+              "precipitation_toplam": 0.0,
+              "tahmin_kaynagi": "open_meteo_previous_runs_day1"
+            }
+          },
+          "model_cikti": {
+            "tahmin_pm10": 62.5,
+            "alt_sinir": 45.0,
+            "ust_sinir": 84.0,
+            "asim_olasiligi": 0.68,
+            "alarm_verildi": true
+          },
+          "gerceklesen": {
+            "hedef_gun_pm10": 98.7,
+            "asim_50": true,
+            "surpriz_gun": true,
+            "yakalandi": true
+          }
+        }
+      ],
+      "saatlik_seri": [
+        {
+          "zaman": "2024-12-01T15:00:00+03:00",
+          "istasyonlar": {
+            "Erzincan": {
+              "PM10": 44.1,
+              "PM25": null,
+              "NO2": 32.5,
+              "SO2": 10.2
+            },
+            "Erzincan - Trafik": {
+              "PM10": 52.8,
+              "PM25": 24.0,
+              "NO2": 64.1,
+              "SO2": 8.9
+            }
+          },
+          "meteoroloji": {
+            "temperature_2m": 3.4,
+            "wind_speed_10m": 5.1,
+            "wind_direction_10m": 115.0,
+            "surface_pressure": 885.2,
+            "precipitation": 0.0,
+            "boundary_layer_height": 340.0
+          }
+        },
+        {
+          "zaman": "2024-12-01T16:00:00+03:00",
+          "istasyonlar": {
+            "Erzincan": {
+              "PM10": 48.6,
+              "PM25": null,
+              "NO2": 39.2,
+              "SO2": 11.4
+            },
+            "Erzincan - Trafik": {
+              "PM10": 61.3,
+              "PM25": 27.8,
+              "NO2": 72.0,
+              "SO2": 9.4
+            }
+          },
+          "meteoroloji": {
+            "temperature_2m": 1.8,
+            "wind_speed_10m": 3.8,
+            "wind_direction_10m": 108.0,
+            "surface_pressure": 885.9,
+            "precipitation": 0.0,
+            "boundary_layer_height": 210.0
+          }
+        }
+      ]
+    },
+    {
+      "olay_id": "yakalanan_surpriz_gun",
+      "olay_turu": "yakalanan_surpriz_gun",
+      "baslik": "Yakalanan Sürpriz Gün (Örnek Şema Kaydı)",
+      "ozet": "Örnek şema kaydı: 16:00'da son 24 saat ortalaması 50 µg/m³ altındayken model ertesi gün aşımı öngördü. Gerçek 2025-2026 vakası İŞ 5'te doldurulacaktır.",
+      "odak_istasyon": "Erzincan",
+      "baslangic_tarihi": "2025-11-11",
+      "bitis_tarihi": "2025-11-12",
+      "karar_ani_1600": [
+        {
+          "karar_tarihi": "2025-11-11",
+          "karar_zamani": "2025-11-11T16:00:00+03:00",
+          "hedef_tarihi": "2025-11-12",
+          "istasyon_adi": "Erzincan",
+          "modelin_gordugu": {
+            "son24s_1600_pm10": 42.0,
+            "dun_pm10": 33.0,
+            "son7g_pm10": 32.14,
+            "saat_1600_pm10": 46.5,
+            "karar_ani_blh_m": 185.0,
+            "ertesi_gun_hava_tahmini": {
+              "temperature_2m_ort": 2.1,
+              "wind_speed_10m_ort": 3.4,
+              "surface_pressure_ort": 888.2,
+              "precipitation_toplam": 0.0,
+              "tahmin_kaynagi": "open_meteo_previous_runs_day1"
+            }
+          },
+          "model_cikti": {
+            "tahmin_pm10": 62.0,
+            "alt_sinir": 45.0,
+            "ust_sinir": 82.0,
+            "asim_olasiligi": 0.74,
+            "alarm_verildi": true
+          },
+          "gerceklesen": {
+            "hedef_gun_pm10": 68.0,
+            "asim_50": true,
+            "surpriz_gun": true,
+            "yakalandi": true
+          }
+        }
+      ],
+      "saatlik_seri": [
+        {
+          "zaman": "2025-11-11T16:00:00+03:00",
+          "istasyonlar": {
+            "Erzincan": {
+              "PM10": 46.5,
+              "PM25": null,
+              "NO2": 36.0,
+              "SO2": 9.8
+            },
+            "Erzincan - Trafik": {
+              "PM10": 51.2,
+              "PM25": 16.4,
+              "NO2": 65.5,
+              "SO2": 7.1
+            }
+          },
+          "meteoroloji": {
+            "temperature_2m": 5.2,
+            "wind_speed_10m": 3.9,
+            "wind_direction_10m": 92.0,
+            "surface_pressure": 887.8,
+            "precipitation": 0.0,
+            "boundary_layer_height": 185.0
+          }
+        },
+        {
+          "zaman": "2025-11-12T08:00:00+03:00",
+          "istasyonlar": {
+            "Erzincan": {
+              "PM10": 78.4,
+              "PM25": null,
+              "NO2": 58.2,
+              "SO2": 12.6
+            },
+            "Erzincan - Trafik": {
+              "PM10": 89.1,
+              "PM25": 25.0,
+              "NO2": 82.0,
+              "SO2": 8.4
+            }
+          },
+          "meteoroloji": {
+            "temperature_2m": -0.4,
+            "wind_speed_10m": 2.6,
+            "wind_direction_10m": 84.0,
+            "surface_pressure": 888.6,
+            "precipitation": 0.0,
+            "boundary_layer_height": 65.0
+          }
+        }
+      ]
+    },
+    {
+      "olay_id": "kacirilan_surpriz_gun",
+      "olay_turu": "kacirilan_surpriz_gun",
+      "baslik": "Kaçırılan Sürpriz Gün (Örnek Şema Kaydı)",
+      "ozet": "Örnek şema kaydı: 16:00'da son 24 saat ortalaması 50 µg/m³ altındaydı ve model alarm eşiğinin altında kaldı, ancak ertesi gün aşım gerçekleşti. Gerçek 2025-2026 vakası İŞ 5'te doldurulacaktır.",
+      "odak_istasyon": "Erzincan",
+      "baslangic_tarihi": "2025-11-14",
+      "bitis_tarihi": "2025-11-15",
+      "karar_ani_1600": [
+        {
+          "karar_tarihi": "2025-11-14",
+          "karar_zamani": "2025-11-14T16:00:00+03:00",
+          "hedef_tarihi": "2025-11-15",
+          "istasyon_adi": "Erzincan",
+          "modelin_gordugu": {
+            "son24s_1600_pm10": 37.0,
+            "dun_pm10": 82.0,
+            "son7g_pm10": 45.0,
+            "saat_1600_pm10": 34.2,
+            "karar_ani_blh_m": 460.0,
+            "ertesi_gun_hava_tahmini": {
+              "temperature_2m_ort": 4.5,
+              "wind_speed_10m_ort": 7.8,
+              "surface_pressure_ort": 882.4,
+              "precipitation_toplam": 0.4,
+              "tahmin_kaynagi": "open_meteo_previous_runs_day1"
+            }
+          },
+          "model_cikti": {
+            "tahmin_pm10": 43.0,
+            "alt_sinir": 27.0,
+            "ust_sinir": 56.0,
+            "asim_olasiligi": 0.34,
+            "alarm_verildi": false
+          },
+          "gerceklesen": {
+            "hedef_gun_pm10": 59.0,
+            "asim_50": true,
+            "surpriz_gun": true,
+            "yakalandi": false
+          }
+        }
+      ],
+      "saatlik_seri": [
+        {
+          "zaman": "2025-11-14T16:00:00+03:00",
+          "istasyonlar": {
+            "Erzincan": {
+              "PM10": 34.2,
+              "PM25": null,
+              "NO2": 26.8,
+              "SO2": 7.4
+            },
+            "Erzincan - Trafik": {
+              "PM10": 41.0,
+              "PM25": 13.1,
+              "NO2": 58.2,
+              "SO2": 6.2
+            }
+          },
+          "meteoroloji": {
+            "temperature_2m": 6.9,
+            "wind_speed_10m": 8.4,
+            "wind_direction_10m": 245.0,
+            "surface_pressure": 882.1,
+            "precipitation": 0.2,
+            "boundary_layer_height": 460.0
+          }
+        },
+        {
+          "zaman": "2025-11-15T10:00:00+03:00",
+          "istasyonlar": {
+            "Erzincan": {
+              "PM10": 64.8,
+              "PM25": null,
+              "NO2": 47.1,
+              "SO2": 10.5
+            },
+            "Erzincan - Trafik": {
+              "PM10": 72.5,
+              "PM25": 21.4,
+              "NO2": 73.8,
+              "SO2": 7.9
+            }
+          },
+          "meteoroloji": {
+            "temperature_2m": 3.1,
+            "wind_speed_10m": 4.2,
+            "wind_direction_10m": 160.0,
+            "surface_pressure": 883.8,
+            "precipitation": 0.0,
+            "boundary_layer_height": 140.0
+          }
+        }
+      ]
+    }
+  ]
+}

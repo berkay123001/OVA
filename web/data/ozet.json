@@ -1,0 +1,456 @@
+{
+  "sema_surumu": "1.0.0",
+  "ornek_veri": true,
+  "zaman_dilimi": "Europe/Istanbul",
+  "uretilme_zamani": "2026-12-14T16:05:00+03:00",
+  "protokol_birincil": "16:00_karar",
+  "yonetmelik_referansi": {
+    "gunluk_pm10_esik_ugm3": 50.0,
+    "yillik_en_cok_asim_gun": 35,
+    "kaynak": "Hava Kalitesi Değerlendirme ve Yönetimi Yönetmeliği"
+  },
+  "istasyonlar": [
+    {
+      "istasyon_id": "e21efb2b-6f82-4f00-8d1e-ea94cacdcfff",
+      "istasyon_kodu": "TR240141",
+      "istasyon_adi": "Erzincan",
+      "rol": "ana",
+      "enlem": 39.7433,
+      "boylam": 39.4953,
+      "pm25_sensoru": false,
+      "uyari": "Bu istasyonda PM2.5 ve CO sensörü bulunmamaktadır; ilgili ölçüm alanları null döner."
+    },
+    {
+      "istasyon_id": "4a5df435-f064-4031-b824-61c84f4aa309",
+      "istasyon_kodu": "TR240231",
+      "istasyon_adi": "Erzincan - Trafik",
+      "rol": "ikincil",
+      "enlem": 39.7465,
+      "boylam": 39.497,
+      "pm25_sensoru": true,
+      "uyari": "İkincil istasyon: 2024'ten itibaren bu noktada yerel bir iri toz artışı (PM10 - PM2.5 farkında yükselme) gözlenmektedir; şehir geneli için ana ölçüt Erzincan istasyonudur. Bu istasyonda O3 sensörü bulunmamaktadır."
+    }
+  ],
+  "metrikler": {
+    "tarihsel_ozet": {
+      "erzincan_gecerli_gun": {
+        "deger": 10,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan' ve pm10 != null satır sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "erzincan_asim_gun": {
+        "deger": 5,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan' ve asim_50 == true satır sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "trafik_gecerli_gun": {
+        "deger": 11,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik' ve pm10 != null satır sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "trafik_asim_gun": {
+        "deger": 6,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik' ve asim_50 == true satır sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      }
+    },
+    "iri_toz_ozeti": {
+      "trafik_iri_parcacik_medyan": {
+        "deger": 32.1,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik' ve iri_parcacik_pm10_eksi_pm25 != null satırlarının medyanı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "trafik_pm25_medyan": {
+        "deger": 17.6,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik' ve pm25 != null satırlarının medyanı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      }
+    },
+    "geritest_1600_d1_erzincan": {
+      "gecerli_gun_sayisi": {
+        "deger": 5,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satır sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_mae": {
+        "deger": 6.6,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_rmse": {
+        "deger": 8.21,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_dun_mae": {
+        "deger": 29.8,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 22.17,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 77.85,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_f1": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_brier_ham": {
+        "deger": 0.1292,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.112,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son24s_1600_mae": {
+        "deger": 19.2,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "mae_iyilesme_son24s_1600_yuzde": {
+        "deger": 65.62,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      }
+    },
+    "geritest_1600_d1_trafik": {
+      "gecerli_gun_sayisi": {
+        "deger": 5,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satır sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_mae": {
+        "deger": 8.6,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_rmse": {
+        "deger": 10.29,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_dun_mae": {
+        "deger": 32.0,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 21.37,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 73.12,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_f1": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_brier_ham": {
+        "deger": 0.1256,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.1191,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son24s_1600_mae": {
+        "deger": 20.8,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "mae_iyilesme_son24s_1600_yuzde": {
+        "deger": 58.65,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      }
+    },
+    "surpriz_gun_1600_d1_erzincan": {
+      "surpriz_gun_sayisi": {
+        "deger": 2,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında surpriz_gun == true sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_toplam_alarm": {
+        "deger": 2,
+        "birim": "adet",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında alarm_verildi == true sayısı (K)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_surpriz_yakalanan": {
+        "deger": 1,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında (surpriz_gun == true ve alarm_verildi == true) sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son24s_esit_butce_yakalanan": {
+        "deger": 0,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında kiyas_son24s_1600 azalan sıralamada en yüksek K=2 gün içinde surpriz_gun == true sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_dun_esit_butce_yakalanan": {
+        "deger": 1,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında kiyas_dun azalan sıralamada en yüksek K=2 gün içinde surpriz_gun == true sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son7g_esit_butce_yakalanan": {
+        "deger": 1,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında kiyas_son7g azalan sıralamada en yüksek K=2 gün içinde surpriz_gun == true sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      }
+    },
+    "surpriz_gun_1600_d1_trafik": {
+      "surpriz_gun_sayisi": {
+        "deger": 2,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında surpriz_gun == true sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_toplam_alarm": {
+        "deger": 2,
+        "birim": "adet",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında alarm_verildi == true sayısı (K)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_surpriz_yakalanan": {
+        "deger": 1,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında (surpriz_gun == true ve alarm_verildi == true) sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son24s_esit_butce_yakalanan": {
+        "deger": 0,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında kiyas_son24s_1600 azalan sıralamada en yüksek K=2 gün içinde surpriz_gun == true sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_dun_esit_butce_yakalanan": {
+        "deger": 1,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında kiyas_dun azalan sıralamada en yüksek K=2 gün içinde surpriz_gun == true sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son7g_esit_butce_yakalanan": {
+        "deger": 1,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında kiyas_son7g azalan sıralamada en yüksek K=2 gün içinde surpriz_gun == true sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      }
+    },
+    "geritest_gece_yarisi_d1_erzincan": {
+      "gecerli_gun_sayisi": {
+        "deger": 3,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satır sayısı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_mae": {
+        "deger": 2.67,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_rmse": {
+        "deger": 2.94,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_dun_mae": {
+        "deger": 16.33,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 27.24,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 83.67,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_f1": {
+        "deger": 1.0,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_brier_ham": {
+        "deger": 0.0067,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.0216,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 1.0,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 1.0,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "Şema doğrulaması için örnek veriden hesaplandı; gerçek 2023-2026 ve 2025-2026 geri test sayıları İŞ 5'te doldurulacaktır."
+      }
+    }
+  }
+}

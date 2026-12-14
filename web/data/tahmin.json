@@ -1,0 +1,140 @@
+{
+  "sema_surumu": "1.0.0",
+  "ornek_veri": true,
+  "zaman_dilimi": "Europe/Istanbul",
+  "uretilme_zamani": "2026-12-14T16:05:00+03:00",
+  "karar_tarihi": "2026-12-14",
+  "karar_saati": "16:00",
+  "karar_zamani": "2026-12-14T16:00:00+03:00",
+  "protokol": "16:00_karar",
+  "veri_durumu": "onbellek",
+  "model_adi": "PrevRuns_FullHist_Blend_1600",
+  "esik_pm10_ugm3": 50.0,
+  "alarm_esigi_olasilik": 0.5,
+  "istasyonlar": [
+    {
+      "istasyon_id": "e21efb2b-6f82-4f00-8d1e-ea94cacdcfff",
+      "istasyon_kodu": "TR240141",
+      "istasyon_adi": "Erzincan",
+      "rol": "ana",
+      "enlem": 39.7433,
+      "boylam": 39.4953,
+      "pm25_sensoru": false,
+      "uyari": "Bu istasyonda PM2.5 ve CO sensörü bulunmamaktadır; ilgili ölçüm alanları null döner.",
+      "referans_kiyas": {
+        "son24s_1600_pm10": 46.8,
+        "dun_pm10": 43.2,
+        "son7g_pm10": 45.1
+      },
+      "ufuklar": [
+        {
+          "ufuk": "d+1",
+          "ufuk_gun": 1,
+          "oncelik": "birincil",
+          "hedef_tarihi": "2026-12-15",
+          "tahmin_pm10": 64.2,
+          "alt_sinir": 45.6,
+          "ust_sinir": 87.9,
+          "kapsama_hedef": 0.8,
+          "kapsama_gercek": 0.8,
+          "asim_olasiligi": 0.72,
+          "kalibrasyon_durumu": "kalibreli",
+          "alarm_verildi": true,
+          "risk_seviyesi": "yuksek"
+        },
+        {
+          "ufuk": "d+2",
+          "ufuk_gun": 2,
+          "oncelik": "ikincil",
+          "hedef_tarihi": "2026-12-16",
+          "tahmin_pm10": 54.8,
+          "alt_sinir": 34.0,
+          "ust_sinir": 82.5,
+          "kapsama_hedef": 0.8,
+          "kapsama_gercek": 0.8,
+          "asim_olasiligi": 0.56,
+          "kalibrasyon_durumu": "kalibreli",
+          "alarm_verildi": true,
+          "risk_seviyesi": "yuksek"
+        },
+        {
+          "ufuk": "d+3",
+          "ufuk_gun": 3,
+          "oncelik": "ikincil",
+          "hedef_tarihi": "2026-12-17",
+          "tahmin_pm10": 39.4,
+          "alt_sinir": 21.8,
+          "ust_sinir": 63.1,
+          "kapsama_hedef": 0.8,
+          "kapsama_gercek": 0.8,
+          "asim_olasiligi": 0.24,
+          "kalibrasyon_durumu": "kalibreli",
+          "alarm_verildi": false,
+          "risk_seviyesi": "dusuk"
+        }
+      ]
+    },
+    {
+      "istasyon_id": "4a5df435-f064-4031-b824-61c84f4aa309",
+      "istasyon_kodu": "TR240231",
+      "istasyon_adi": "Erzincan - Trafik",
+      "rol": "ikincil",
+      "enlem": 39.7465,
+      "boylam": 39.497,
+      "pm25_sensoru": true,
+      "uyari": "İkincil istasyon: 2024'ten itibaren bu noktada yerel bir iri toz artışı (PM10 - PM2.5 farkında yükselme) gözlenmektedir; şehir geneli için ana ölçüt Erzincan istasyonudur. Bu istasyonda O3 sensörü bulunmamaktadır.",
+      "referans_kiyas": {
+        "son24s_1600_pm10": 58.2,
+        "dun_pm10": 54.6,
+        "son7g_pm10": 56.9
+      },
+      "ufuklar": [
+        {
+          "ufuk": "d+1",
+          "ufuk_gun": 1,
+          "oncelik": "birincil",
+          "hedef_tarihi": "2026-12-15",
+          "tahmin_pm10": 76.5,
+          "alt_sinir": 53.1,
+          "ust_sinir": 106.4,
+          "kapsama_hedef": 0.8,
+          "kapsama_gercek": 0.8,
+          "asim_olasiligi": 0.84,
+          "kalibrasyon_durumu": "kalibreli",
+          "alarm_verildi": true,
+          "risk_seviyesi": "yuksek"
+        },
+        {
+          "ufuk": "d+2",
+          "ufuk_gun": 2,
+          "oncelik": "ikincil",
+          "hedef_tarihi": "2026-12-16",
+          "tahmin_pm10": 63.0,
+          "alt_sinir": 39.2,
+          "ust_sinir": 94.7,
+          "kapsama_hedef": 0.8,
+          "kapsama_gercek": 0.8,
+          "asim_olasiligi": 0.67,
+          "kalibrasyon_durumu": "kalibreli",
+          "alarm_verildi": true,
+          "risk_seviyesi": "yuksek"
+        },
+        {
+          "ufuk": "d+3",
+          "ufuk_gun": 3,
+          "oncelik": "ikincil",
+          "hedef_tarihi": "2026-12-17",
+          "tahmin_pm10": 48.2,
+          "alt_sinir": 27.5,
+          "ust_sinir": 76.8,
+          "kapsama_hedef": 0.8,
+          "kapsama_gercek": 0.8,
+          "asim_olasiligi": 0.43,
+          "kalibrasyon_durumu": "kalibreli",
+          "alarm_verildi": false,
+          "risk_seviyesi": "orta"
+        }
+      ]
+    }
+  ]
+}
