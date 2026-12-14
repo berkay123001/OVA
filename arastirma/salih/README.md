@@ -10,6 +10,7 @@
 | [01-fikir-havuzu.md](01-fikir-havuzu.md) | 3B haritaya uygun akıllı şehir fikirleri, puanlama, yurt dışında kazanan benzer projeler |
 | [02-hava-kirliligi.md](02-hava-kirliligi.md) | "Ova Kapanı" konsepti: inversiyon tahmini + 3B hava dijital ikizi, kaynaklarla |
 | [03-veri-ve-teknik.md](03-veri-ve-teknik.md) | Hangi veri bu ağdan çekilebiliyor, hangisi çekilemiyor; önerilen teknik yığın |
+| [05-veri-denetimi.md](05-veri-denetimi.md) | **Önce bunu okuyun:** simülasyondaki her sayının dayanağı, hangileri sunulamaz |
 | [04-gemini-incelemesi-ve-veriler.md](04-gemini-incelemesi-ve-veriler.md) | Gemini sohbetindeki makalelerin doğrulaması, arayüz önerileri, veriden çıkan somut rakamlar |
 
 ## Jürinin isteği (duyurudan)

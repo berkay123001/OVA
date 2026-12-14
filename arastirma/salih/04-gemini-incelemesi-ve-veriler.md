@@ -28,7 +28,7 @@ Sırayla eklenebilecekler (etki/efor):
 5. **Yönetici / vatandaş merceği.** Tek düğme.
 6. **Sinematik sahneler** (`flyTo` ön ayarları). Demoda elle sürükleme riskini sıfırlar.
 
-**Dikkat:** Gemini'nin "ova tabanı 1,5×, geçiş 1,2×" zemin büyütme katsayıları ve "Yedisu segmenti 1784'ten beri kırılmadı" bilgisi kaynakla doğrulanmadı. Sunumda kullanmadan önce kontrol edin.
+**Dikkat:** Gemini'nin "ova tabanı 1,5×, geçiş 1,2×" zemin büyütme katsayıları **uydurma**. Yerine USGS ShakeMap'teki Vs30 kullanılabilir. "Yedisu segmenti 1784'ten beri kırılmadı" bilgisi ise **doğrulandı** (bkz. 05).
 
 ## 3. Kendi verimizden çıkan somut rakamlar (Open-Meteo/CAMS modeli, Erzincan merkez)
 
@@ -47,4 +47,4 @@ Dönem 1 Kasım 2024 – 14 Aralık 2026 (774 gün):
 - USGS: Erzincan ±180 km'de 1900'den bu yana M3.5+ **383 deprem**. En büyükleri: **1939-12-26 M7.8** (Erzincan'ın 20 km KKD'su), 1949 M6.8 (Yedisu), **1992-03-13 M6.7**, 1971 M6.6 (Bingöl), 2003 M6.4 (Bingöl).
 - GEM: bölgede 31 aktif fay parçası. Kayma hızı ≥10 mm/yıl olan sağ yanal faylar Kuzey Anadolu Fay Zonu olarak işaretlendi.
 - OSM'de Erzincan için **0 resmi toplanma alanı** var, 84 park/açık alan ve 57 okul var.
-- Simülasyonda 1939 tekrarı (basit model, simüle yapım dönemleriyle): merkezde şiddet X, okulların 57/57'si VIII+ bölgesinde. **Kış gecesi** okullara yönlendirmede (okul başı 600 kişi varsayımı) yaklaşık **90 bin kişi yer bulamıyor**.
+- ~~Simülasyonda 1939 tekrarı: merkezde şiddet X, okulların 57/57'si VIII+, kış gecesi ~90 bin kişi yer bulamıyor.~~ **SUNULAMAZ:** uydurma şiddet formülü ve kapasite varsayımlarından geliyor. USGS ShakeMap'e göre 1939'da merkezdeki şiddet **7,5**. Ayrıntı: [05-veri-denetimi.md](05-veri-denetimi.md)

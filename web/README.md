@@ -1,5 +1,7 @@
 # Erzincan Dijital İkiz (3B simülasyon iskeleti)
 
+> ⚠️ **Bu ilk sürümdeki deprem hasarı, nüfus, barınak kapasitesi ve mahalle bazında hava dağılımı DAYANAKSIZ varsayımlara dayanıyor. Sunumda kullanmayın.** Ayrıntı: [arastirma/salih/05-veri-denetimi.md](../arastirma/salih/05-veri-denetimi.md)
+
 MapLibre GL tabanlı, **mod eklenebilen** 3B Erzincan modeli. Tüm veri ve kütüphaneler repoda olduğu için **internetsiz çalışır**.
 
 ```powershell
