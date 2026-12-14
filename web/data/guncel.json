@@ -1,8 +1,8 @@
 {
   "sema_surumu": "1.0.0",
-  "ornek_veri": true,
+  "ornek_veri": false,
   "zaman_dilimi": "Europe/Istanbul",
-  "uretilme_zamani": "2026-12-14T16:05:00+03:00",
+  "uretilme_zamani": "2026-12-14T14:09:12+03:00",
   "veri_durumu": "onbellek",
   "kaynak": "sim.csb.gov.tr",
   "esik_pm10_ugm3": 50.0,
@@ -16,23 +16,23 @@
       "boylam": 39.4953,
       "pm25_sensoru": false,
       "uyari": "Bu istasyonda PM2.5 ve CO sensörü bulunmamaktadır; ilgili ölçüm alanları null döner.",
-      "olcum_zamani": "2026-12-14T16:00:00+03:00",
+      "olcum_zamani": "2026-12-14T11:00:00+03:00",
       "olcumler": {
-        "PM10": 62.4,
+        "PM10": 29.0,
         "PM25": null,
-        "NO2": 41.8,
-        "SO2": 9.2,
+        "NO2": 74.57,
+        "SO2": 16.38,
         "CO": null,
-        "O3": 24.6
+        "O3": 24.32
       },
       "son_24s_1600": {
-        "karar_zamani": "2026-12-14T16:00:00+03:00",
-        "pencere_baslangic": "2026-12-13T17:00:00+03:00",
-        "pencere_bitis": "2026-12-14T16:00:00+03:00",
-        "pm10_ortalama": 46.8,
+        "karar_zamani": "2026-12-13T16:00:00+03:00",
+        "pencere_baslangic": "2026-12-12T17:00:00+03:00",
+        "pencere_bitis": "2026-12-13T16:00:00+03:00",
+        "pm10_ortalama": 50.67,
         "gecerli_saat": 24,
         "yeterli_veri": true,
-        "asim_50": false
+        "asim_50": true
       }
     },
     {
@@ -44,20 +44,20 @@
       "boylam": 39.497,
       "pm25_sensoru": true,
       "uyari": "İkincil istasyon: 2024'ten itibaren bu noktada yerel bir iri toz artışı (PM10 - PM2.5 farkında yükselme) gözlenmektedir; şehir geneli için ana ölçüt Erzincan istasyonudur. Bu istasyonda O3 sensörü bulunmamaktadır.",
-      "olcum_zamani": "2026-12-14T16:00:00+03:00",
+      "olcum_zamani": "2026-12-14T11:00:00+03:00",
       "olcumler": {
-        "PM10": 78.5,
-        "PM25": 24.1,
-        "NO2": 74.3,
-        "SO2": 7.6,
-        "CO": 1120.4,
+        "PM10": 46.59,
+        "PM25": 15.8,
+        "NO2": 132.56,
+        "SO2": 14.9,
+        "CO": 1972.39,
         "O3": null
       },
       "son_24s_1600": {
-        "karar_zamani": "2026-12-14T16:00:00+03:00",
-        "pencere_baslangic": "2026-12-13T17:00:00+03:00",
-        "pencere_bitis": "2026-12-14T16:00:00+03:00",
-        "pm10_ortalama": 58.2,
+        "karar_zamani": "2026-12-13T16:00:00+03:00",
+        "pencere_baslangic": "2026-12-12T17:00:00+03:00",
+        "pencere_bitis": "2026-12-13T16:00:00+03:00",
+        "pm10_ortalama": 67.8,
         "gecerli_saat": 24,
         "yeterli_veri": true,
         "asim_50": true
