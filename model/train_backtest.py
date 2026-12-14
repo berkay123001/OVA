@@ -46,6 +46,7 @@ from model.config import (
     DATA_DIR,
     HORIZONS_DAYS,
     HORIZONS_HOURS,
+    PURE_PREV_1600_START,
     PURE_PREV_START,
     STATIONS,
     STATION_SLUGS,
@@ -817,8 +818,10 @@ def run_1600_backtest(
                 "strictly ReadTime <= d 16:00:00 used, ZERO 17:00..23:00 station or Day-0 data."
             ),
             "weather_forecast_semantics": (
-                "open_meteo_previous_runs_hourly _previous_day1/2/3 (initialized 12Z = 15:00 TRT, "
-                "available before 16:00 TRT). ZERO future CAMS, ZERO future BLH (Day-0 BLH strictly <= d 16:00)."
+                "Conservative publication-time-safe shift d+k -> _previous_day{k+1} "
+                "(d+1 -> _previous_day2, d+2 -> _previous_day3, d+3 -> _previous_day4; "
+                "all initialized <= d-1 23:00 TRT, >=17h BEFORE d 16:00 TRT). "
+                "ZERO _previous_day1, ZERO future CAMS, ZERO future BLH (Day-0 BLH strictly <= d 16:00)."
             ),
             "train_min_issue_date": base_min_issue,
             "cutoff_complete_day": TEST_END,
@@ -845,8 +848,8 @@ def run_1600_backtest(
     daily_1600_specs = [
         ("NoFutWeather 16:00 HGB (Alt Sinir)", "no_fut_weather", "hgb_log", base_min_issue),
         ("NoFutWeather 16:00 Blend (Alt)", "no_fut_weather", "blend", base_min_issue),
-        ("PrevRuns Pure>=24 HGB", "prev_runs_pure", "hgb_log", PURE_PREV_START),
-        ("PrevRuns Pure>=24 Blend", "prev_runs_pure", "blend", PURE_PREV_START),
+        ("PrevRuns Pure>=24 HGB", "prev_runs_pure", "hgb_log", PURE_PREV_1600_START),
+        ("PrevRuns Pure>=24 Blend", "prev_runs_pure", "blend", PURE_PREV_1600_START),
         ("PrevRuns FullHist HGB", "prev_runs_fullhist", "hgb_log", base_min_issue),
         ("PrevRuns FullHist Blend (OPER)", "prev_runs_fullhist", "blend", base_min_issue),
     ]
@@ -904,7 +907,7 @@ def run_1600_backtest(
                     X_oper, meta_ref, h, "clf_ens", parallel, min_issue_date=base_min_issue, test_start=oof_cal_start
                 )
                 probs_pure = run_daily_walk_forward(
-                    X_pure, meta_pure, h, "clf_ens", parallel, min_issue_date=PURE_PREV_START
+                    X_pure, meta_pure, h, "clf_ens", parallel, min_issue_date=PURE_PREV_1600_START
                 )
                 for lbl, pr_ser, p_ref, thr in [
                     ("PrevRuns FullHist Clf (P>=0.50)", probs_oper, preds_map["PrevRuns FullHist Blend (OPER)"], 0.50),

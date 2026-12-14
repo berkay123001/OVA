@@ -235,8 +235,23 @@ def _build_live_prevruns_frame(
     else:
         cols = []
         for var in PREV_RUNS_BASE_VARS:
-            cols.extend([var, f"{var}_previous_day1", f"{var}_previous_day2", f"{var}_previous_day3"])
+            cols.extend(
+                [
+                    var,
+                    f"{var}_previous_day1",
+                    f"{var}_previous_day2",
+                    f"{var}_previous_day3",
+                    f"{var}_previous_day4",
+                ]
+            )
         pr_frame = pd.DataFrame(index=full_idx, columns=cols, dtype=float)
+
+    # Ensure all previous_day{1..4} columns exist even if an older local cache only had day1..day3
+    for var in PREV_RUNS_BASE_VARS:
+        for k in (1, 2, 3, 4):
+            col_k = f"{var}_previous_day{k}"
+            if col_k not in pr_frame.columns:
+                pr_frame[col_k] = np.nan
 
     # Update <= decision_date 16:00 base columns (including Day-0 BLH) with latest live analysis
     past_mask = pr_frame.index <= dec_cutoff
@@ -250,18 +265,20 @@ def _build_live_prevruns_frame(
         pr_frame.loc[future_after_16, var] = np.nan
 
     # Populate future target-day forecast columns from live Open-Meteo forecast (9 weather vars only)
+    # 16:00_karar protocol maps step s in {1, 2, 3} -> _previous_day{s+1}
     for step in HORIZONS_DAYS:
+        lead_k = step + 1
         tgt_day = decision_date + pd.Timedelta(days=step)
         tgt_mask = pr_frame.index.floor("D") == tgt_day
         for var in BASE_9_WEATHER_VARS:
-            col = f"{var}_previous_day{step}"
+            col = f"{var}_previous_day{lead_k}"
             pr_frame.loc[tgt_mask, col] = live_idx.loc[tgt_mask, var]
             # Fill historical lookback rows when local previous_runs cache is absent
             if not pr_cache_path.exists():
                 hist_day_mask = pr_frame.index <= (decision_date + pd.Timedelta(hours=23))
                 pr_frame.loc[hist_day_mask, col] = live_idx.loc[hist_day_mask, var]
-        # Ensure BLH previous_day{step} is always NaN (never used by model)
-        pr_frame[f"boundary_layer_height_previous_day{step}"] = np.nan
+        # Ensure BLH previous_day{lead_k} is always NaN (never used by model)
+        pr_frame[f"boundary_layer_height_previous_day{lead_k}"] = np.nan
 
     pr_frame.index.name = "time"
     return pr_frame

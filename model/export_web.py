@@ -441,19 +441,19 @@ def build_olaylar_payload(
 
         tgt_pr = pr[(pr["time"] >= f"{hedef_tarihi} 00:00:00") & (pr["time"] <= f"{hedef_tarihi} 23:00:00")]
         nwp_summary = {
-            "temperature_2m_ort": _clean_float(tgt_pr["temperature_2m_previous_day1"].mean(), 2)
+            "temperature_2m_ort": _clean_float(tgt_pr["temperature_2m_previous_day2"].mean(), 2)
             if not tgt_pr.empty
             else None,
-            "wind_speed_10m_ort": _clean_float(tgt_pr["wind_speed_10m_previous_day1"].mean(), 2)
+            "wind_speed_10m_ort": _clean_float(tgt_pr["wind_speed_10m_previous_day2"].mean(), 2)
             if not tgt_pr.empty
             else None,
-            "surface_pressure_ort": _clean_float(tgt_pr["surface_pressure_previous_day1"].mean(), 2)
+            "surface_pressure_ort": _clean_float(tgt_pr["surface_pressure_previous_day2"].mean(), 2)
             if not tgt_pr.empty
             else None,
-            "precipitation_toplam": _clean_float(tgt_pr["precipitation_previous_day1"].sum(), 2)
+            "precipitation_toplam": _clean_float(tgt_pr["precipitation_previous_day2"].sum(), 2)
             if not tgt_pr.empty
             else None,
-            "tahmin_kaynagi": "open_meteo_previous_runs_day1",
+            "tahmin_kaynagi": "open_meteo_previous_runs_day2",
         }
         gercek = _clean_float(row_info.get("gercek_pm10"), 2)
         alarm = bool(row_info.get("alarm_verildi"))

@@ -284,20 +284,33 @@ def download_open_meteo_previous_runs(
     end_date: str = DEFAULT_END_DATE,
     data_dir: Path = DATA_DIR,
 ) -> pd.DataFrame:
-    """Download real Open-Meteo Previous-Runs NWP archive (day0, day1, day2, day3)."""
+    """Download real Open-Meteo Previous-Runs NWP archive (day0, day1, day2, day3, day4)."""
     ensure_dirs(data_dir=data_dir)
     print(f"\n=== Downloading Open-Meteo Previous Runs ({start_date} .. {end_date}) ===", flush=True)
 
     all_vars: list[str] = []
     for var in PREV_RUNS_BASE_VARS:
-        all_vars.extend([var, f"{var}_previous_day1", f"{var}_previous_day2", f"{var}_previous_day3"])
+        all_vars.extend(
+            [
+                var,
+                f"{var}_previous_day1",
+                f"{var}_previous_day2",
+                f"{var}_previous_day3",
+                f"{var}_previous_day4",
+            ]
+        )
 
     frames: list[pd.DataFrame] = []
     for c_start, c_end in build_date_chunks(start_date, end_date, months_per_chunk=3):
         sd, ed = c_start.isoformat(), c_end.isoformat()
         df_c, elapsed = _fetch_prev_runs_chunk(sd, ed, all_vars)
         d1_pct = 100.0 * df_c["temperature_2m_previous_day1"].notna().mean()
-        print(f"  PrevRuns {sd} .. {ed}: {len(df_c):4d} rows ({elapsed:4.2f}s) | temp_d1={d1_pct:5.1f}%", flush=True)
+        d4_pct = 100.0 * df_c["wind_speed_10m_previous_day4"].notna().mean()
+        print(
+            f"  PrevRuns {sd} .. {ed}: {len(df_c):4d} rows ({elapsed:4.2f}s) | "
+            f"temp_d1={d1_pct:5.1f}%, wind_d4={d4_pct:5.1f}%",
+            flush=True,
+        )
         frames.append(df_c)
         time.sleep(0.25)
 

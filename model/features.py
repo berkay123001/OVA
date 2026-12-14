@@ -12,6 +12,7 @@ import pandas as pd
 from model.config import (
     CUTOFF_STR,
     MIN_VALID_HOURS,
+    PURE_PREV_1600_START,
     STATIONS,
     TEST_END,
     TEST_START,
@@ -24,7 +25,7 @@ def build_daily_weather_from_prevruns(
     lead_day: int,
     include_day0_blh: bool = False,
 ) -> pd.DataFrame:
-    """Aggregate hourly Open-Meteo previous-runs series for lead_day in {0, 1, 2, 3}.
+    """Aggregate hourly Open-Meteo previous-runs series for lead_day in {0, 1, 2, 3, 4}.
 
     lead_day=0 -> '<var>' (Day-0 operational forecast)
     lead_day=k -> '<var>_previous_day{k}' (forecast initialized k days before target)
@@ -715,7 +716,9 @@ def build_1600_station_obs(
 def precompute_1600_tables(df_cut: pd.DataFrame, pr_cut: pd.DataFrame) -> dict:
     """Precompute strictly 16:00-causal station, Day-0 (<=16:00) weather/BLH, and Previous-Runs NWP tables.
 
-    Contains ZERO CAMS columns and ZERO post-16:00 Day-0 weather/BLH or station features.
+    Enforces conservative publication-time shift d+k -> _previous_day{k+1} (k in {1, 2, 3} -> day{2, 3, 4}),
+    so every target-day NWP forecast was initialized <= d-1 23:00 TRT (>=17h BEFORE d 16:00 TRT).
+    _previous_day1 is NEVER loaded into tables_1600['w_pr']. Contains ZERO CAMS and ZERO future BLH.
     """
     tables: dict = {"obs_1600": {}, "target_pm10": {}}
     for st in STATIONS:
@@ -728,7 +731,7 @@ def precompute_1600_tables(df_cut: pd.DataFrame, pr_cut: pd.DataFrame) -> dict:
     tables["w_d0_1600_noblh"] = build_1600_day0_weather(pr_cut, include_day0_blh=False)
     tables["w_pr"] = {
         k: build_daily_weather_from_prevruns(pr_cut, k, include_day0_blh=False)
-        for k in [0, 1, 2, 3]
+        for k in [0, 2, 3, 4]
     }
     return tables
 
@@ -852,24 +855,28 @@ def make_daily_1600_dataset(
 
     elif mode in ("prev_runs_pure", "prev_runs_fullhist"):
         use_fallback = mode == "prev_runs_fullhist"
-        base_28_cols = [c for c in w_pr[1].columns]
+        base_28_cols = [c for c in w_pr[2].columns]
+        pure_cutoff = pd.Timestamp(PURE_PREV_1600_START)
 
         def get_step_weather_1600(step: int) -> pd.DataFrame:
             if step == 0:
                 # Step 0 MUST be causal 16:00 Day-0 window (d-1 16:00 .. d 16:00], NEVER full day d!
                 return w_d0_noblh[base_28_cols]
-            ws = w_pr[step].shift(-step).reindex(idx)
+            # Publication-time safe shift: target step d+s uses _previous_day{s+1} (initialized <= d-1 23:00 TRT)
+            lead_k = step + 1
+            assert lead_k in (2, 3, 4), f"Invalid 16:00 NWP lead_k={lead_k} for step={step}!"
+            ws = w_pr[lead_k].shift(-step).reindex(idx)
             step_dates = idx + pd.Timedelta(days=step)
             if use_fallback:
-                valid_pr_idx = w_pr[step].dropna(how="all").index
+                valid_pr_idx = w_pr[lead_k].dropna(how="all").index
                 if len(valid_pr_idx) > 0:
                     max_check_date = min(pd.Timestamp(TEST_END), valid_pr_idx.max())
-                    pure_rows = (step_dates >= pd.Timestamp("2024-01-22")) & (step_dates <= max_check_date)
+                    pure_rows = (step_dates >= pure_cutoff) & (step_dates <= max_check_date)
                     if pure_rows.any():
                         assert ws.loc[pure_rows].isna().sum().sum() == 0, (
-                            f"PrevRuns NaN in [2024-01-22..{max_check_date.date()}] for step={step}!"
+                            f"PrevRuns day{lead_k} NaN in [{pure_cutoff.date()}..{max_check_date.date()}] for step={step}!"
                         )
-                pre_pure_mask = step_dates < pd.Timestamp("2024-01-22")
+                pre_pure_mask = step_dates < pure_cutoff
                 if pre_pure_mask.any():
                     fallback_w0 = w_pr[0].shift(-step).reindex(idx)
                     ws = ws.copy()
@@ -912,19 +919,20 @@ def make_daily_1600_dataset(
             sum(get_step_weather_1600(s)["wind_mean"] for s in range(1, horizon + 1)) / horizon
         )
 
-        # Programmatic off-by-1 and zero-leakage assertions
+        # Programmatic off-by-1 and publication-time shift (d+h -> _previous_day{h+1}) assertions
         chk_d = pd.Timestamp("2025-12-10")
         chk_tgt = chk_d + pd.Timedelta(days=horizon)
+        lead_h = horizon + 1
         if (
             chk_d in idx
-            and chk_tgt in w_pr[horizon].index
-            and pd.notna(w_pr[horizon].loc[chk_tgt, "temp_mean"])
+            and chk_tgt in w_pr[lead_h].index
+            and pd.notna(w_pr[lead_h].loc[chk_tgt, "temp_mean"])
         ):
             assert np.isclose(
-                feats["wt_temp_mean"].loc[chk_d], w_pr[horizon].loc[chk_tgt, "temp_mean"]
+                feats["wt_temp_mean"].loc[chk_d], w_pr[lead_h].loc[chk_tgt, "temp_mean"]
             ), "16:00 OFF-BY-1 wt_temp_mean"
             assert np.isclose(
-                feats["wt_pres_mean"].loc[chk_d], w_pr[horizon].loc[chk_tgt, "pres_mean"]
+                feats["wt_pres_mean"].loc[chk_d], w_pr[lead_h].loc[chk_tgt, "pres_mean"]
             ), "16:00 OFF-BY-1 wt_pres_mean"
             if horizon == 1:
                 if pd.notna(w_d0_16.loc[chk_d, "precip_sum"]):
@@ -933,9 +941,10 @@ def make_daily_1600_dataset(
                     ), "16:00 OFF-BY-1 step0 precip"
             else:
                 chk_prev = chk_d + pd.Timedelta(days=horizon - 1)
-                if chk_prev in w_pr[horizon - 1].index and pd.notna(w_pr[horizon - 1].loc[chk_prev, "precip_sum"]):
+                lead_prev = horizon  # (horizon - 1) + 1
+                if chk_prev in w_pr[lead_prev].index and pd.notna(w_pr[lead_prev].loc[chk_prev, "precip_sum"]):
                     assert np.isclose(
-                        feats["wt_precip_prev1d"].loc[chk_d], w_pr[horizon - 1].loc[chk_prev, "precip_sum"]
+                        feats["wt_precip_prev1d"].loc[chk_d], w_pr[lead_prev].loc[chk_prev, "precip_sum"]
                     ), "16:00 OFF-BY-1 wt_precip_prev1d"
     else:
         raise ValueError(f"Unknown 16:00 feature mode: {mode}")
@@ -979,9 +988,10 @@ def assert_strict_1600_causality(df_cut: pd.DataFrame, pr_cut: pd.DataFrame) -> 
             mid_shifted_r7.loc[both_r].fillna(-999),
         ), f"y_roll7 != midnight(d-1) for {st}!"
 
-    # 2. Black-box future perturbation test on multiple check dates
+    # 2. Black-box future & _previous_day1 perturbation test on multiple check dates
     num_df_cols = [c for c in df_cut.columns if c not in ("time", "station_id", "station_name")]
     day0_pr_cols = [c for c in pr_cut.columns if "_previous_day" not in c]
+    prev_day1_cols = [c for c in pr_cut.columns if c.endswith("_previous_day1")]
 
     for chk_str in ["2025-02-15", "2025-12-10", "2026-07-20"]:
         chk_d = pd.Timestamp(chk_str)
@@ -992,6 +1002,9 @@ def assert_strict_1600_causality(df_cut: pd.DataFrame, pr_cut: pd.DataFrame) -> 
 
         pr_mut = pr_cut.copy()
         pr_mut.loc[pr_mut.index > t_dec, day0_pr_cols] = 999999.0
+        # Corrupt ALL _previous_day1 rows across ENTIRE timeline to prove 0 dependency on _previous_day1
+        if prev_day1_cols:
+            pr_mut.loc[:, prev_day1_cols] = 999999.0
 
         tables_mut = precompute_1600_tables(df_mut, pr_mut)
         for st in STATIONS:
@@ -1018,6 +1031,8 @@ def assert_strict_1600_causality(df_cut: pd.DataFrame, pr_cut: pd.DataFrame) -> 
         df_trunc = df_cut[df_cut["time"] <= t_dec].copy()
         pr_trunc = pr_cut[pr_cut.index <= (chk_d + pd.Timedelta(days=3, hours=23))].copy()
         pr_trunc.loc[pr_trunc.index > t_dec, day0_pr_cols] = np.nan
+        if prev_day1_cols:
+            pr_trunc.loc[:, prev_day1_cols] = np.nan
         tables_trunc = precompute_1600_tables(df_trunc, pr_trunc)
         for st in STATIONS:
             for h in [1, 2, 3]:
