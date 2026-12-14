@@ -1,0 +1,218 @@
+{
+"sema_surumu": "1.0.0",
+"ornek_veri": false,
+"uretilme_zamani": "2026-12-14T17:06:43+03:00",
+"kaynak": "© OpenStreetMap katkıcıları (ODbL)",
+"koken": [
+39.4953,
+39.7433
+],
+"donusum": "doğu=(boylam-39.4953)·K·cos(39.7433°), kuzey=(enlem-39.7433)·K, K=π/180·6371008.8 (scripts/maket_hazirla.py ile aynı)",
+"not": "Overpass sunucularına bu oturumda erişilemedi (502/504); veri projedeki web/data/yollar.geojson ve noktalar.geojson (daha önce OSM Overpass'ten indirilmiş) dosyalarından türetildi.",
+"yerler": [
+{
+"ad": "Erzincan Teknik ve Endüstri Meslek Lisesi",
+"tur": "okul",
+"dogu": -380.5,
+"kuzey": -60.0
+},
+{
+"ad": "Mehmet A.E.-27 Mayıs İlkokulu",
+"tur": "okul",
+"dogu": -482.2,
+"kuzey": 1321.0
+},
+{
+"ad": "Merkez İlkokulu",
+"tur": "okul",
+"dogu": 45.3,
+"kuzey": 1073.0
+},
+{
+"ad": "Kavakyolu Anaokulu",
+"tur": "anaokulu",
+"dogu": -4068.9,
+"kuzey": 2486.3
+},
+{
+"ad": "Ulalar Anadolu Lisesi",
+"tur": "okul",
+"dogu": -4420.3,
+"kuzey": 894.0
+},
+{
+"ad": "Kavakyolu İlkokulu",
+"tur": "okul",
+"dogu": -4275.0,
+"kuzey": 2696.5
+},
+{
+"ad": "Vizyon Kurs Merkezi",
+"tur": "okul",
+"dogu": -76.9,
+"kuzey": 346.9
+},
+{
+"ad": "Erzincan Fen Lisesi",
+"tur": "okul",
+"dogu": 2518.8,
+"kuzey": 42.3
+},
+{
+"ad": "Şehit Jandarma Er Fatih Çaybaşı Ortaokulu (Sümer Ortaokulu)",
+"tur": "okul",
+"dogu": -65.0,
+"kuzey": -780.6
+},
+{
+"ad": "Yunus Emre Aile Sağlığı Merkezi",
+"tur": "hastane",
+"dogu": 1819.4,
+"kuzey": 1119.7
+},
+{
+"ad": "Ulalar 75. Yıl Bayrak Ortaokulu & İlkokulu",
+"tur": "okul",
+"dogu": -4192.1,
+"kuzey": 1127.5
+},
+{
+"ad": "Gül-Celal Toraman Teknik Ve Meslek Lisesi",
+"tur": "okul",
+"dogu": -2125.5,
+"kuzey": -1915.9
+},
+{
+"ad": "Hayme Ana Anaokulu",
+"tur": "anaokulu",
+"dogu": -53.0,
+"kuzey": -622.7
+},
+{
+"ad": "Zeynep Mustafa Han İlkokulu",
+"tur": "okul",
+"dogu": -62.4,
+"kuzey": -693.9
+},
+{
+"ad": "Sancak İlkokulu",
+"tur": "okul",
+"dogu": -3219.9,
+"kuzey": 478.1
+},
+{
+"ad": "Ulalar Aile Sağlığı Merkezi",
+"tur": "hastane",
+"dogu": -3130.1,
+"kuzey": 443.7
+},
+{
+"ad": "Mengücek Gazi Eğitim Ve Araştırma Hastanesi Acil Bölümü",
+"tur": "hastane",
+"dogu": -162.4,
+"kuzey": 76.7
+},
+{
+"ad": "Mengücek Gazi Eğitim Ve Araştırma Hastanesi Polikinlikler",
+"tur": "hastane",
+"dogu": -262.5,
+"kuzey": 147.9
+},
+{
+"ad": "Hezarfen Ahmet Çelebi Mesleki Ve Teknik Anadolu Lisesi",
+"tur": "okul",
+"dogu": 184.7,
+"kuzey": -614.9
+},
+{
+"ad": "Mengücek Gazi Eğitim ve Araştırma Hastanesi Işıkpınar Yerleşkesi",
+"tur": "hastane",
+"dogu": -2093.9,
+"kuzey": 4526.8
+},
+{
+"ad": "Erzincan Anadolu Lisesi",
+"tur": "okul",
+"dogu": 784.0,
+"kuzey": 1996.0
+},
+{
+"ad": "Ertuğrulgazi Anadolu Lisesi",
+"tur": "okul",
+"dogu": -2641.9,
+"kuzey": 1177.6
+},
+{
+"ad": "Melikşah İlkokulu",
+"tur": "okul",
+"dogu": -2630.8,
+"kuzey": 1263.2
+},
+{
+"ad": "Salih Erkan İlkokulu",
+"tur": "okul",
+"dogu": -1367.1,
+"kuzey": 289.1
+},
+{
+"ad": "Erzincan Özel Neon Hastanesi",
+"tur": "hastane",
+"dogu": -2246.9,
+"kuzey": 618.2
+},
+{
+"ad": "Erzincan Spor Lisesi",
+"tur": "okul",
+"dogu": 2451.3,
+"kuzey": -130.1
+},
+{
+"ad": "Yavuz Selim İ.Ö.O.",
+"tur": "okul",
+"dogu": -1950.2,
+"kuzey": 1910.3
+},
+{
+"ad": "Yunus Emre İ.Ö.O.",
+"tur": "okul",
+"dogu": -1099.5,
+"kuzey": 2006.0
+},
+{
+"ad": "Cumhuriyet Ortaokulu",
+"tur": "okul",
+"dogu": -250.5,
+"kuzey": 1015.2
+},
+{
+"ad": "Şehit Polis Salih Zengin Ortaokulu",
+"tur": "okul",
+"dogu": -2463.2,
+"kuzey": 270.2
+},
+{
+"ad": "Şehit Polis Salih Zengin Ortaokulu",
+"tur": "okul",
+"dogu": -2432.5,
+"kuzey": 280.2
+},
+{
+"ad": "MimarSinan Anaokulu",
+"tur": "okul",
+"dogu": -2178.5,
+"kuzey": -4.4
+},
+{
+"ad": "Fatih Mesleki ve Teknik Anadolu Lisesi",
+"tur": "okul",
+"dogu": 1328.7,
+"kuzey": 124.5
+},
+{
+"ad": "Binali Yıldıırım Üniversitesi Mengücek Gazi Eğitim Ve Araştırma Merkezi",
+"tur": "hastane",
+"dogu": 1133.7,
+"kuzey": 1910.3
+}
+]
+}

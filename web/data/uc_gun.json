@@ -1,0 +1,55 @@
+{
+ "sema_surumu": "1.0.0",
+ "ornek_veri": false,
+ "uretilme_zamani": "2026-12-14T16:10:57+03:00",
+ "protokol": "16:00_karar",
+ "kaynak_dosya": "model/artifacts/daily_backtest_1600.parquet",
+ "donem": {
+  "baslangic": "2025-01-01",
+  "bitis": "2026-12-13"
+ },
+ "esik_pm10_ugm3": 50.0,
+ "varsayim": "Her karar gününde ertesi güne planlı bir iş olduğu varsayılan benzetim; gerçek belediye iş programı değildir.",
+ "istasyonlar": {
+  "Erzincan": {
+   "karar_gunu": 640,
+   "sabit_takvim": {
+    "kirli_gune_denk_gelen_is": 165,
+    "is_gunu_ort_pm10": 40.1
+   },
+   "ust_sinir_gelecegi_bilsek": 73,
+   "en_temiz_gun": {
+    "kirli_gune_denk_gelen_is": 99,
+    "tasinan_is": 357,
+    "is_gunu_ort_pm10": 34.3,
+    "azalma_yuzde": 40.0
+   },
+   "fark_10_ustu_tasi": {
+    "kirli_gune_denk_gelen_is": 113,
+    "tasinan_is": 120,
+    "is_gunu_ort_pm10": 35.5,
+    "azalma_yuzde": 31.5
+   }
+  },
+  "Erzincan - Trafik": {
+   "karar_gunu": 684,
+   "sabit_takvim": {
+    "kirli_gune_denk_gelen_is": 328,
+    "is_gunu_ort_pm10": 56.8
+   },
+   "ust_sinir_gelecegi_bilsek": 191,
+   "en_temiz_gun": {
+    "kirli_gune_denk_gelen_is": 229,
+    "tasinan_is": 386,
+    "is_gunu_ort_pm10": 48.3,
+    "azalma_yuzde": 30.2
+   },
+   "fark_10_ustu_tasi": {
+    "kirli_gune_denk_gelen_is": 247,
+    "tasinan_is": 195,
+    "is_gunu_ort_pm10": 49.4,
+    "azalma_yuzde": 24.7
+   }
+  }
+ }
+}

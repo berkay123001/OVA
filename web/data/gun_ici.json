@@ -1,0 +1,143 @@
+{
+ "sema_surumu": "1.0.0",
+ "ornek_veri": false,
+ "uretilme_zamani": "2026-12-14T17:03:02+03:00",
+ "kaynak_dosya": "model/data/sim_erzincan_hourly.parquet",
+ "kaynak": "sim.csb.gov.tr (ÇŞİDB SIM) saatlik ölçüm",
+ "istasyon_adi": "Erzincan",
+ "mevsim": "kış (Kasım–Mart)",
+ "aylar": [
+  11,
+  12,
+  1,
+  2,
+  3
+ ],
+ "donem": {
+  "baslangic": "2023-01-01",
+  "bitis": "2026-12-14"
+ },
+ "aciklama": "Ana istasyon saatlik PM10 ölçümlerinin saat başına kış ortalaması; o güne özel saatlik tahmin değildir.",
+ "saatler": [
+  {
+   "saat": 0,
+   "pm10_ort": 63.7,
+   "olcum_sayisi": 576
+  },
+  {
+   "saat": 1,
+   "pm10_ort": 58.6,
+   "olcum_sayisi": 575
+  },
+  {
+   "saat": 2,
+   "pm10_ort": 54.4,
+   "olcum_sayisi": 581
+  },
+  {
+   "saat": 3,
+   "pm10_ort": 48.4,
+   "olcum_sayisi": 581
+  },
+  {
+   "saat": 4,
+   "pm10_ort": 42.4,
+   "olcum_sayisi": 579
+  },
+  {
+   "saat": 5,
+   "pm10_ort": 38.0,
+   "olcum_sayisi": 579
+  },
+  {
+   "saat": 6,
+   "pm10_ort": 35.6,
+   "olcum_sayisi": 578
+  },
+  {
+   "saat": 7,
+   "pm10_ort": 36.2,
+   "olcum_sayisi": 579
+  },
+  {
+   "saat": 8,
+   "pm10_ort": 40.9,
+   "olcum_sayisi": 580
+  },
+  {
+   "saat": 9,
+   "pm10_ort": 57.7,
+   "olcum_sayisi": 578
+  },
+  {
+   "saat": 10,
+   "pm10_ort": 77.2,
+   "olcum_sayisi": 576
+  },
+  {
+   "saat": 11,
+   "pm10_ort": 74.9,
+   "olcum_sayisi": 577
+  },
+  {
+   "saat": 12,
+   "pm10_ort": 58.9,
+   "olcum_sayisi": 577
+  },
+  {
+   "saat": 13,
+   "pm10_ort": 50.5,
+   "olcum_sayisi": 572
+  },
+  {
+   "saat": 14,
+   "pm10_ort": 45.5,
+   "olcum_sayisi": 570
+  },
+  {
+   "saat": 15,
+   "pm10_ort": 43.2,
+   "olcum_sayisi": 569
+  },
+  {
+   "saat": 16,
+   "pm10_ort": 41.5,
+   "olcum_sayisi": 570
+  },
+  {
+   "saat": 17,
+   "pm10_ort": 41.5,
+   "olcum_sayisi": 574
+  },
+  {
+   "saat": 18,
+   "pm10_ort": 45.8,
+   "olcum_sayisi": 576
+  },
+  {
+   "saat": 19,
+   "pm10_ort": 64.8,
+   "olcum_sayisi": 576
+  },
+  {
+   "saat": 20,
+   "pm10_ort": 80.0,
+   "olcum_sayisi": 575
+  },
+  {
+   "saat": 21,
+   "pm10_ort": 84.1,
+   "olcum_sayisi": 575
+  },
+  {
+   "saat": 22,
+   "pm10_ort": 77.1,
+   "olcum_sayisi": 577
+  },
+  {
+   "saat": 23,
+   "pm10_ort": 68.2,
+   "olcum_sayisi": 577
+  }
+ ]
+}

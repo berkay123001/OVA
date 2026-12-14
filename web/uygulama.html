@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>OVA · Erzincan açık hava iş planlayıcı</title>
+  <link rel="stylesheet" href="css/uygulama.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="sahne"></div>
+  <div id="cipler" aria-hidden="false"></div>
+
+  <div id="yukleniyor"><div class="yuk-kutu"><span class="yuk-logo">OVA</span><span>Erzincan maketi yükleniyor…</span></div></div>
+
+  <nav id="ray" aria-label="Ana gezinme">
+    <div class="ray-logo" title="OVA">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 15 L12 8 L16 12 L20 7 L26 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    </div>
+    <button class="ray-dugme" data-sekme="ozet" type="button">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+      <span>Özet</span>
+    </button>
+    <button class="ray-dugme" data-sekme="harita" type="button">
+      <svg viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>
+      <span>Harita</span>
+    </button>
+    <button class="ray-dugme" data-sekme="plan" type="button">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <span>Plan</span>
+    </button>
+    <button class="ray-dugme" data-sekme="asistan" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+      <span>Asistan</span>
+    </button>
+    <button class="ray-dugme" data-sekme="kanit" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>
+      <span>Kanıt</span>
+    </button>
+    <div class="ray-bosluk"></div>
+    <button id="kunye-ac" class="ray-dugme kucuk" type="button" title="Künye: kaynaklar, gerçek ve temsili öğeler" aria-label="Künye">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg>
+    </button>
+  </nav>
+
+  <aside id="panel" class="cam" aria-live="polite">
+    <header class="panel-ust">
+      <div class="panel-baslik">
+        <span id="panel-ust-yazi" class="ust-yazi"></span>
+        <h1 id="panel-baslik"></h1>
+      </div>
+      <button id="panel-daralt" class="ikon-dugme" type="button" title="Paneli daralt" aria-label="Paneli daralt">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+    </header>
+    <div id="panel-icerik"></div>
+  </aside>
+  <button id="panel-ac" class="cam ikon-dugme" type="button" title="Paneli aç" aria-label="Paneli aç">
+    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+
+  <div id="harita-ust">
+    <div id="baglam" class="cam hap"></div>
+    <div class="katman-sarmal">
+      <button id="deneme-ac" class="cam hap dugme-hap" type="button" aria-expanded="false" title="Tahmin değerlerini elle değiştirip kararları deneyin">
+        <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Deneme
+      </button>
+      <div id="deneme-menu" class="cam acilir" hidden></div>
+    </div>
+    <div class="katman-sarmal">
+      <button id="katman-ac" class="cam hap dugme-hap" type="button" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M12 4 3 9l9 5 9-5-9-5Z"/><path d="m3 14 9 5 9-5"/></svg>Katmanlar
+      </button>
+      <div id="katman-menu" class="cam acilir" hidden>
+        <label class="anahtar"><input id="katman-hassas" type="checkbox"><span></span>Okul ve hastaneler <small>OSM</small></label>
+        <div class="lejant">
+          <span><i style="--r:var(--uygun)"></i>Uygun</span><span><i style="--r:var(--tasi)"></i>Taşı</span><span><i style="--r:var(--ertele)"></i>Ertele</span>
+        </div>
+        <p class="not">Toz bulutu, işin yaratacağı tozun <b>temsilî</b> gösterimidir. İstasyon halkaları yalnızca iki ölçüm noktasını gösterir; mahalle düzeyinde veri yoktur.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="deneme-serit" hidden><b>DENEME MODU</b> · değerler elle girildi, model tahmini değil<button type="button" data-deneme-don>Model tahminine dön</button></div>
+
+  <section id="cizelge" class="cam" aria-label="Gün içi saat seçimi"></section>
+
+  <div id="kunye" class="cam acilir" hidden role="dialog" aria-label="Künye">
+    <h2>Künye</h2>
+    <p><b>Gerçek veri:</b> PM10 ölçümleri ÇŞİDB SIM (sim.csb.gov.tr) · 3 günlük tahmin ve aşım ihtimali OVA modeli (16:00 kararı) · geri test benzetimi · gün içi profil (ana istasyon, kış ortalaması 2023–2026) · cadde adları, okul ve hastaneler © OpenStreetMap katkıcıları (ODbL).</p>
+    <p><b>Örnek / temsilî:</b> iş listesi örnektir (türü, günü, saati); toz bulutu temsilîdir; istasyon halkaları yalnızca iki ölçüm noktasını gösterir, mahalle düzeyinde kirlilik verisi yoktur.</p>
+    <p><b>Maket:</b> arazi AWS Terrarium · örtü ESA WorldCover 2021 · bina tabanları Microsoft (ODbL) · yol, ray, su OSM. Kat sayısı, çatı, cephe, tarla parselleri, kar sınırı, ağaç yeri ve türü temsilîdir. Uydu görüntüsü kullanılmadı.</p>
+  </div>
+
+  <div id="uyari" role="alert" hidden></div>
+
+  <script type="module" src="js/maket.js"></script>
+  <script type="module" src="js/uygulama-ana.js"></script>
+</body>
+</html>

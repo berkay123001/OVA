@@ -1,0 +1,350 @@
+/* OVA uygulaması – giriş noktası: durum, sekmeler, eylemler, URL parametreleri.
+ * URL: ?sekme=ozet|harita|plan|asistan|kanit&soru=ertele|temiz|asfalt|kazi&gun=0..2&is=1..6&saat=0..23&tasi=1&uygula=1&katman=1&panel=0&kanit=0..4
+ */
+import { veriYukle, gunler as gunListesi, isDegerlendir, ornekIsler, tarihKisa, saatYaz, sayi, yuzde, TASIMA_ESIGI } from './uygulama-veri.js';
+import { asistanKur, isGerekcesi, brifingMetni, brifingOzeti, isOzeti, gunOzeti, baglamOlustur } from './uygulama-asistan.js';
+import { sohbetHtml, yerelCevap, cevapCozumle, HAZIR_SORULAR } from './uygulama-sohbet.js';
+import { ozetHtml, isListesiHtml, isAyrintiHtml, kac } from './uygulama-panel.js';
+import { planHtml, kanitHtml, KANIT_GRAFIKLERI } from './uygulama-plan.js';
+import { cizelgeKur } from './uygulama-cizelge.js';
+import { ciplerKur } from './uygulama-cipler.js';
+import { sahneKur, RENK } from './uygulama-sahne.js';
+import { denemeBaslat, denemeGunleri, denemeMenuHtml, denemeGuncelle, ciktiYaz } from './uygulama-deneme.js';
+
+const MAKET_BEKLEME_MS = 90000;
+const MAKET_YOKLAMA_MS = 100;
+const ATMOSFER_TEMIZ_PM = 20;
+const ATMOSFER_ARALIK_PM = 80;
+const SAHNE_TIK_ESIGI_PX = 5;
+const KARE_DT_SINIRI = 0.5;   // yavaş makinede geçişler yarıda kalmasın
+const PANEL_SOL_PX = 84;      // ray + kenar boşlukları
+const PANEL_GECIS_MS = 320;
+const DENEME_LLM_BEKLEME_MS = 900;   // kaydırıcı dururken dil modeline sor, her adımda değil
+const YUZDE = 100;
+const GENIS_SEKMELER = ['plan', 'kanit', 'asistan'];
+const SEKMELER = {
+  ozet: { ust: 'OVA · Erzincan', baslik: 'Bugünün özeti' },
+  harita: { ust: 'Harita', baslik: 'Gün, saat ve iş seçimi' },
+  plan: { ust: 'Plan', baslik: 'Üç günlük iş çizelgesi' },
+  asistan: { ust: 'OVA Asistan', baslik: 'Veriye dayalı sohbet' },
+  kanit: { ust: 'Kanıt', baslik: 'Modelin geçmiş başarımı' },
+};
+
+const el = (id) => document.getElementById(id);
+function uyar(metin) {
+  const u = el('uyari');
+  u.textContent = metin; u.hidden = false;
+  clearTimeout(uyar.z); uyar.z = setTimeout(() => { u.hidden = true; }, 9000);
+}
+
+const maketHazir = () => new Promise((coz, reddet) => {
+  const bas = performance.now();
+  const t = setInterval(() => {
+    if (document.body.dataset.hazir === '1' && window.maket) { clearInterval(t); coz(window.maket); }
+    else if (performance.now() - bas > MAKET_BEKLEME_MS) { clearInterval(t); reddet(new Error('3B maket zamanında yüklenemedi')); }
+  }, MAKET_YOKLAMA_MS);
+});
+
+async function baslat() {
+  const ham = await veriYukle();
+  const q = new URLSearchParams(location.search);
+  const sayiParam = (ad, min, max, vars) => { const n = Number(q.get(ad)); return q.has(ad) && Number.isInteger(n) && n >= min && n <= max ? n : vars; };
+  const modelGunleri = gunListesi(ham.tahmin);
+  let gunler = modelGunleri;   // deneme modunda elle girilen değerlerle türetilir
+  const isler = ornekIsler(ham.adliYollar, ham.hassas);
+  const v = {
+    ...ham, gunler, isler, degerler: [],
+    esik: ham.tahmin.esik_pm10_ugm3, alarmEsigi: ham.tahmin.alarm_esigi_olasilik, tasimaEsigi: TASIMA_ESIGI,
+  };
+  const varsayilanSaat = Number(ham.guncel.istasyonlar.find((i) => i.rol === 'ana').olcum_zamani.slice(11, 13));
+  const d = {
+    sekme: SEKMELER[q.get('sekme')] ? q.get('sekme') : 'ozet',
+    gun: sayiParam('gun', 0, 2, 0), saat: sayiParam('saat', 0, 23, varsayilanSaat),
+    seciliIs: null, vurguIs: null, deneme: null, katmanHassas: q.get('katman') === '1', kanit: sayiParam('kanit', 0, KANIT_GRAFIKLERI.length - 1, 0),
+  };
+  const asistan = asistanKur(() => ({ gunler: gunOzeti(gunler), ...baglamOlustur(v) }));
+  const sohbet = { mesajlar: [], yaziyor: false, taslak: '', servisVar: false };
+  const asistanOnbellek = new Map();
+
+  const degerlendir = () => { v.degerler = isler.map((is) => isDegerlendir(is, gunler, ham.gunIci, v.esik)); };
+  degerlendir();
+
+  /* ---------- Asistan: şablon hemen, dil modeli gelirse yerine geçer ---------- */
+  function asistanMetni(anahtar, is, de, sablon) {
+    if (d.deneme) anahtar += `|deneme|${JSON.stringify(d.deneme)}`;
+    if (!asistanOnbellek.has(anahtar)) {
+      asistanOnbellek.set(anahtar, { metin: sablon, kaynak: 'sablon' });
+      if (d.deneme) {
+        clearTimeout(asistanMetni.z);
+        asistanMetni.z = setTimeout(() => { if (asistanMetni.son === anahtar) asistanIste(anahtar, is, de, sablon); }, DENEME_LLM_BEKLEME_MS);
+      } else asistanIste(anahtar, is, de, sablon);
+    }
+    asistanMetni.son = anahtar;
+    const kayit = asistanOnbellek.get(anahtar);
+    const sonuc = { ...kayit, soruVar: false };
+    kayit.yeni = false;   // yumuşak geçiş yalnızca ilk gösterimde
+    return sonuc;
+  }
+  function asistanIste(anahtar, is, de, sablon) {
+    {
+      const istek = is
+        ? asistan.gerekce(isOzeti(is, de, gunler), gunOzeti(gunler), { sablon })
+        : asistan.brifing(gunOzeti(gunler), brifingOzeti(v), sablon);
+      istek.then((c) => {
+        if (c.kaynak !== 'llm') return;
+        asistanOnbellek.set(anahtar, { ...c, yeni: true });
+        const gorunen = is ? d.sekme === 'harita' && d.seciliIs === is.no : d.sekme === 'ozet';
+        if (gorunen && asistanMetni.son === anahtar) panelCiz();
+      }).catch(() => {});
+    }
+  }
+
+  /* ---------- Panel ---------- */
+  const icerik = el('panel-icerik');
+  function panelCiz() {
+    const s = SEKMELER[d.sekme];
+    el('panel-ust-yazi').textContent = s.ust;
+    el('panel-baslik').textContent = s.baslik;
+    let html;
+    if (d.sekme === 'ozet') {
+      const sablon = brifingMetni(gunler, isler, v.degerler);
+      html = ozetHtml(v, d, asistanMetni(`brifing|${isler.map((is) => `${is.gun}${is.saat}`).join('')}`, null, null, sablon));
+    } else if (d.sekme === 'harita') {
+      const i = isler.findIndex((is) => is.no === d.seciliIs);
+      if (i >= 0) {
+        const is = isler[i], de = v.degerler[i];
+        el('panel-baslik').textContent = 'İş ayrıntısı';
+        html = isAyrintiHtml(v, d, is, de, asistanMetni(`is|${is.no}|${is.gun}|${is.saat}|${is.karar}`, is, de, isGerekcesi(is, de).join('\n')));
+      } else html = isListesiHtml(v, d);
+    } else if (d.sekme === 'plan') html = planHtml(v);
+    else if (d.sekme === 'asistan') { sohbet.taslak = icerik.querySelector('[data-sohbet-formu] input')?.value ?? sohbet.taslak; sohbet.servisVar = asistan.durum.servisVar; html = sohbetHtml(sohbet); }
+    else html = kanitHtml(v, d.kanit);
+    icerik.innerHTML = html;
+  }
+
+  /* ---------- Tüm görünümü güncelle ---------- */
+  let sahne3b = null, cipler = null, istasyonKayitlari = [];
+  const cizelge = cizelgeKur(el('cizelge'), { saatDegisti: (h) => { d.saat = h; guncelle(false); } });
+
+  function baglamCiz() {
+    const g = gunler[d.gun];
+    el('baglam').innerHTML = `<b>${kac(g.ad)}</b> ${tarihKisa(g.hedef_tarihi)}<span class="ayrac"></span>${saatYaz(d.saat)}<span class="ayrac"></span>` +
+      `<span class="nokta" style="--r:${g.kirli ? 'var(--yuksek)' : 'var(--orta)'}"></span>şehir ${sayi(g.tahmin_pm10)} µg/m³ · aşım ${yuzde(g.asim_olasiligi)}`;
+  }
+
+  function sahneyiGuncelle() {
+    if (!sahne3b) return;
+    isler.forEach((is, i) => {
+      const de = v.degerler[i], bugun = is.gun === d.gun;
+      const toz = bugun && is.toz ? (de.kirliGun ? 1 : de.saatSorunu ? 0.6 : 0) : 0;
+      sahne3b.isGorunumu(is.no, { renk: bugun ? RENK[de.durum] : RENK.soluk, opaklik: bugun ? 1 : 0.4, secili: d.seciliIs === is.no || d.vurguIs === is.no, toz });
+    });
+    for (const s of istasyonKayitlari) {
+      const u = s.ist.rol === 'ana' ? gunler[d.gun] : s.ist.ufuklar[d.gun];
+      sahne3b.istasyonRengi(s, u.alarm_verildi ? RENK.yuksek : RENK[u.risk_seviyesi] || RENK.orta);
+    }
+    sahne3b.atmosferAyarla((gunler[d.gun].tahmin_pm10 - ATMOSFER_TEMIZ_PM) / ATMOSFER_ARALIK_PM);
+    cipler.guncelle(v, d);
+  }
+
+  function gorusuAyarla() {
+    if (!sahne3b) return;
+    const panelAcik = !document.body.classList.contains('panel-kapali');
+    const sol = PANEL_SOL_PX + (panelAcik ? el('panel').offsetWidth : 0);
+    const alt = d.sekme === 'harita' ? el('cizelge').offsetHeight : 0;
+    sahne3b.gorusKaydir(Math.round(sol / 2), Math.round(alt / 2));
+  }
+
+  function guncelle(panelDe = true) {
+    degerlendir();
+    document.body.classList.toggle('sekme-harita', d.sekme === 'harita');
+    document.body.classList.toggle('genis-panel', GENIS_SEKMELER.includes(d.sekme));
+    document.body.classList.toggle('sekme-asistan', d.sekme === 'asistan');
+    document.querySelectorAll('#ray [data-sekme]').forEach((b) => b.classList.toggle('etkin', b.dataset.sekme === d.sekme));
+    if (panelDe) panelCiz();
+    cizelge.ciz(v, d);
+    baglamCiz();
+    sahneyiGuncelle();
+    gorusuAyarla();
+  }
+
+  /* ---------- Eylemler ---------- */
+  const isBul = (no) => isler.find((is) => is.no === no);
+  const eylem = {
+    sekme(s) { d.sekme = s; if (s !== 'harita' && s !== 'plan') d.seciliIs = null; if (s !== 'asistan') d.vurguIs = null; guncelle(); setTimeout(gorusuAyarla, PANEL_GECIS_MS); },
+    gun(i) { d.gun = i; guncelle(); },
+    isSec(no) {
+      const is = isBul(no);
+      if (!is) return;
+      d.seciliIs = no; d.sekme = 'harita'; d.gun = is.gun; d.saat = is.saat;
+      el('panel').scrollTop = 0;
+      document.body.classList.remove('panel-kapali');
+      guncelle();
+      sahne3b?.iseUc(no);
+    },
+    liste() { d.seciliIs = null; guncelle(); },
+    tasi(no) {
+      const i = isler.findIndex((is) => is.no === no), de = v.degerler[i];
+      Object.assign(isler[i], { gun: de.yeniGun, saat: de.yeniSaat, karar: 'tasindi' });
+      if (d.seciliIs === no) { d.gun = de.yeniGun; d.saat = de.yeniSaat; }
+      guncelle();
+    },
+    kalsin(no) { isBul(no).karar = 'kalsin'; guncelle(); },
+    geri(no) { const is = isBul(no); Object.assign(is, { gun: is.ilkGun, saat: is.ilkSaat, karar: null }); if (d.seciliIs === no) { d.gun = is.gun; d.saat = is.saat; } guncelle(); },
+    uygula() { isler.forEach((is, i) => { if (v.degerler[i].durum === 'tasi' && is.karar !== 'tasindi') { degerlendir(); eylem.tasiSessiz(i); } }); guncelle(); },
+    tasiSessiz(i) { const de = v.degerler[i]; Object.assign(isler[i], { gun: de.yeniGun, saat: de.yeniSaat, karar: 'tasindi' }); },
+    sifirla() { isler.forEach((is) => Object.assign(is, { gun: is.ilkGun, saat: is.ilkSaat, karar: null })); guncelle(); },
+    hucre(no, gun) { const is = isBul(no); if (is.gun === gun) return; Object.assign(is, { gun, karar: 'elle' }); guncelle(); },
+  };
+
+  /* ---------- Deneme modu ---------- */
+  const denemeMenu = el('deneme-menu');
+  const denemeMenuCiz = () => { denemeMenu.innerHTML = denemeMenuHtml(modelGunleri, d.deneme ?? denemeBaslat(modelGunleri)); };
+  function denemeUygula(yeni) {
+    d.deneme = yeni;
+    gunler = yeni ? denemeGunleri(modelGunleri, yeni, v.alarmEsigi) : modelGunleri;
+    v.gunler = gunler; v.deneme = Boolean(yeni);
+    document.body.classList.toggle('deneme', Boolean(yeni));
+    el('deneme-serit').hidden = !yeni;
+    guncelle();
+  }
+  el('deneme-ac').addEventListener('click', () => { if (denemeMenu.hidden) denemeMenuCiz(); });
+  denemeMenu.addEventListener('input', (e) => {
+    if (!e.target.dataset.deneme) return;
+    const yeni = denemeGuncelle(d.deneme ?? denemeBaslat(modelGunleri), e.target);
+    const [i, alan] = e.target.dataset.deneme.split(':');
+    denemeMenu.querySelector(`[data-cikti="${i}:${alan}"]`).textContent = ciktiYaz(alan, yeni[i][alan]);
+    denemeUygula(yeni);
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-deneme-don]')) return;
+    denemeUygula(null);
+    if (!denemeMenu.hidden) denemeMenuCiz();
+  });
+
+  /* Panel içi olaylar (tek dinleyici) */
+  icerik.addEventListener('click', (e) => {
+    const h = e.target.closest('[data-gun],[data-is],[data-eylem],[data-sekme-git],[data-hucre],[data-kanit]');
+    if (!h) return;
+    if (h.dataset.gun != null) eylem.gun(Number(h.dataset.gun));
+    else if (h.dataset.is != null) eylem.isSec(Number(h.dataset.is));
+    else if (h.dataset.sekmeGit) eylem.sekme(h.dataset.sekmeGit);
+    else if (h.dataset.hucre) { const [no, g] = h.dataset.hucre.split(':').map(Number); eylem.hucre(no, g); }
+    else if (h.dataset.kanit != null) { d.kanit = Number(h.dataset.kanit); panelCiz(); }
+    else if (h.dataset.eylem === 'genislet') { const k = h.closest('.asistan'); k.classList.toggle('acik'); h.textContent = k.classList.contains('acik') ? 'Daha az göster' : 'Devamını göster'; }
+    else if (h.dataset.eylem === 'liste') eylem.liste();
+    else if (h.dataset.eylem === 'uygula') eylem.uygula();
+    else if (h.dataset.eylem === 'sifirla') eylem.sifirla();
+    else if (eylem[h.dataset.eylem]) eylem[h.dataset.eylem](d.seciliIs);
+  });
+  /* ---------- Asistan sohbeti ---------- */
+  function mesajlariKaydir() { const m = el('mesajlar'); if (m) m.scrollTop = m.scrollHeight; }
+  function vurgula(no) {
+    const is = isBul(no);
+    if (!is) return;
+    d.vurguIs = no; d.gun = is.gun;
+    guncelle(false);
+    sahne3b?.iseUc(no);
+  }
+  async function sohbetSor(soru, hazirId = null) {
+    if (sohbet.yaziyor || !soru) return;
+    sohbet.mesajlar.push({ kim: 'ben', metin: soru });
+    sohbet.yaziyor = true; sohbet.taslak = '';
+    panelCiz(); mesajlariKaydir();
+    const secili = isler.findIndex((is) => is.no === d.seciliIs);
+    const c = await asistan.sor(soru, secili >= 0 ? isOzeti(isler[secili], v.degerler[secili], gunler) : null);
+    let cevap;
+    if (c.metin) cevap = { kim: 'o', metin: c.metin, ...cevapCozumle(c.metin, v) };
+    else if (hazirId) cevap = { kim: 'o', ...yerelCevap(hazirId, v), cevrimdisi: true };
+    else cevap = { kim: 'o', metin: 'Asistan servisine şu an ulaşılamıyor. Yukarıdaki hazır sorular veriden yanıtlanabilir.' };
+    sohbet.mesajlar.push(cevap);
+    sohbet.yaziyor = false;
+    if (d.sekme === 'asistan') { panelCiz(); mesajlariKaydir(); }
+    if (cevap.isNo != null) vurgula(cevap.isNo);
+  }
+  icerik.addEventListener('click', (e) => {
+    const h = e.target.closest('[data-hazir]');
+    if (!h) return;
+    const s0 = HAZIR_SORULAR.find((x) => x.id === h.dataset.hazir);
+    if (s0) sohbetSor(s0.metin, s0.id);
+  });
+  icerik.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const soru = e.target.soru.value.trim();
+    const hazir = HAZIR_SORULAR.find((x) => x.metin.toLocaleLowerCase('tr-TR') === soru.toLocaleLowerCase('tr-TR'));
+    sohbetSor(soru, hazir?.id ?? null);
+  });
+
+  document.querySelectorAll('#ray [data-sekme]').forEach((b) => b.addEventListener('click', () => eylem.sekme(b.dataset.sekme)));
+  el('panel-daralt').addEventListener('click', () => { document.body.classList.add('panel-kapali'); gorusuAyarla(); });
+  el('panel-ac').addEventListener('click', () => { document.body.classList.remove('panel-kapali'); gorusuAyarla(); });
+  const acKapa = (dugme, kutu) => {
+    dugme.addEventListener('click', (e) => { e.stopPropagation(); kutu.hidden = !kutu.hidden; dugme.setAttribute('aria-expanded', String(!kutu.hidden)); });
+    document.addEventListener('click', (e) => { if (!kutu.hidden && !kutu.contains(e.target)) { kutu.hidden = true; dugme.setAttribute('aria-expanded', 'false'); } });
+  };
+  acKapa(el('kunye-ac'), el('kunye'));
+  acKapa(el('katman-ac'), el('katman-menu'));
+  acKapa(el('deneme-ac'), denemeMenu);
+  el('katman-hassas').checked = d.katmanHassas;
+  el('katman-hassas').addEventListener('change', (e) => { d.katmanHassas = e.target.checked; guncelle(false); });
+  if (q.get('panel') === '0') document.body.classList.add('panel-kapali');
+  /* ?deneme=20,80,10 (aşım %) veya 20:43,80:70,10:40 (aşım %:PM10) */
+  if (q.has('deneme')) {
+    const parcalar = q.get('deneme').split(',').slice(0, modelGunleri.length);
+    const taban = denemeBaslat(modelGunleri);
+    const yeni = taban.map((x, i) => {
+      const [a, p] = (parcalar[i] ?? '').split(':').map(Number);
+      return { asim: Number.isFinite(a) && a >= 0 && a <= YUZDE ? a / YUZDE : x.asim, pm: Number.isFinite(p) && p >= 0 ? p : x.pm };
+    });
+    denemeUygula(yeni);
+  }
+  if (q.get('menu') === 'deneme') { denemeMenuCiz(); denemeMenu.hidden = false; }
+
+  guncelle();
+
+  /* ---------- 3B sahne ---------- */
+  const maket = await maketHazir();
+  sahne3b = sahneKur(maket, ham.meta);
+  cipler = ciplerKur(el('cipler'), sahne3b, { isTiklandi: (no) => eylem.isSec(no) });
+  istasyonKayitlari = ham.tahmin.istasyonlar.filter((i) => i.rol === 'ana' || i.rol === 'ikincil').map((ist) => sahne3b.istasyonEkle(ist));
+  istasyonKayitlari.forEach((s) => cipler.istasyonCipi(s));
+  ham.hassas.yerler.forEach((y) => cipler.hassasCipi(y));
+  isler.forEach((is) => { sahne3b.isEkle(is); cipler.isCipi(is); });
+
+  let basildi = null;
+  const tuval = maket.renderer.domElement;
+  tuval.addEventListener('pointerdown', (e) => { basildi = [e.clientX, e.clientY]; });
+  tuval.addEventListener('pointerup', (e) => {
+    if (!basildi || Math.hypot(e.clientX - basildi[0], e.clientY - basildi[1]) > SAHNE_TIK_ESIGI_PX) return;
+    const no = sahne3b.tiklananIs(e.clientX, e.clientY);
+    if (no != null) eylem.isSec(no);
+  });
+
+  /* URL'deki etkileşimli durumlar (ekran görüntüsü ve sunum için) */
+  if (q.get('uygula') === '1') eylem.uygula();
+  const isParam = sayiParam('is', 1, isler.length, null);
+  if (isParam != null) {
+    eylem.isSec(isParam);
+    if (q.get('tasi') === '1') eylem.tasi(isParam);
+    if (q.has('saat')) { d.saat = sayiParam('saat', 0, 23, d.saat); guncelle(); }
+  }
+  if (q.has('sekme') && isParam == null) eylem.sekme(d.sekme);
+  const soruParam = HAZIR_SORULAR.find((x) => x.id === q.get('soru'));
+  if (soruParam) { eylem.sekme('asistan'); sohbetSor(soruParam.metin, soruParam.id); }
+  guncelle();
+
+  let once = performance.now();
+  function kare(t) {
+    const dt = Math.min(KARE_DT_SINIRI, (t - once) / 1000); once = t;
+    sahne3b.kare(dt, t / 1000);
+    cipler.kare();
+    requestAnimationFrame(kare);
+  }
+  requestAnimationFrame(kare);
+  window.ovaUygulama = { d, v, eylem };
+  document.body.dataset.uygulama = '1';
+}
+
+baslat().catch((h) => uyar(`Uygulama yüklenemedi: ${h.message}`));
+window.addEventListener('error', (e) => uyar(`Beklenmeyen hata: ${e.message}`));
+window.addEventListener('unhandledrejection', (e) => uyar(`Beklenmeyen hata: ${e.reason?.message ?? e.reason}`));
