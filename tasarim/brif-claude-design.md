@@ -27,7 +27,18 @@ Ciddi, sakin ve güven veren bir **kriz/operasyon merkezi**. Referans: UrbanOS t
 
 ### Harita alanı
 
-Tasarımda harita alanını **yer tutucu** olarak bırak. Yer tutucu yukarıda anlatılan açık maket görünümünde olsun. Gerçek ekran görüntüsü sonradan yerleştirilecek: **[DOLDURULACAK: harita ekran görüntüsü]**.
+Harita alanına ekteki gerçek ekran görüntülerini koy. İkisi de 1920×1080 ve bizim haritamızdan alındı:
+
+- `harita-genel.jpg`: Ova, Karasu ve şehrin tamamı. Genel bakış ekranı için.
+- `harita-yakin.jpg`: Şehir merkezi, binalar. Protokol oynatıcı ve takvim ekranı için.
+
+Haritanın üstündeki paneller bu görüntünün renkleriyle uyumlu olmalı. Zemin renkleri şöyle:
+- ova: açık yeşil
+- dağlar: kum ve bej
+- binalar: beyaz
+- nehir: mavi
+
+Haritayı yeniden çizme, stilini değiştirme. Görüntü yalnızca arka plan.
 
 Haritanın üstünde şu katmanlar görünür:
 

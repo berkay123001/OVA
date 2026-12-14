@@ -369,8 +369,143 @@ def arazi_indir() -> None:
     print(f"  {adet} yeni arazi karosu -> {hedef.relative_to(KOK)}")
 
 
+# ----------------------------------------------------------------- Microsoft bina tabanları
+# OSM'de Erzincan'ın yalnızca ~4 bin binası var; Microsoft Global ML Building Footprints ~38 bin.
+# Yükseklik alanı Erzincan için boş (-1): yükseklik taban alanından TEMSİLİ olarak türetilir, hiçbir hesapta kullanılmaz.
+MS_BBOX = [39.66, 39.38, 39.80, 39.65]  # güney, batı, kuzey, doğu
+
+
+def _quadkey(lat: float, lon: float, z: int) -> str:
+    import math
+    x = int((lon + 180) / 360 * 2 ** z)
+    s = math.sin(math.radians(lat))
+    y = int((0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)) * 2 ** z)
+    return "".join(str((1 if x & (1 << (i - 1)) else 0) + (2 if y & (1 << (i - 1)) else 0)) for i in range(z, 0, -1))
+
+
+def temsili_kat(alan: float) -> int:
+    """Görsel amaçlı kat sayısı: küçük taban müstakil ev, orta taban apartman, çok büyük taban hangar/okul (alçak)."""
+    if alan < 60:
+        return 1
+    if alan < 130:
+        return 2
+    if alan < 350:
+        return 4
+    if alan < 900:
+        return 5
+    return 2
+
+
+def binalar_ms_indir() -> None:
+    import csv, gzip, io, math
+    g, b, k, d = MS_BBOX
+    anahtarlar = {_quadkey(la, lo, 9) for la in (g, k) for lo in (b, d)}
+    r = requests.get("https://minedbuildings.z5.web.core.windows.net/global-buildings/dataset-links.csv", headers=UA, timeout=120)
+    r.raise_for_status()
+    satirlar = [s for s in csv.DictReader(io.StringIO(r.text)) if s["QuadKey"] in anahtarlar and s["Location"] == "Turkey"]
+    kx = 111320 * math.cos(math.radians((g + k) / 2))
+    ozellik = []
+    for s in satirlar:
+        print(f"  Microsoft karo {s['QuadKey']} ({s['Size']}) indiriliyor")
+        icerik = requests.get(s["Url"], headers=UA, timeout=300).content
+        with gzip.open(io.BytesIO(icerik), "rt", encoding="utf-8") as f:
+            for satir in f:
+                geo = json.loads(satir)["geometry"]
+                halka_ = geo["coordinates"][0]
+                lon0, lat0 = halka_[0]
+                if not (g <= lat0 <= k and b <= lon0 <= d):
+                    continue
+                alan = abs(sum((halka_[i][0] * halka_[i + 1][1] - halka_[i + 1][0] * halka_[i][1])
+                               for i in range(len(halka_) - 1))) / 2 * kx * 110540
+                kat = temsili_kat(alan)
+                ozellik.append({"type": "Feature",
+                                "properties": {"fid": len(ozellik), "alan": round(alan), "kat": kat, "yukseklik": kat * 3.1},
+                                "geometry": {"type": "Polygon",
+                                             "coordinates": [[[round(x, 6), round(y, 6)] for x, y in halka_]]}})
+    print(f"  {len(ozellik)} bina (Microsoft, yükseklik TEMSİLİ)")
+    yaz("binalar_ms.geojson", {"type": "FeatureCollection",
+                               "kaynak": "Microsoft Global ML Building Footprints (ODbL); yükseklik temsili",
+                               "features": ozellik})
+
+
+# ----------------------------------------------------------------- Zemin (ESA WorldCover)
+# 10 m arazi örtüsü sınıfları, kendi açık maket paletimizle boyanıp tek bir PNG olarak haritaya serilir.
+ZEMIN_ALAN = [39.50, 39.10, 40.00, 39.95]  # güney, batı, kuzey, doğu (arazi karolarıyla aynı)
+ZEMIN_PALET = {   # WorldCover sınıfı -> renk (açık, canlı maket)
+    10: (94, 150, 88),     # ağaçlık
+    20: (176, 178, 128),   # çalılık
+    30: (214, 204, 160),   # çayır / bozkır (dağ yamaçları)
+    40: (196, 214, 132),   # tarım (ova)
+    50: (212, 203, 188),   # yerleşim
+    60: (228, 210, 178),   # çıplak / seyrek bitki
+    70: (247, 249, 251),   # kar, buz
+    80: (127, 184, 224),   # su
+    90: (143, 199, 176),   # sulak alan
+    95: (110, 170, 120),   # mangrov
+    100: (214, 214, 194),  # yosun, liken
+}
+
+
+def zemin_indir(adim_m: float = 20) -> None:
+    import math, struct, zlib
+    import numpy as np
+    from PIL import Image
+    url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E039_Map.tif"
+    bas = requests.get(url, headers={**UA, "Range": "bytes=0-65535"}, timeout=60).content
+    bo = "<" if bas[:2] == b"II" else ">"
+    ifd = struct.unpack(bo + "I", bas[4:8])[0]
+    etiket = {}
+    for i in range(struct.unpack(bo + "H", bas[ifd:ifd + 2])[0]):
+        t, ty, c, v = struct.unpack(bo + "HHII", bas[ifd + 2 + i * 12: ifd + 14 + i * 12])
+        etiket[t] = (ty, c, v)
+    assert etiket[259][2] == 8, "WorldCover deflate bekleniyordu"
+    gen, kare = etiket[256][2], etiket[322][2]
+    n_kol = math.ceil(gen / kare)
+    ofs = struct.unpack(bo + f"{etiket[324][1]}I", bas[etiket[324][2]: etiket[324][2] + 4 * etiket[324][1]])
+    say = struct.unpack(bo + f"{etiket[325][1]}I", bas[etiket[325][2]: etiket[325][2] + 4 * etiket[325][1]])
+    der = 3 / gen  # derece / piksel (karo 39-42 K, 39-42 D)
+    g, b, k, d = ZEMIN_ALAN
+    r0, r1 = int((42 - k) / der) // kare, int((42 - g) / der) // kare
+    c0, c1 = int((b - 39) / der) // kare, int((d - 39) / der) // kare
+    mozaik = np.zeros(((r1 - r0 + 1) * kare, (c1 - c0 + 1) * kare), np.uint8)
+    for r in range(r0, r1 + 1):
+        for c in range(c0, c1 + 1):
+            i = r * n_kol + c
+            for deneme in range(4):
+                try:
+                    ham = requests.get(url, headers={**UA, "Range": f"bytes={ofs[i]}-{ofs[i] + say[i] - 1}"}, timeout=60).content
+                    break
+                except requests.RequestException:
+                    if deneme == 3:
+                        raise
+                    time.sleep(3)
+            mozaik[(r - r0) * kare:(r - r0 + 1) * kare, (c - c0) * kare:(c - c0 + 1) * kare] = \
+                np.frombuffer(zlib.decompress(ham), np.uint8).reshape(kare, kare)
+    lat_ust, lon_sol = 42 - r0 * kare * der, 39 + c0 * kare * der
+    # Web Mercator'a yeniden örnekle (MapLibre image kaynağı köşeleri doğrusal yerleştirir)
+    my = lambda la: math.log(math.tan(math.pi / 4 + math.radians(la) / 2))
+    gen_px = int((d - b) * 111320 * math.cos(math.radians((g + k) / 2)) / adim_m)
+    yuk_px = int((k - g) * 110540 / adim_m)
+    lons = b + (np.arange(gen_px) + 0.5) / gen_px * (d - b)
+    ys = my(k) - (np.arange(yuk_px) + 0.5) / yuk_px * (my(k) - my(g))
+    lats = np.degrees(2 * np.arctan(np.exp(ys)) - math.pi / 2)
+    ri = ((lat_ust - lats) / der).astype(int).clip(0, mozaik.shape[0] - 1)
+    ci = ((lons - lon_sol) / der).astype(int).clip(0, mozaik.shape[1] - 1)
+    sinif = mozaik[ri[:, None], ci[None, :]]
+    lut = np.zeros((256, 3), np.uint8)
+    lut[:] = (228, 210, 178)
+    for s, renk in ZEMIN_PALET.items():
+        lut[s] = renk
+    yol = CIKTI / "zemin.png"
+    Image.fromarray(lut[sinif]).save(yol, optimize=True)
+    yaz("zemin.json", {"kaynak": "ESA WorldCover 10 m 2021 v200 (CC BY 4.0), kendi paletimizle",
+                       "koseler": [[b, k], [d, k], [d, g], [b, g]], "boyut": [gen_px, yuk_px]})
+    print(f"  -> {yol.relative_to(KOK)}  {gen_px}x{yuk_px} px ({yol.stat().st_size / 1024:.0f} KB)")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    parcalar = sys.argv[1:] or ["osm", "deprem", "hava", "arazi"]
+    parcalar = sys.argv[1:] or ["osm", "deprem", "hava", "arazi", "binalar_ms", "zemin"]
     for parca in parcalar:
-        {"osm": osm_indir, "noktalar": lambda: osm_indir(True), "deprem": deprem_indir, "hava": hava_indir, "arazi": arazi_indir}[parca]()
+        {"osm": osm_indir, "noktalar": lambda: osm_indir(True), "deprem": deprem_indir, "hava": hava_indir,
+         "arazi": arazi_indir, "binalar_ms": binalar_ms_indir, "zemin": zemin_indir}[parca]()
