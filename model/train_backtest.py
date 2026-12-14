@@ -520,8 +520,10 @@ def run_midnight_backtest(
     }
 
     daily_pred_rows: list[pd.DataFrame] = []
+    oof_cal_rows: list[pd.DataFrame] = []
     replay_2024_12: dict = {}
     prod_dir = artifacts_dir / "models_production"
+    oof_cal_start = "2024-01-01"
 
     daily_specs = [
         ("NoFutWeather HGB (Alt Sinir)", "no_fut_weather", "hgb_log", "2023-01-01"),
@@ -835,8 +837,10 @@ def run_1600_backtest(
     }
 
     daily_pred_rows: list[pd.DataFrame] = []
+    oof_cal_rows: list[pd.DataFrame] = []
     replay_2024_12: dict = {}
     prod_dir = artifacts_dir / "models_production"
+    oof_cal_start = "2024-01-01"
 
     daily_1600_specs = [
         ("NoFutWeather 16:00 HGB (Alt Sinir)", "no_fut_weather", "hgb_log", base_min_issue),
@@ -897,7 +901,7 @@ def run_1600_backtest(
                     print(fmt_row(cname, m), flush=True)
 
                 probs_oper = run_daily_walk_forward(
-                    X_oper, meta_ref, h, "clf_ens", parallel, min_issue_date=base_min_issue
+                    X_oper, meta_ref, h, "clf_ens", parallel, min_issue_date=base_min_issue, test_start=oof_cal_start
                 )
                 probs_pure = run_daily_walk_forward(
                     X_pure, meta_pure, h, "clf_ens", parallel, min_issue_date=PURE_PREV_START
@@ -912,7 +916,28 @@ def run_1600_backtest(
                     print(fmt_row(lbl, mc, is_clf=True), flush=True)
 
                 q_oper = run_daily_walk_forward(
-                    X_oper, meta_ref, h, "quantiles", parallel, min_issue_date=base_min_issue
+                    X_oper, meta_ref, h, "quantiles", parallel, min_issue_date=base_min_issue, test_start=oof_cal_start
+                )
+                oof_mask = (
+                    (meta_ref["target_date"] >= oof_cal_start)
+                    & (meta_ref["target_date"] <= TEST_END)
+                    & meta_ref["y_true"].notna()
+                )
+                oof_cal_rows.append(
+                    pd.DataFrame(
+                        {
+                            "station_name": st,
+                            "horizon_days": h,
+                            "issue_date": meta_ref.loc[oof_mask, "issue_date"].values,
+                            "decision_time": meta_ref.loc[oof_mask, "decision_time"].values,
+                            "target_date": meta_ref.loc[oof_mask, "target_date"].values,
+                            "y_true": meta_ref.loc[oof_mask, "y_true"].values,
+                            "prob_raw": probs_oper.loc[oof_mask].values,
+                            "p10_raw": q_oper.loc[oof_mask, "p10"].values,
+                            "p50_raw": q_oper.loc[oof_mask, "p50"].values,
+                            "p90_raw": q_oper.loc[oof_mask, "p90"].values,
+                        }
+                    )
                 )
                 q_ev = q_oper.loc[eval_mask]
                 cov80 = float(((yt >= q_ev["p10"]) & (yt <= q_ev["p90"])).mean())
@@ -1054,6 +1079,15 @@ def run_1600_backtest(
             json.dump(replay_2024_12, f, ensure_ascii=False, indent=2)
         with open(artifacts_dir / metrics_filename, "w", encoding="utf-8") as f:
             json.dump(summary, f, ensure_ascii=False, indent=2)
+        if preds_filename == "daily_backtest_1600.parquet":
+            pd.concat(oof_cal_rows, ignore_index=True).to_parquet(
+                artifacts_dir / "oof_1600_2024_2026.parquet", index=False
+            )
+            from model.decision_eval import run_decision_evaluation_1600
+
+            run_decision_evaluation_1600(
+                data_dir=data_dir, artifacts_dir=artifacts_dir, recompute_oof=False, n_jobs=n_jobs
+            )
 
     print(f"\n16:00 TRT backtest completed in {time.time() - t_all:.1f}s -> {artifacts_dir}", flush=True)
     return summary
