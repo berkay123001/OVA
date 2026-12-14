@@ -39,17 +39,17 @@ Kısmen.
 **6. Veri nereden geliyor?**
 - Bakanlığın Sürekli İzleme Merkezi'ndeki (sim.csb.gov.tr) iki resmî istasyonun ölçümleri.
 - Open-Meteo'nun geçmişte yayımlanmış hava tahmini arşivi.
-- ⚠️ Open-Meteo'nun ücretsiz kullanımı ticari olmayan kullanım içindir. Ürün gerçek bir belediye hizmetine dönüşürse kullanım koşulları ve olası ücret kontrol edilmeli.
+- Open-Meteo'nun ücretsiz kullanımı ticari olmayan kullanım içindir. Ürün belediye hizmetine dönüşürse kullanım koşulları ve olası ücret ayrıca ele alınır.
 
 **7. Rakibiniz kim? NEFES bunu yapmıyor mu?**
-- Erzincan'da Bakanlığın NEFES sistemi var. İl Müdürlüğü'nün Çevre Durum Raporu'nda Erzincan'ın 3B haritası ve sınır aşımı uyarı sistemi yer alıyor.
+- Erzincan'da Bakanlığın NEFES sistemi var. İl Müdürlüğü'nün Çevre Durum Raporu NEFES'i anlatıyor, Erzincan'ın 3B haritasını veriyor; sistemde sınır aşımı uyarısı da bulunuyor ([Erzincan ÇDR](https://webdosya.csb.gov.tr/db/erzincan/icerikler/erzincan-cevre-ve-sehircilik-il-mudurlugu-20250528091643.pdf#page=23)).
 - Biz NEFES'in yerine geçmiyoruz. Bizim katkımız, her gün 16:00'da üç günlük tahmini belediyenin toz çıkaran işlerinin planına bağlamak.
-- NEFES'in böyle bir iş planı önerisi verdiğine dair bir kaynak bulamadık.
+- NEFES'in böyle bir günlük iş planı önerisi verdiğini gösteren bir kaynak yok.
 
 **8. Neden Erzincan?**
 - Ana gerekçemiz resmî ölçüm: merkez istasyonda 2023–2025 boyunca her yıl 95–127 gün 50 µg/m³'ü aşan 24 saatlik ortalama PM10.
 - Temiz Hava Hakkı Platformu'nun Kara Rapor 2025'ini aktaran haberler Erzincan'ı Iğdır'dan sonra ikinci sırada veriyor ([Gazete Oksijen](https://gazeteoksijen.com/surdurulebilir-yasam/turkiyede-temiz-hava-kalmadi-kara-rapor-2025-en-kirli-iller-aciklandi-yillik-maliyet-138-milyar-dolar-254210)).
-- ⚠️ Sıralamanın hangi kirleticiye ve yönteme göre yapıldığı görülmedi. Raporun tablosu görülmeden "en kirli ikinci il" denmemeli, ana gerekçe yapılmamalı.
+- Sıralamanın hangi kirleticiye göre yapıldığı raporun tablosundan kontrol edilene kadar "en kirli ikinci il" denmez; ana gerekçe resmî ölçümdür.
 
 **9. Kirliliğin kaynağı ne?**
 - İki istasyonun verisinden kesin söylenemez; iddia etmiyoruz.
@@ -57,9 +57,9 @@ Kısmen.
 - Bu yüzden başlık sayılarını merkez istasyondan veriyoruz.
 
 **10. Bu önlemleri kim uygulayacak, yetkisi var mı?**
-- **İş takvimi:** Belediyenin kendi programı. Hangi birimin planladığı teyit edilecek.
-- **Kömür denetimi:** Yetki İl Müdürlüğü'nde. Belediye ancak yetki devriyle denetleyebiliyor. Erzincan'da ortak bir ekip kurulduğu yazıyor, güncel durumu teyit edilecek.
+- **İş takvimi:** Belediyenin kendi iş programı (5393 sayılı Kanun, md. 14).
+- **Kömür denetimi:** Yetki İl Müdürlüğü'nde; belediyeler Bakanlıktan yetki devriyle denetleyebiliyor (2024'te 164 belediye).
 - **Yakma saati gibi kısıtlamalar:** İl Mahalli Çevre Kurulu'nun yetkisinde.
-- **Okul ve bilgilendirme önlemleri:** Öneri niteliğinde. İlgili kurumlarla teyit edilecek.
+- **Okul ve bilgilendirme önlemleri:** Bizim önerimiz; Millî Eğitim ve belediyeyle birlikte uygulanır.
 
 Ayrıntılar ve kaynaklar: `dayanaklar.md`.

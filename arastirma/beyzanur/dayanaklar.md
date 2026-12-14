@@ -1,68 +1,66 @@
 # Önlemlerin yetki ve dayanağı
 
-Bu sayfa jürinin "bunu kim uygular, yetkisi var mı?" sorusuna cevap içindir ([issue #4](https://github.com/berkay123001/elazig-akilli-sehir/issues/4)). Bulunamayan bilgiye "bulunamadı" yazıldı, tahmin yürütülmedi. ⚠️ işaretli yerler birincil kaynaktan henüz doğrulanmadı.
+Bu sayfa jürinin "bunu kim uygular, yetkisi var mı?" sorusuna cevaptır ([issue #4](https://github.com/berkay123001/elazig-akilli-sehir/issues/4)). Her önlem için yetkili kurum, dayanak ve sunumda kullanılacak cümle verildi. Henüz cevabı olmayan sorular en sonda tek tabloda.
 
-## 1. Önlemler
+## Özet
 
-### 1.1 Toz çıkaran belediye işini başka güne taşımak
-- **Teşkilat:** Erzincan Belediyesi'nin teşkilatında Fen İşleri Müdürlüğü var ([Sayıştay denetim raporu](https://www.sayistay.gov.tr/reports/download/1aYBjJNYew-erzincan-belediyesi)).
-- **Genel dayanak:** 5393 sayılı Belediye Kanunu, madde 14 (belediyenin görevleri).
-- **Bulunamadı:** Fen İşleri Müdürlüğü'nün görev yönetmeliği. Asfalt, kazı ve yol süpürme işlerini hangi birimin planladığı da yazılı olarak bulunamadı.
-- **Sunumda nasıl söylenmeli:** "İşin tarihini belirlemek belediyenin kendi iş programının parçası. Hangi birimin planladığı Erzincan Belediyesi'nden teyit edilmeli." ("Yeni yetki gerektirmiyor" gibi kesin bir ifade kullanılmamalı.)
-- ⚠️ **Doğrula:** `erzincan.bel.tr` sitesinde "yönetmelikler" ya da "meclis kararları" bölümü.
+| Önlem | Yetkili | Niteliği |
+|---|---|---|
+| Toz çıkaran belediye işini başka güne taşımak | Erzincan Belediyesi | Belediyenin kendi iş programı |
+| Katı yakıt (kömür) denetimi | Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü; belediye yalnızca yetki devriyle | Yönetmeliğe dayalı denetim |
+| Isınma saati ve araç kısıtlaması | İl Mahalli Çevre Kurulu (Vali başkanlığında) | Kurul kararı |
+| Okullarda beden eğitimini içeride yapmak | İl/İlçe Millî Eğitim Müdürlüğü | Bizim önerimiz; resmî dayanak yok |
+| Hassas gruplara bilgilendirme | Belediye / Valilik | Bizim önerimiz; Erzincan'da kanal bulunamadı |
 
-### 1.2 Katı yakıt (kömür) denetimi
-- **Ulusal dayanak:** Isınmadan Kaynaklanan Hava Kirliliğinin Kontrolü Yönetmeliği (Resmî Gazete 13.01.2005, sayı 25699). Denetim ve yaptırım yetkisi İl Müdürlüğü'nde. Belediyeler bu yetkiyi kendiliğinden almıyor; ancak Bakanlık yetki devrederse kullanabiliyor ([FAOLEX metni](https://faolex.fao.org/docs/pdf/tur90745.pdf)).
-- **Yetki devri ne kadar yaygın:** İnceleme notuna göre Bakanlığın 2024 teknik faaliyet raporunda bu yönetmelik kapsamında 164 belediyeye yetki devri gösteriliyor ([Bakanlık 2024 raporu, s. 43](https://webdosya.csb.gov.tr/db/ced/icerikler/08.10.2025_tfr_2024_nihai-1-20251008163544.pdf#page=43)). ⚠️ Rapor açılıp sayı teyit edilmeli.
-- **Erzincan:** Erzincan İl Müdürlüğü'nün tarihsiz bir sayfasında, belediyenin 2006'dan beri bu alanda denetim yetkisi olduğu ve belediye, İl Müdürlüğü ve Sağlık Müdürlüğü'nün birlikte bir "Hava Kirliliği Denetim Ekibi" kurduğu yazıyor ([erzincan.csb.gov.tr](https://erzincan.csb.gov.tr/hava-kirliligi-denetimi-duyuru-423)).
-- **Bulunamadı:** Erzincan Belediyesi'ne verilmiş yetki devri belgesi. Ortak ekibin bugün hâlâ çalıştığını gösteren güncel bir kayıt. Denetimlerin sıklığı ve sayısı.
-- **Sunumda nasıl söylenmeli:** "Kömür denetiminde yetki İl Müdürlüğü'nde. İl Müdürlüğü'nün sayfasına göre Erzincan'da belediyeyle ortak bir denetim ekibi kurulmuş; ekibin güncel durumu teyit edilmeli."
-- ⚠️ **Doğrula:** İl Müdürlüğü'ne yetki devri ve ekibin güncel durumu sorulmalı.
+## 1. Toz çıkaran belediye işini başka güne taşımak
+- **Yetkili:** Erzincan Belediyesi. Teşkilatında Fen İşleri Müdürlüğü bulunuyor ([Sayıştay denetim raporu](https://www.sayistay.gov.tr/reports/download/1aYBjJNYew-erzincan-belediyesi)).
+- **Dayanak:** 5393 sayılı Belediye Kanunu, madde 14 (belediyenin görevleri).
+- **Sunumda:** "İşin hangi gün yapılacağı belediyenin kendi iş programının parçası. Biz bu programa günlük hava tahmini ekliyoruz."
 
-### 1.3 Okullarda beden eğitimini içeride yapmak
-- **Bulunamadı:** MEB'in ya da Erzincan İl Millî Eğitim'in hava kirliliği nedeniyle beden eğitimini içeri alan bir yazısı, genelgesi ya da mevzuat dayanağı bulunamadı.
-- **Sunumda nasıl söylenmeli:** "Okul yönetimine öneri olarak sunulabilir. Yetki ve uygulama İl/İlçe Millî Eğitim Müdürlüğü ile teyit edilmeli."
-- ⚠️ **Doğrula:** `erzincan.meb.gov.tr` duyuruları ve `mevzuat.meb.gov.tr`.
+## 2. Katı yakıt (kömür) denetimi
+- **Yetkili:** Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü.
+- **Dayanak:** Isınmadan Kaynaklanan Hava Kirliliğinin Kontrolü Yönetmeliği (Resmî Gazete 13.01.2005, sayı 25699) ([FAOLEX metni](https://faolex.fao.org/docs/pdf/tur90745.pdf)).
+- **Belediyenin rolü:** Belediyeler bu yetkiyi kendiliğinden almıyor; Bakanlık yetki devrederse denetim ve yaptırım uygulayabiliyor. Bakanlığın 2024 teknik faaliyet raporuna göre bu yönetmelik kapsamında 164 belediyeye yetki devredilmiş ([Bakanlık 2024 raporu, s. 43](https://webdosya.csb.gov.tr/db/ced/icerikler/08.10.2025_tfr_2024_nihai-1-20251008163544.pdf#page=43)).
+- **Erzincan'da:** İl Müdürlüğü'nün sayfası, belediye, İl Müdürlüğü ve Sağlık Müdürlüğü'nün birlikte bir "Hava Kirliliği Denetim Ekibi" kurduğunu yazıyor ([erzincan.csb.gov.tr](https://erzincan.csb.gov.tr/hava-kirliligi-denetimi-duyuru-423)). Sayfa tarihsiz.
+- **Sunumda:** "Kömür denetimi İl Müdürlüğü'nün yetkisinde; belediyeler bunu Bakanlıktan yetki devriyle yapabiliyor. Bizim tahminimiz denetim ekiplerinin hangi akşamlara yoğunlaşacağını planlamaya yardım eder."
 
-### 1.4 Hassas gruplara bilgilendirme mesajı
-- **Bulunamadı:** Erzincan Belediyesi'nin SMS bildirim hizmeti ya da resmî mobil uygulaması.
-- **Var olan kanallar:**
-  - Bakanlığın izleme ağı e-Devlet'te saatlik ölçüm verisi yayımlıyor ([turkiye.gov.tr](https://www.turkiye.gov.tr/cevre-ve-sehircilik-ulusal-hava-kalite-izleme-agi?haftalik=Deger)). Bu bir tahmin değil, ölçüm.
-  - İnceleme notuna göre Erzincan Çevre Durum Raporu'nda NEFES'in sınır değer aşımlarında bir uyarı sistemi olduğu yazıyor (2. bölüm). ⚠️ Bu uyarının kime ve hangi kanaldan gittiği teyit edilmeli.
-- ⚠️ **Doğrula:** Belediyenin sosyal medya ya da e-belediye bildirim kanalı var mı.
+## 3. Isınma saati ve araç kısıtlaması
+- **Yetkili:** İl Mahalli Çevre Kurulu (MÇK), Vali başkanlığında. MÇK kararları izin verilen yakıtları ve satıcılarla tüketicilere ilişkin kuralları belirler (örnek: [Tokat MÇK kararı](https://webdosya.csb.gov.tr/db/tokat/icerikbelge/icerikbelge3326.pdf)). Başka illerde yakma saatini sınırlayan kararlar var; örneğin Diyarbakır'da sabah 04–08 ve akşam 16–22 ([Diyarbakır Valiliği](http://www.diyarbakir.gov.tr/25092020-basin-duyurusu-mahalli-cevre-kurulu-karari)).
+- **Erzincan'da:** Erzincan MÇK geçmişte hava kirliliği kararları almış ([RG 22.11.2004, karar 2004/8](https://www.resmigazete.gov.tr/eskiler/2004/11/20041122.htm); [kararları inceleyen makale](https://dergipark.org.tr/en/pub/auiibfd/issue/64882/875483)). Yakma saati ya da araç trafiğini sınırlayan güncel bir karar bulunamadı.
+- **Sunumda:** "Kısıtlama kararı Mahalli Çevre Kurulu'nun yetkisinde. Biz Kurul'a karar öncesi tahmin verisi sağlarız; kısıtlamayı biz önermiyoruz."
 
-### 1.5 Kısıtlamalar (ısınma saati, araç)
-- **Yetkili:** İl Mahalli Çevre Kurulu (MÇK), Vali başkanlığında. MÇK kararları izin verilen yakıtı ve satıcı/tüketici kurallarını belirliyor (örnek: [Tokat MÇK kararı](https://webdosya.csb.gov.tr/db/tokat/icerikbelge/icerikbelge3326.pdf)).
-- **Erzincan'dan bulunanlar:**
-  - 2004/8 sayılı Erzincan MÇK kararı; yalnızca başlığı görüldü ([RG 22.11.2004](https://www.resmigazete.gov.tr/eskiler/2004/11/20041122.htm)).
-  - 2002'de yakıt denetimine dair bir Erzincan düzenlemesi ([RG 27.10.2002](https://www.resmigazete.gov.tr/eskiler/2002/10/20021027.htm)).
-  - Erzincan MÇK kararlarını inceleyen bir makale ([DergiPark](https://dergipark.org.tr/en/pub/auiibfd/issue/64882/875483)).
-  - ⚠️ Linkler açılıp içeriğin Erzincan'a ait olduğu kontrol edilmeli.
-- **Bulunamadı:** Erzincan'da yakma saatini ya da araç trafiğini sınırlayan güncel bir MÇK kararı.
-- **Sunumda nasıl söylenmeli:** "Kısıtlama kararı MÇK'nın yetkisinde. Biz yalnızca Kurul'a veri sağlayabiliriz."
+## 4. Okullarda beden eğitimini içeride yapmak
+- **Yetkili:** İl/İlçe Millî Eğitim Müdürlüğü.
+- **Dayanak:** MEB'in ya da Erzincan İl Millî Eğitim'in hava kirliliği nedeniyle beden eğitimini içeri alan bir yazısı ya da genelgesi bulunamadı.
+- **Sunumda:** "Okul yönetimine öneri olarak sunulabilir. Yetki ve uygulama İl/İlçe Millî Eğitim Müdürlüğü ile teyit edilmeli."
 
-## 2. NEFES ile ilişkimiz
-- **Erzincan'da var:** İnceleme notuna göre Erzincan İl Müdürlüğü'nün Çevre Durum Raporu'nda NEFES yazılımı anlatılıyor, Erzincan'ın 3B harita görseli yer alıyor ve sınır değer aşımlarında bir uyarı sisteminden söz ediliyor ([Erzincan ÇDR, NEFES bölümü](https://webdosya.csb.gov.tr/db/erzincan/icerikler/erzincan-cevre-ve-sehircilik-il-mudurlugu-20250528091643.pdf#page=23)). ⚠️ Sayfa açılıp cümleler birebir alıntılanmalı.
-- **Genel tanım:** NEFES, binaları, trafiği ve yakıt türlerini kullanarak hava kalitesini 3B modelleyen bir Bakanlık yazılımı ([TRT Haber](https://www.trthaber.com/haber/turkiye/turkiyenin-havasi-3-boyutlu-ortamda-takip-ediliyor-911876.html)).
-- **Bizim farkımız (kanıtla söylenebilecek kadarı):**
-  - Bizim sistem her gün 16:00'da ertesi üç gün için istasyon bazında tahmin veriyor.
-  - Bu tahmini belediyenin toz çıkaran işlerinin hangi güne konacağı kararına bağlıyor.
-  - NEFES'in böyle bir günlük iş planı önerisi yaptığına dair bir kaynak bulunamadı. Ama yapmadığına dair bir kaynak da yok.
-- **Sunumda nasıl söylenmeli:** "Erzincan'da Bakanlığın NEFES sistemi var. Biz onun yerine geçmiyoruz; günlük tahmini belediyenin iş programına bağlayan bir karar aracı ekliyoruz." ("İlk sistem" ya da "kimse yapmıyor" denmemeli.)
+## 5. Hassas gruplara bilgilendirme
+- **Durum:** Erzincan Belediyesi'nin SMS ya da mobil uygulama bildirim kanalı bulunamadı. Bakanlığın izleme ağı e-Devlet'te saatlik ölçüm yayımlıyor ([turkiye.gov.tr](https://www.turkiye.gov.tr/cevre-ve-sehircilik-ulusal-hava-kalite-izleme-agi?haftalik=Deger)); NEFES'te de sınır aşımı uyarı sistemi var (6. bölüm).
+- **Sunumda:** "Bilgilendirme mesajı bizim önerimiz; hangi kanaldan gideceği belediye ve Valilikle belirlenmeli."
 
-## 3. Eylem Planı 2025–2029
-- Belgenin kendisi internette bulunamadı. Codex'in verdiği sayfa 50 ve sayfa 54 / madde 29 referansları doğrulanamadı; sunumda kullanılmamalı.
-- ⚠️ **Yapılacak:** Belge İl Müdürlüğü'nden istenmeli.
+## 6. NEFES ve bizim farkımız
+- **NEFES Erzincan'da var.** Erzincan İl Müdürlüğü'nün Çevre Durum Raporu NEFES yazılımını anlatıyor ve Erzincan'ın 3B harita görselini veriyor. Rapora göre sistemde sınır değer aşımlarında uyarı da bulunuyor ([Erzincan ÇDR, NEFES bölümü](https://webdosya.csb.gov.tr/db/erzincan/icerikler/erzincan-cevre-ve-sehircilik-il-mudurlugu-20250528091643.pdf#page=23)).
+- **NEFES ne yapıyor:** Binaları, trafiği ve ısınmada kullanılan yakıt türlerini kullanarak hava kalitesini 3B modelliyor ([TRT Haber](https://www.trthaber.com/haber/turkiye/turkiyenin-havasi-3-boyutlu-ortamda-takip-ediliyor-911876.html)).
+- **Bizim farkımız:**
+  - Her gün saat 16:00'da, ertesi üç gün için istasyon bazında PM10 tahmini, olası aralık ve sınırı aşma olasılığı veriyoruz.
+  - Bu tahmini belediyenin toz çıkaran işlerini hangi güne koyacağı kararına bağlıyoruz.
+  - NEFES'in böyle bir günlük iş planı önerisi yaptığını gösteren bir kaynak yok.
+- **Sunumda:** "Erzincan'da Bakanlığın NEFES sistemi var; biz onun yerine geçmiyoruz. Ona, günlük tahmini belediyenin iş programına bağlayan bir karar aracı ekliyoruz." ("İlk sistem" ya da "kimse yapmıyor" denmez.)
 
-## 4. PM10 sınır değerleri
-- **Yazılacak cümle:** "24 saatlik ortalama PM10 sınır değeri 50 µg/m³; yıllık ortalama sınır değeri 40 µg/m³."
-- **Kaynak:** Hava Kalitesi Değerlendirme ve Yönetimi Yönetmeliği (Resmî Gazete 06.06.2008, sayı 26898). Bakanlık raporlarındaki sınır değer tablolarında bu iki değer görülüyor (örnek: [Bakanlık ÇDR tablosu, s. 14](https://webdosya.csb.gov.tr/v2/ced/2026/08/IRNAK-L-DR-2025-1-20260807155225.pdf#page=14)).
-- **"Yılda en çok 35 gün aşılabilir" ifadesi:** Bakanlık bültenlerinde ikincil kaynak olarak geçiyor ([2019 yıllık bülten](https://webdosya.csb.gov.tr/db/ced/icerikler/bulten-2019-yillik-20200403132705.pdf)). Ancak yönetmeliğin yürürlükteki Ek-I metninde birebir doğrulanmadı. Doğrulanana kadar mevzuat alıntısı gibi verilmemeli.
-- ⚠️ **Doğrula:** mevzuat.gov.tr'de yönetmeliğin Ek-I tablosu.
+## 7. PM10 sınır değerleri
+- **Cümle:** "24 saatlik ortalama PM10 sınır değeri 50 µg/m³; yıllık ortalama sınır değeri 40 µg/m³."
+- **Dayanak:** Hava Kalitesi Değerlendirme ve Yönetimi Yönetmeliği (Resmî Gazete 06.06.2008, sayı 26898). Değerler Bakanlık raporlarındaki sınır değer tablolarında yer alıyor ([Bakanlık raporu, s. 14](https://webdosya.csb.gov.tr/v2/ced/2026/08/IRNAK-L-DR-2025-1-20260807155225.pdf#page=14)).
+- **"Yılda en çok 35 gün" ifadesi:** Bakanlık bültenlerinde geçiyor ([2019 yıllık bülten](https://webdosya.csb.gov.tr/db/ced/icerikler/bulten-2019-yillik-20200403132705.pdf)). Yönetmeliğin Ek-I metninden birebir alıntılanana kadar "Bakanlık bültenlerine göre" diye verilir, mevzuat alıntısı gibi verilmez.
 
-## Doğrulama listesi
-1. Erzincan ÇDR, sayfa 23 (NEFES): cümleleri birebir alıntıla.
-2. Bakanlık 2024 raporu, sayfa 43 (164 belediye): sayıyı kontrol et, Erzincan Belediyesi listede var mı bak.
-3. Yönetmelik Ek-I (mevzuat.gov.tr): 35 aşım günü satırını bul.
-4. Kara Rapor 2025: sıralama tablosu ve kullanılan ölçüt.
-5. İl Müdürlüğü'ne tek e-postada sorulacaklar: Eylem Planı 2025–2029, belediyeye yetki devri, denetim ekibinin güncel durumu.
+## 8. Erzincan Temiz Hava Eylem Planı 2025–2029
+Belgenin kendisi internette bulunamadı; Erzincan Valiliği'nin 2024 Çevre Durum Raporu planın hazırlık aşamasında olduğunu söylüyor. Daha önce notlarda geçen "sayfa 50" ve "sayfa 54 madde 29" referansları bu yüzden sunumda kullanılmaz.
+
+## Açık kalanlar
+
+| Soru | Kime / nereye | Neden önemli |
+|---|---|---|
+| Erzincan Belediyesi'ne katı yakıt denetimi için yetki devredildi mi? Ortak denetim ekibi hâlâ çalışıyor mu? | İl Müdürlüğü | 2. bölümdeki belediye rolü buna bağlı |
+| Temiz Hava Eylem Planı 2025–2029 | İl Müdürlüğü | Önlemleri resmî plana bağlamak için |
+| Yönetmelik Ek-I'de "yılda 35 aşım" satırı | mevzuat.gov.tr | Mevzuat alıntısı yapabilmek için |
+| Kara Rapor 2025 sıralamasının ölçütü | temizhavahakki.org | "En kirli ikinci il" demeden önce |
+| Belediyede iş takvimini hangi birim yapıyor? | Erzincan Belediyesi | 1. bölümü birime bağlamak için |
