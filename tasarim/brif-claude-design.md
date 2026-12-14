@@ -2,6 +2,7 @@
 
 > Bu brif Claude Design için. Tek bir ana belge. **[DOLDURULACAK]** işaretli yerler sonradan tamamlanacak.
 > Arayüz dili: **Türkçe**. Hedef ekran: **1920×1080**, projeksiyonla sunulacak.
+> Ekler: `kimlik-pafta.svg/.png` (ana referans), `logo-ova.svg`, `harita-genel.jpg`, `harita-yakin.jpg`.
 
 ---
 
@@ -14,130 +15,155 @@ Erzincan'da kötü hava günlerini 1–3 gün önceden tahmin eden, bu tahmini k
 
 ## 2. Kullanıcılar: tek ekran, iki okuma katmanı
 
-1. **Herkes** (vatandaş, jüri): Sağ panelin en üstündeki **"Yarın Erzincan"** kartı. 3 saniyede anlaşılmalı: seviye rengi, tek cümlelik neden, 3 öneri.
-2. **Operasyon ekibi** (valilik, belediye, il müdürlükleri): Kartın altındaki ayrıntılar. Kurum kartları, protokol akışı, 3 günlük takvim.
+1. **Herkes** (vatandaş, jüri): Pafta kenarının en üstündeki **"Yarın"** bloğu. 3 saniyede anlaşılmalı: seviye rengi, tek cümlelik neden, 3 öneri.
+2. **Operasyon ekibi** (valilik, belediye, il müdürlükleri): Bloğun altındaki ayrıntılar. Kurum lejantı, kayıt, 3 günlük takvim.
 
-## 3. Görsel dil
+## 3. Kimlik: OVA bir harita paftasıdır
 
-### Genel his
+### Tek fikir
 
-Ciddi, sakin ve güven veren bir **kriz/operasyon merkezi**. Referans: UrbanOS tarzı arayüz (ekte 7. görsel). Ortada büyük bir 3B harita, solda dar bir menü, sağda koyu cam paneller, altta bir şerit.
+Erzincan bir ovada kurulu. Ova bir çanak; kışın üstüne bir **kapak** (inversiyon) iner ve kirli hava şehrin üstünde hapsolur. OVA'nın bütün görsel dili bu tek fikirden gelir:
 
-**Ondan farklı olarak:** Harita uydu görüntüsü değil. Kendi ürettiğimiz **açık ve canlı bir 3B maket**: toprak tonlu ova, yeşil tarlalar ve parklar, mavi su, krem renkli binalar, çevrede gölgeli dağlar.
+- **Ekran bir harita paftasıdır.** Topografik haritalardaki gibi çift çizgili bir çerçeve, kenarlarda koordinat çentikleri ve derece etiketleri, sağda pafta kenarı (lejant sütunu). Bilgi panelleri cam kartlar değil, paftanın kenar notlarıdır.
+- **Her ekranın altında ovanın kesiti durur.** Güney–kuzey kesit gerçek yükseklik verisinden çizildi. Munzur tarafı 3.018 m, ova tabanı 1.143 m, Keşiş tarafı 2.451 m. Üzerinde kapak çizgisi yer alır. Bu şerit ürünün imzasıdır: kapak alçaldıkça ova kapanır.
+- **Logo aynı kesittir:** Çanak çizgisi, dibinde turuncu kapak, yanında aralıklı yazılmış `O V A`.
+
+Ekteki dosyalar:
+- `kimlik-pafta.svg` (ve `.png`): Genel bakış ekranının kompozisyon taslağı. Düzen, yazı ve renk için **ana referans budur**.
+- `logo-ova.svg`: Logo.
+
+Referans görseldeki (UrbanOS) koyu cam panel düzeni **artık kullanılmıyor**. Ondan yalnızca "ortada büyük harita, kenarda bilgi" fikrini alıyoruz.
 
 ### Harita alanı
 
-Harita alanına ekteki gerçek ekran görüntülerini koy. İkisi de 1920×1080 ve bizim haritamızdan alındı:
+Pafta çerçevesinin içine ekteki gerçek harita görüntüleri konur. İkisi de 1920×1080 ve bizim haritamızdan alındı:
 
 - `harita-genel.jpg`: Ova, Karasu ve şehrin tamamı. Genel bakış ekranı için.
 - `harita-yakin.jpg`: Şehir merkezi, binalar. Protokol oynatıcı ve takvim ekranı için.
 
-Haritanın üstündeki paneller bu görüntünün renkleriyle uyumlu olmalı. Zemin renkleri şöyle:
-- ova: açık yeşil
-- dağlar: kum ve bej
-- binalar: beyaz
-- nehir: mavi
+Haritayı yeniden çizme, stilini değiştirme. Renkleri kâğıt zeminle zaten uyumlu: ova açık yeşil, dağlar bej, binalar beyaz, nehir mavi.
 
-Haritayı yeniden çizme, stilini değiştirme. Görüntü yalnızca arka plan.
+Haritanın üstündeki öğeler **kartografik sembollerle** çizilir, kutulu etiketlerle değil:
 
-Haritanın üstünde şu katmanlar görünür:
+| Öğe | Sembol |
+|---|---|
+| Ölçüm istasyonu (2 adet) | Nirengi noktası: üçgen içinde nokta. Yanında `Merkez 203 µg/m³ [ÖLÇÜM]` |
+| Okul | Küçük kare, üstünde bayrak çizgisi |
+| Sağlık birimi | Daire içinde artı |
+| Otobüs durağı / hattı | Küçük daire / kesikli çizgi |
+| Muhtarlık | Küçük üçgen |
+| İnversiyon kapağı | Ovanın üstünde, yamaca değdiği yerde biten yarı saydam tabaka, seviye renginde |
 
-- **İnversiyon kapağı:** Ovanın üstünde, dağ yamaçlarına değdiği yerde biten, yarı saydam yatay bir tabaka. Rengi seviyeye göre değişir.
-- **İki ölçüm istasyonu:** Ölçülen değerle boyu ve rengi değişen dikey sütunlar. Üstlerinde küçük bir değer etiketi.
-- **Kurum noktaları:** Okullar, sağlık birimleri, otobüs durakları ve hatları, muhtarlıklar. Sade, tek renkli simgeler. Etkilendiklerinde seviye rengiyle halkalanırlar.
-- Sağ alt köşede küçük bir **"bina yükseklikleri temsilidir"** notu ve veri kaynakları satırı.
+- **Harita yazıları kutusuzdur.** Kâğıt renginde ince bir halo (dış çizgi) ile okunur.
+- Etkilenen kurum sembolü seviye renginde bir halkayla çevrilir.
 
 ### Renk
 
 | Kullanım | Renk |
 |---|---|
-| Panel zemini | Koyu lacivert cam, `#0E1726`, %78 opak, hafif bulanıklık |
-| Panel kenarı | `#FFFFFF` %8 |
-| Ana metin / ikincil metin | `#E8EEF5` / `#93A3B8` |
-| Arayüz vurgu rengi (tek) | Camgöbeği `#3BC4D9`. Yalnızca seçili durum, bağlantı ve odak için |
+| Kâğıt (zemin) | `#F3EEE2` |
+| Mürekkep (metin, çerçeve, çizgiler) | `#1F2A2A` |
+| İkincil mürekkep | `#5E625A` |
+| Topografya kahvesi (dağ adları, kesit çizgisi) | `#6B4E2E`, kesit dolgusu `#D8C7A6` |
+| Su mavisi (nehir adları, bağlantılar) | `#2F6E9E` |
 | **Hava kalitesi seviyeleri** | İyi `#00E400` · Orta `#FFFF00` · Hassas `#FF7E00` · Sağlıksız `#FF0000` · Kötü `#8F3F97` · Tehlikeli `#7E0023` [DOLDURULACAK: resmi HKİ renkleriyle teyit] |
 
-**Kural:** Yeşil, sarı, turuncu ve kırmızı **yalnızca hava kalitesi seviyesi** için kullanılır. Arayüzün başka hiçbir yerinde (düğmeler, grafikler, ikonlar) bu renkler kullanılmaz.
+Kurallar:
+- Ayrı bir "vurgu rengi" yok. Seçili durum mürekkeple tersine çevrilerek gösterilir: koyu zemin üstünde kâğıt rengi yazı. Örnek: pafta numarası `1`.
+- Seviye renkleri **yalnızca hava kalitesi** için kullanılır. Düğme, grafik ya da ikonda kullanılmaz. Seviye bloğundaki yazı, aynı rengin çok koyu tonudur. Örnek: turuncu üstünde `#3A1C00`.
+- Gradyan, gölge ve bulanıklık yok. Bütün yüzeyler düz kâğıt.
 
 ### Yazı
 
-- **IBM Plex Sans** (Türkçe karakter desteği tam). Rakamlar için **tabular figures** (eşit genişlikli rakamlar).
-- Boyutlar: Ana seviye/değer 56–72 px, kart başlıkları 18–20 px, gövde metni en az 15 px, etiketler en az 13 px. Projeksiyonda uzaktan okunacak.
-- Sayılar ile birimler ayrı ağırlıkta yazılır: `203` kalın, `µg/m³` ince ve gri.
+Dört yazı tipi var, her birinin tek bir işi var:
 
-### İkonlar
+| Yazı tipi | Görevi |
+|---|---|
+| **IBM Plex Sans Condensed** | Başlıklar, seviye adı ("Hassas"), kurum adları. Bölüm başlıkları ve ova adı aralıklı büyük harfle: `Y A R I N`, `E R Z İ N C A N  O V A S I` |
+| **IBM Plex Mono** | Bütün sayılar, saatler, koordinatlar, kayıt satırları, kanıt etiketleri. Sayılar her zaman monospace |
+| **Source Serif 4 Italic** | Doğal yer adları (dağlar kahverengi, sular mavi; kartografya geleneği) ve "Yarın" bloğundaki tek cümlelik neden |
+| **IBM Plex Sans** | Gövde metni ve öneriler |
 
-Tek bir ince çizgili ikon seti (Lucide ya da Phosphor, 1,5 px). Emoji yok.
+- **Boyutlar:** Seviye adı 64–72 px. Bölüm başlıkları 16 px aralıklı büyük harf. Gövde metni en az 16 px, mono etiketler en az 13 px. Projeksiyonda uzaktan okunacak.
+- **Sayı ve birim:** `203` mono ve koyu, `µg/m³` mono ve ikincil mürekkep rengi.
 
-### Kanıt etiketi (ürünün imzası)
+### Çizgi ve bileşenler
 
-Ekrandaki **her sayının** yanında küçük bir etiket bulunur:
+- **Çizgiler:** İnce mürekkep çizgileri (0,8–1 px) bölümleri ayırır. Kart, kutu ya da yuvarlak köşe yok.
+- **Pafta çerçevesi:** Çift çizgi: içte 2 px, dışta 0,8 px.
+- **Pafta numaraları (navigasyon):** Sağ üstte `1 2 3` kareleri. Seçili olan mürekkep dolgulu.
+- **Lejant satırı (kurum durumu):** Kurum adı, iş özeti, noktalı çizgi ve durum. Paftalardaki lejant gibi.
+- **Kayıt:** Saat damgalı mono satırlar. Yeni satır, daktilo gibi soldan sağa yazılarak eklenir.
+- **Kanıt etiketi:** Her sayının yanında köşeli parantezli mono bir etiket: `[ÖLÇÜM]` `[TAHMİN]` `[MODEL]` `[TEMSİLİ]`. Üzerine gelince kaynağı ve tarihi gösteren bir ipucu açılır.
+- **Kesit şeridi:** Haritanın altında, harita genişliğinde. Gerçek profil kahverengi dolgulu, kapak çizgisi seviye renginde, etiketi mono.
 
-- `ÖLÇÜM`: resmi istasyon verisi
-- `TAHMİN`: bizim modelimiz
-- `MODEL`: dış hava modeli (Open-Meteo)
-- `TEMSİLİ`: görsel amaçlı
+### Hareket
 
-Etiketler küçük, büyük harfli ve gri kenarlı olur. Üzerine gelince kaynağı ve tarihi gösteren bir ipucu açılır.
+Az ve anlamlı:
+- Kapak çizgisi yeni tahminle yavaşça yerine oturur.
+- Kayıt satırları tek tek basılır.
+- Protokol oynatıcıda kesit şeridindeki kapak zamanla iner ve kalkar.
 
-## 4. YAPILMAYACAKLAR (AI slop listesi)
+Başka animasyon yok.
 
-- Mor-pembe ya da gökkuşağı gradyanlar, neon parıltı, her yere uygulanmış glassmorphism
+## 4. YAPILMAYACAKLAR
+
+- Koyu cam paneller, glassmorphism, yuvarlak köşeli kartlar, gölgeler, gradyanlar, neon ya da parıltı
+- Camgöbeği ya da mor vurgu rengi; seviye renklerinin süs olarak kullanılması
+- Hazır genel ikon seti görüntüsü. Harita üstünde yalnızca yukarıdaki kartografik semboller kullanılır.
+- Harita üstünde kutulu ya da hap biçimli etiketler
 - **Sahte etki kutuları:** "+%18 ekonomik çıktı", "−%22 emisyon" gibi rakamlar
-- Radar ya da örümcek ağı grafikleri, anlamsız halka grafikler
-- Stok avatarlar, profil fotoğrafları, "Hoş geldin Ahmet" metinleri
-- Uydurma rakamlar. **Yalnızca aşağıdaki rakam listesini kullan.** Bilinmeyen değerler için `—` ya da `[tahmin bekleniyor]` yaz.
+- Radar, örümcek ağı ve halka grafikler
+- Stok avatarlar, "Hoş geldin Ahmet" metinleri
+- Uydurma rakamlar. **Yalnızca aşağıdaki rakam listesini kullan.** Bilinmeyen değerler için `—` yaz.
 - Lorem ipsum, İngilizce arayüz metni
-- Haritada mahalle bazında kirlilik ısı haritası. Böyle bir veri yok.
-- Her kartın köşesinde gereksiz "…" menüleri ve süs ikonları
+- Mahalle bazında kirlilik ısı haritası. Böyle bir veri yok.
 
 ## 5. Ekranlar
 
-### Ekran 1: Genel bakış (ana ekran)
+Üç ekran, üç pafta. Hepsinde aynı iskelet var:
 
 ```
-┌ Üst bant ──────────────────────────────────────────────────────────────────┐
-│ OVA logo │ Erzincan · 14 Aralık 2026 Pazar 16:00 │ tarih seçici │ 2B/3B │ Kurul raporu ↓ │
-├─────┬──────────────────────────────────────────────────┬───────────────────┤
-│ Menü│                                                  │ YARIN ERZİNCAN     │
-│     │            3B ova haritası                       │ [seviye rengi]     │
-│ Genel│   (kapak, 2 istasyon sütunu, kurum noktaları)    │ "Ova kapanıyor,    │
-│ Proto│                                                  │  rüzgâr yok"       │
-│ Takvim│                                                 │ 3 öneri            │
-│ Kaynak│                                                 ├───────────────────┤
-│     │                                                  │ 3 günlük görünüm   │
-│     │                                                  │ (3 küçük gün kartı)│
-│     │                                                  ├───────────────────┤
-│     │                                                  │ Kurum durumu       │
-│     │                                                  │ Okul·Sağlık·Belediye│
-│     │                                                  │ ·Ulaşım·Muhtar     │
-├─────┴──────────────────────────────────────────────────┴───────────────────┤
-│ Alt şerit: Bugün ölçülen (2 istasyon) │ 2026'da aşım günü │ Protokol akışı (canlı liste) │
-└────────────────────────────────────────────────────────────────────────────┘
+┌─ pafta çerçevesi (koordinat çentikli) ─────────────────┐ │ OVA logo        [1][2][3]
+│                                                        │ │ Erzincan hava operasyon paftası
+│                 harita görüntüsü                        │ ├──────────────────────────
+│        (kartografik semboller, kapak tabakası)          │ │ pafta kenarı:
+│                                                        │ │ bu paftanın bilgileri
+└────────────────────────────────────────────────────────┘ │
+  kesit şeridi: ovanın G–K kesiti + kapak çizgisi           │ kaynaklar · temsili notu
 ```
 
-- **Sol menü:** Yalnızca 4 madde. Genel bakış, Protokol oynatıcı, Operasyon takvimi, Veri ve kaynaklar.
-- **"Yarın Erzincan" kartı:** Sağ panelin üstünde, en büyük ve en renkli öğe. Seviye adı (ör. "Hassas"), tahmin değeri `TAHMİN` etiketiyle, nedeni (kapak yüksekliği ve rüzgâr), 3 öneri.
-- **3 günlük görünüm:** Yarın, öbür gün ve sonraki gün. Her biri seviye rengi ve bir aralık içerir, örneğin `45–70 µg/m³ TAHMİN`. Değerler tasarımda `—` olarak kalır.
-- **Kurum durumu:** 5 satır. Her satırda kurum adı, o seviyede yapılacak işin kısa özeti ve durumu (bekliyor / gönderildi / uygulandı).
-- **Protokol akışı:** Zaman damgalı liste. Örnek: "16:00 Tahmin üretildi" → "16:30 Seviye onaylandı" → "17:00 57 okula bildirim gitti".
+### Pafta 1: Genel bakış (ana ekran)
 
-### Ekran 2: Protokol oynatıcı (demonun yıldızı)
+Ayrıntı için `kimlik-pafta.png` dosyasına bak. Pafta kenarında yukarıdan aşağı:
+
+1. Logo, pafta numaraları, alt başlık
+2. **Yarın bloğu:** Tarih başlığı (`YARIN · 15 ARALIK SALI`). Seviye renginde büyük blok ("Hassas", `— µg/m³ [TAHMİN]`). İtalik tek cümlelik neden. 3 öneri.
+3. **3 günlük görünüm:** Üç satır; her satırda gün, seviye renginde küçük bir kare ve aralık (`— [TAHMİN]`).
+4. **Kurum durumu, lejant gibi:** Okullar, Sağlık, Belediye, Ulaşım, Muhtarlar. Her satırda iş özeti ve durum (bekliyor / gönderildi / uygulandı).
+5. **Kayıt:** Protokol akışı. Örnek: `16:00 tahmin üretildi`, `16:30 seviye onaylandı`, `17:00 57 okula bildirim`.
+6. En altta merkez istasyonunun yıllık aşım günleri (`[ÖLÇÜM]`), kaynaklar ve "bina yükseklikleri temsilidir" notu.
+
+### Pafta 2: Protokol oynatıcı (demonun yıldızı)
 
 Gerçek bir olayın yeniden oynatılması: **5–8 Aralık 2024.**
 
-- **Altta geniş bir zaman çubuğu:** Oynat/duraklat düğmesi, gün ve saat işaretleri. Üzerinde iki çizgi: tahmin (kesikli) ve ölçüm (dolu). Ölçüm çizgisi zaman ilerledikçe çizilir.
-- **Harita:** Kapak alçalır, kurum noktaları sırayla yanar (okullar → sağlık → hatlar → muhtarlar).
-- **Sağ panel:** O anki seviye. "Bu seviyede devreye girenler" listesi, her önlemin maliyeti. **Önlem karnesi** tablosu: tarih / tahmin / ölçüm / alınan önlem / sonuç. Sonuç sütunu boş kalır ve üzerinde "pilotta ölçülecek" yazar.
-- **Doruk anı:** 7 Aralık 2024'te merkez istasyonunun ölçtüğü **203 µg/m³** sütun olarak yükselir. Bu an büyük bir değerle vurgulanır.
+- **Kesit şeridi büyür:** Alt şerit iki katına çıkar. Kapak çizgisi saat saat iner. Altında zaman çubuğu yer alır: oynat/duraklat, gün ve saat çentikleri (pafta çentikleriyle aynı dilde).
+- **Zaman çubuğunda iki iz:** Tahmin kesikli, ölçüm düz mürekkep. Ölçüm izi zaman ilerledikçe çizilir.
+- **Harita:** Kapak tabakası koyulaşır. Kurum sembolleri sırayla halkalanır: okullar → sağlık → hatlar → muhtarlar.
+- **Pafta kenarı:**
+  - O anki seviye
+  - "Bu seviyede devreye girenler" lejantı
+  - **Önlem karnesi** tablosu: tarih / tahmin / ölçüm / alınan önlem / sonuç. Sonuç sütunu boş kalır, üzerinde "pilotta ölçülecek" yazar.
+- **Doruk anı:** 7 Aralık 2024'te merkez istasyonunun nirengi sembolünün yanında **203 µg/m³ [ÖLÇÜM]** büyük mono rakamla belirir.
 
-### Ekran 3: Operasyon takvimi (belediye ekranı)
+### Pafta 3: Operasyon takvimi (belediye ekranı)
 
-- **3 günlük takvim**, saat dilimli. Her gün seviye rengiyle başlık alır.
-- **İş satırları:** Kazı, asfalt, yol yıkama, inşaat tozu önlemi, denetim ekibi, toplu taşıma. Her iş bir blok olarak görünür.
-- **Öneri rozetleri:** Örnek: "Perşembe durgun → bu kazıyı cumartesiye kaydır", "Salı kuru → yol yıkamayı öne al". Kabul / reddet düğmeleri olur.
-- **Küçük harita:** Seçili işin konumu, rüzgâr yönü oku ve rüzgâr altında kalan okul ve hastaneler.
-- Demodaki işler gerçek iş takvimi değil. Her iş bloğunda `ÖRNEK GİRİŞ` etiketi bulunur.
+- **Harita küçülür:** Sol üstte, pafta çerçevesiyle. Seçili işin konumunu, rüzgâr yönü okunu ve rüzgâr altında kalan okul ve hastaneleri gösterir.
+- **3 günlük takvim:** Ana alanı kaplar. Saat dilimli, milimetrik ince ızgara üstünde. Her günün başlığı seviye renginde küçük bir kare taşır.
+- **İş satırları:** Kazı, asfalt, yol yıkama, inşaat tozu önlemi, denetim ekibi, toplu taşıma. İşler mürekkep çerçeveli bloklardır.
+- **Öneriler, pafta kenarında lejant gibi:** Örnek: "Perşembe durgun → kazıyı cumartesiye kaydır". Kabul / reddet düğmeleri var.
+- Demodaki işler gerçek iş takvimi değil. Her iş bloğunda `[ÖRNEK GİRİŞ]` etiketi bulunur.
 
 ## 6. Rakam listesi: YALNIZCA bunları kullan
 
@@ -176,7 +202,7 @@ Bilinmeyenler, tasarımda `—` olarak kalacak:
 
 ## 8. Teslim beklentisi
 
-- 3 ekran, 1920×1080, koyu cam paneller ve açık harita yer tutucusu
-- Bileşenler tutarlı olmalı: aynı kart, etiket ve seviye rozeti stili
-- Haritanın üstüne gelecek simgeler (okul, sağlık, durak, muhtarlık, istasyon) ayrı bir sette
-- **[DOLDURULACAK]** Ürün adı kesinleşince logo
+- 3 ekran (3 pafta), 1920×1080, kâğıt zemin, pafta çerçevesi, kesit şeridi, harita görüntüleri yerinde
+- Bileşenler tutarlı olmalı: aynı çizgi kalınlıkları, lejant satırı, kanıt etiketi ve seviye bloğu
+- Kartografik sembol seti ayrı bir sayfada: istasyon, okul, sağlık, durak, hat, muhtarlık, kapak
+- Logo: `logo-ova.svg` temel alınır; ürün adı kesinleşirse güncellenecek **[DOLDURULACAK]**
