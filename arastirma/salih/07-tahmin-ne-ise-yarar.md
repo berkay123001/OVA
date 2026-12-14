@@ -61,3 +61,14 @@ En kötü olay (Trafik istasyonunda günlük 368, saatlik 698 µg/m³). **"Siste
 - "Kirliliği %X azaltacağız." Kanıtımız yok.
 - "Kirliliğin kaynağı kömür." İstasyon verisi bunu ayırmıyor.
 - Mahalle bazında kirlilik. İki istasyon buna yetmez.
+
+## 5. Protokol dışı öneriler
+
+| Öneri | Zaman ölçeği | Dayanak | Kanıt durumu |
+|---|---|---|---|
+| **Temiz hava noktaları:** Kötü gün tahmininde kütüphane, aile sağlık merkezi ve okul gibi kamu binalarında hava temizleyicili odalar hassas gruplara açılır. 3B haritada en yakın nokta ve yürüme mesafesi gösterilir. | Gün | ABD EPA "cleaner air spaces" programı (orman yangını dumanı için) [EPA](https://www.epa.gov/emergencies-iaq/wildfire-smoke-preparedness-community-buildings-grant-program), [Okullar](https://epa.gov/arp/schools-community-cleaner-air-and-cooling-centers) | Bina konumları OSM'den gerçek. İç ortam etkisi pilotta sensörle ölçülür |
+| **Havalandırma saati:** Evlerin ve okulların pencere açma saati, dış havanın en temiz olduğu saatlere göre önerilir. | Saat | İstasyonun saatlik verisi | Saatlik veriden **hesaplanmalı**. 7 Aralık 2024'te zirve 12:00'deydi, yani "öğlen temizdir" diye varsayılamaz |
+| **Sensör yerleşim planı:** İki istasyonun boşluğunu kapatmak için 10–15 düşük maliyetli sensörün nereye konacağı arazi (ova tabanı, yamaç), yapılaşma ve karışım katmanına göre seçilir. Sensörler resmi istasyona göre kalibre edilir. | Ay | Kendi veri boşluğumuz | Dürüst yol haritası: "Mahalle verisi yok, şöyle üreteceğiz" |
+| **Soğuk hava koridorları ve imar:** Munzur ve Keşiş yamaçlarından ovaya inen soğuk hava yolları arazi modelinden çıkarılır. Bu koridorlara gelen yeni yüksek yapılar işaretlenir. | Yıl | Stuttgart Klimaatlas, havalandırma koridorlarının yapılaşmadan korunması [EEA Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/stuttgart-combating-the-heat-island-effect-and-poor-air-quality-with-green-ventilation-corridors), [Stuttgart](https://www.stuttgart.de/leben/umwelt/klima/klimawandel/klima-in-der-planung) | Akış yolları bizdeki arazi verisinden hesaplanabilir. Kirliliği taşıyıp taşımadığı **hipotez** |
+| **Sağlık hazırlığı pilotu:** Tahmin İl Sağlık Müdürlüğü ile paylaşılır, acil başvurularıyla sonradan karşılaştırılır. | Sezon | Literatürde PM ile solunum başvuruları ilişkisi | Erzincan verisi yok, rakam söylenmez |
+| **Kamu kazanları:** Kamu binalarında kömürlü kazan varsa, devletin doğrudan kontrol ettiği tek kaynak bunlar. Alarm günlerinde çalışma saatleri planlanır. | Gün | — | Erzincan'da kömürlü kamu kazanı olup olmadığı **doğrulanmalı** |
