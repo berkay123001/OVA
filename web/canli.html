@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>OVA – Erzincan 3B Karar Ekranı</title>
+  <style>
+    :root {
+      --kagit: rgba(243, 238, 226, 0.9);
+      --kagit-koyu: rgba(235, 228, 212, 0.95);
+      --murekkep: #1f2a2a;
+      --soluk: rgba(31, 42, 42, 0.62);
+      --cizgi: rgba(31, 42, 42, 0.22);
+      --cizgi-ince: rgba(31, 42, 42, 0.12);
+      --dusuk: #4f8a5b;
+      --orta: #c9962c;
+      --uyari: #c96a2b;
+      --yuksek: #b5472f;
+      --yazi: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #cfd8df;
+      color: var(--murekkep);
+      font-family: var(--yazi);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #sahne {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    #yukleniyor {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      font: 13px var(--yazi);
+      color: var(--murekkep);
+      background: #f3eee2;
+      letter-spacing: 0.08em;
+    }
+
+    /* Sahne üstü 3B projeksiyon etiketleri */
+    #etiketler {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .etiket {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 5px 8px;
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      color: var(--murekkep);
+      font: 11px/1.35 var(--yazi);
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(31, 42, 42, 0.12);
+      backdrop-filter: blur(4px);
+    }
+    .etiket b { font-weight: 600; }
+
+    .etiket.is {
+      pointer-events: auto;
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 2px solid #f3eee2;
+      color: #f9f6ee;
+      font: 600 12px/1 var(--yazi);
+      box-shadow: 0 2px 8px rgba(31, 42, 42, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .etiket.is:hover,
+    .etiket.is:focus-visible {
+      outline: 2px solid var(--murekkep);
+      outline-offset: 2px;
+      box-shadow: 0 3px 12px rgba(31, 42, 42, 0.38);
+    }
+
+    .soluk { color: var(--soluk); }
+
+    /* Hata / durum şeridi */
+    #uyari {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      max-width: 620px;
+      padding: 8px 14px;
+      background: rgba(181, 71, 47, 0.94);
+      color: #f9f6ee;
+      border: 1px solid rgba(31, 42, 42, 0.28);
+      font: 11.5px/1.4 var(--yazi);
+    }
+
+    /* Üst orta mod çubuğu (Canlı 3 gün <-> Aralık 2024 Zaman Makinesi) */
+    #mod-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 38;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #mod-bar button {
+      appearance: none;
+      padding: 7px 13px;
+      background: var(--kagit);
+      border: 1px solid var(--murekkep);
+      color: var(--murekkep);
+      font: 600 11.5px/1.2 var(--yazi);
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 3px 12px rgba(31, 42, 42, 0.14);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    #mod-bar button:hover {
+      background: var(--murekkep);
+      color: #f3eee2;
+    }
+    #mod-bar #zm-kapat {
+      background: var(--murekkep);
+      color: #f3eee2;
+    }
+    #mod-bar #zm-kapat:hover {
+      background: #2f3f3f;
+      color: #f9f6ee;
+    }
+
+    /* Sol üst karar paneli */
+    #panel {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      width: 344px;
+      max-height: calc(100vh - 116px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 18px rgba(31, 42, 42, 0.12);
+    }
+
+    .ust-baslik {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--cizgi);
+    }
+    .marka {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+    }
+    .marka h1 {
+      margin: 0;
+      font: 700 15px/1 var(--yazi);
+      letter-spacing: 0.12em;
+    }
+    .marka span {
+      font: 10.5px/1.2 var(--yazi);
+      color: var(--soluk);
+      white-space: nowrap;
+    }
+    #karar-zamani {
+      font: 10px/1.2 var(--yazi);
+      color: var(--soluk);
+      white-space: nowrap;
+    }
+
+    .bolum-baslik {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font: 600 10px/1.2 var(--yazi);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--soluk);
+    }
+
+    /* Üç gün kartları */
+    #gunler {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .gun {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 7px 7px 6px;
+      background: rgba(255, 252, 245, 0.62);
+      border: 1px solid var(--cizgi);
+      border-top: 3px solid var(--risk, var(--orta));
+      color: var(--murekkep);
+      font-family: var(--yazi);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .gun:hover {
+      background: rgba(255, 252, 245, 0.92);
+    }
+    .gun.secili {
+      background: #fbf8f0;
+      border-color: var(--murekkep);
+      border-top-color: var(--risk, var(--orta));
+      box-shadow: inset 0 0 0 1px var(--murekkep);
+    }
+    .gun .gunad {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: capitalize;
+      line-height: 1.2;
+    }
+    .gun .tarih {
+      font-size: 9.5px;
+      color: var(--soluk);
+      margin-bottom: 3px;
+    }
+    .gun .pm {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .gun .pm small {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: var(--soluk);
+    }
+    .gun .aralik {
+      font-size: 9.5px;
+      color: var(--soluk);
+    }
+    .gun .olasilik {
+      font-size: 9.5px;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .gun .risk {
+      margin-top: 3px;
+      padding: 1px 5px;
+      background: var(--risk, var(--orta));
+      color: #f9f6ee;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Örnek iş listesi */
+    #isler {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .is-satir {
+      appearance: none;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 22px 1fr auto auto;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      background: rgba(255, 252, 245, 0.56);
+      border: 1px solid var(--cizgi-ince);
+      color: var(--murekkep);
+      font: 11px/1.25 var(--yazi);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .is-satir:hover {
+      background: rgba(255, 252, 245, 0.9);
+      border-color: var(--cizgi);
+    }
+    .is-satir.secili {
+      background: #fbf8f0;
+      border-color: var(--murekkep);
+      box-shadow: inset 2px 0 0 var(--murekkep);
+    }
+    .is-satir .no {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #f9f6ee;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .is-satir .isad {
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .is-satir .isgun {
+      font-size: 10px;
+      color: var(--soluk);
+      text-transform: capitalize;
+    }
+    .is-satir .isuyari {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border: 1px solid var(--cizgi);
+      background: var(--kagit-koyu);
+    }
+
+    /* Sağ üst seçili iş kartı */
+    #kart {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      width: 318px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 18px rgba(31, 42, 42, 0.14);
+    }
+
+    #kart-baslik {
+      margin: 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--cizgi);
+      font: 700 13px/1.3 var(--yazi);
+    }
+
+    #kart-gunler {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .satir {
+      display: grid;
+      grid-template-columns: 112px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      font: 11px/1.25 var(--yazi);
+      border: 1px solid transparent;
+    }
+    .satir span:first-child {
+      text-transform: capitalize;
+    }
+    .satir em {
+      font-style: normal;
+      font-size: 9.5px;
+      padding: 0 4px;
+      margin-left: 3px;
+      border: 1px solid var(--cizgi);
+      background: var(--kagit-koyu);
+      text-transform: lowercase;
+    }
+    .satir.planli {
+      background: rgba(31, 42, 42, 0.05);
+      border-color: var(--cizgi-ince);
+    }
+    .satir.eniyi {
+      border-color: rgba(79, 138, 91, 0.45);
+    }
+    .satir .cubuk {
+      height: 8px;
+      background: rgba(31, 42, 42, 0.1);
+      overflow: hidden;
+      display: block;
+    }
+    .satir .cubuk i {
+      display: block;
+      height: 100%;
+    }
+    .satir .sayi {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    #kart-oneri {
+      margin: 0;
+      padding: 8px 9px;
+      background: rgba(255, 252, 245, 0.65);
+      border: 1px solid var(--cizgi-ince);
+      font: 11px/1.45 var(--yazi);
+    }
+
+    .kart-butonlar {
+      display: flex;
+      gap: 8px;
+    }
+    .kart-butonlar button {
+      appearance: none;
+      flex: 1;
+      padding: 7px 10px;
+      font: 600 11px/1.2 var(--yazi);
+      cursor: pointer;
+      border: 1px solid var(--murekkep);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    #tasi {
+      background: var(--murekkep);
+      color: #f3eee2;
+    }
+    #tasi:hover {
+      background: #2f3f3f;
+    }
+    #koru {
+      background: rgba(255, 252, 245, 0.72);
+      color: var(--murekkep);
+      border-color: var(--cizgi);
+    }
+    #koru:hover {
+      background: #fbf8f0;
+      border-color: var(--murekkep);
+    }
+
+    /* Alt orta kanıt bandı (künyenin üstünde, çakışmasız) */
+    #kanit {
+      position: fixed;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%);
+      z-index: 20;
+      padding: 6px 12px;
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      backdrop-filter: blur(6px);
+      font: 11px/1.35 var(--yazi);
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(31, 42, 42, 0.1);
+    }
+    #kanit b { font-weight: 700; }
+
+    /* Alt künye şeridi (maket.html künyesi + zorunlu dürüstlük notu) */
+    #kunye {
+      position: fixed;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      font: 9.5px/1.38 var(--yazi);
+      color: var(--murekkep);
+      background: rgba(243, 238, 226, 0.88);
+      border: 1px solid var(--cizgi-ince);
+      padding: 5px 10px;
+      text-align: center;
+    }
+    #kunye b { font-weight: 600; }
+
+    /* ---------- Zaman Makinesi (Aralık 2024) ---------- */
+    #zm-panel {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      width: 344px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 18px rgba(31, 42, 42, 0.14);
+    }
+
+    .zm-ust {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--cizgi);
+      font: 600 10px/1.2 var(--yazi);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soluk);
+    }
+    .zm-ust strong {
+      color: var(--murekkep);
+      font-weight: 700;
+    }
+
+    #zm-zaman {
+      font: 700 18px/1.2 var(--yazi);
+      letter-spacing: -0.01em;
+    }
+
+    .zm-olcum-kutu {
+      padding: 8px 10px;
+      background: rgba(255, 252, 245, 0.66);
+      border: 1px solid var(--cizgi-ince);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .zm-etiket {
+      font: 600 9.5px/1.2 var(--yazi);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--soluk);
+    }
+    #zm-pm10 {
+      font: 700 30px/1.1 var(--yazi);
+      letter-spacing: -0.02em;
+    }
+    #zm-pm10 small {
+      font: 500 13px/1 var(--yazi);
+      color: var(--soluk);
+      margin-left: 3px;
+    }
+    #zm-pm10.yok {
+      font-size: 20px;
+      color: var(--soluk);
+    }
+    #zm-olcum-not {
+      font: 10px/1.3 var(--yazi);
+      color: var(--soluk);
+    }
+
+    .zm-duzey-satir {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .zm-rozet {
+      display: inline-block;
+      padding: 3px 9px;
+      font: 700 11.5px/1.2 var(--yazi);
+      letter-spacing: 0.03em;
+      color: #f9f6ee;
+      background: var(--soluk);
+    }
+    #zm-duzey-not {
+      font: 10.5px/1.3 var(--yazi);
+      color: var(--soluk);
+      text-align: right;
+    }
+
+    /* Sağ üst 16:00 karar kartı */
+    #zm-karar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      width: 344px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px 14px;
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      border-top: 3px solid var(--karar-renk, var(--cizgi));
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 18px rgba(31, 42, 42, 0.14);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #zm-karar.karar-ani {
+      border-color: var(--murekkep);
+      border-top-color: var(--karar-renk, var(--yuksek));
+      box-shadow: 0 6px 22px rgba(31, 42, 42, 0.24);
+    }
+
+    #zm-karar-baslik {
+      margin: 0;
+      font: 700 15px/1.25 var(--yazi);
+    }
+    #zm-karar-detay {
+      margin: 0;
+      font: 11px/1.45 var(--yazi);
+      color: var(--murekkep);
+    }
+    #zm-karar-durum {
+      font: 600 10px/1.3 var(--yazi);
+      padding: 3px 7px;
+      background: rgba(31, 42, 42, 0.08);
+      border: 1px solid var(--cizgi-ince);
+      color: var(--murekkep);
+      align-self: flex-start;
+    }
+
+    #zm-gercek {
+      padding: 8px 10px;
+      background: rgba(255, 252, 245, 0.72);
+      border: 1px solid var(--cizgi);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .zm-gercek-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .zm-gercek-hucre {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font: 10.5px/1.3 var(--yazi);
+    }
+    .zm-gercek-hucre b {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Alt zaman çubuğu (kanıt bandının yerinde, künyenin üstünde) */
+    #zm-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(740px, calc(100vw - 32px));
+      padding: 9px 14px 8px;
+      background: var(--kagit);
+      border: 1px solid var(--cizgi);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 3px 14px rgba(31, 42, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .zm-bar-ust {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font: 11px/1.2 var(--yazi);
+    }
+    .zm-bar-sol {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #zm-oynat, #zm-ozet-ac {
+      appearance: none;
+      padding: 5px 11px;
+      font: 600 11px/1.2 var(--yazi);
+      cursor: pointer;
+      border: 1px solid var(--murekkep);
+      background: var(--murekkep);
+      color: #f3eee2;
+    }
+    #zm-oynat:hover, #zm-ozet-ac:hover {
+      background: #2f3f3f;
+    }
+    #zm-ozet-ac {
+      background: rgba(255, 252, 245, 0.8);
+      color: var(--murekkep);
+    }
+    #zm-ozet-ac:hover {
+      background: #fbf8f0;
+    }
+    #zm-sayac {
+      font-weight: 600;
+    }
+    #zm-hiz-not {
+      font-size: 10px;
+      color: var(--soluk);
+    }
+    #zm-cubuk {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--murekkep);
+      cursor: pointer;
+    }
+    #zm-cetvel {
+      position: relative;
+      height: 15px;
+      font: 9.5px/1 var(--yazi);
+      color: var(--soluk);
+      user-select: none;
+    }
+    .zm-gun-etiket {
+      position: absolute;
+      top: 4px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .zm-karar-iz {
+      position: absolute;
+      top: -4px;
+      width: 2px;
+      height: 6px;
+      background: var(--yuksek);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* Bitiş Özet Kartı (modal, künye ve üst bantla çakışmasız) */
+    #zm-ozet-kaplama {
+      position: fixed;
+      inset: 0;
+      z-index: 32;
+      display: grid;
+      place-items: center;
+      padding: 56px 20px 76px;
+      background: rgba(31, 42, 42, 0.24);
+      backdrop-filter: blur(2px);
+    }
+    #zm-ozet {
+      width: min(720px, 100%);
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 14px 16px;
+      background: var(--kagit-koyu);
+      border: 1px solid var(--murekkep);
+      box-shadow: 0 8px 30px rgba(31, 42, 42, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .zm-ozet-baslik {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--cizgi);
+    }
+    .zm-ozet-baslik h2 {
+      margin: 0;
+      font: 700 14px/1.25 var(--yazi);
+    }
+    .zm-ozet-baslik span {
+      font: 10.5px/1.2 var(--yazi);
+      color: var(--soluk);
+    }
+    .zm-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .zm-kpi {
+      padding: 8px 10px;
+      background: rgba(255, 252, 245, 0.72);
+      border: 1px solid var(--cizgi-ince);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .zm-kpi b {
+      font: 700 15px/1.2 var(--yazi);
+    }
+    .zm-kpi small {
+      font: 10.5px/1.3 var(--yazi);
+      color: var(--soluk);
+    }
+    .zm-tablo {
+      width: 100%;
+      border-collapse: collapse;
+      font: 11px/1.3 var(--yazi);
+      background: rgba(255, 252, 245, 0.65);
+    }
+    .zm-tablo th, .zm-tablo td {
+      padding: 5px 8px;
+      border: 1px solid var(--cizgi-ince);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .zm-tablo th {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--soluk);
+      background: rgba(31, 42, 42, 0.05);
+    }
+    .zm-tablo td.num, .zm-tablo th.num {
+      text-align: right;
+    }
+    .zm-tablo .mini-rozet {
+      display: inline-block;
+      padding: 1px 5px;
+      font: 700 9.5px/1.2 var(--yazi);
+      color: #f9f6ee;
+      margin-right: 4px;
+    }
+    .zm-ozet-not {
+      margin: 0;
+      padding: 8px 10px;
+      background: rgba(255, 252, 245, 0.72);
+      border-left: 3px solid var(--orta);
+      font: 10.5px/1.45 var(--yazi);
+      color: var(--murekkep);
+    }
+    .zm-ozet-butonlar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .zm-ozet-butonlar button {
+      appearance: none;
+      padding: 7px 12px;
+      font: 600 11px/1.2 var(--yazi);
+      cursor: pointer;
+      border: 1px solid var(--murekkep);
+      background: rgba(255, 252, 245, 0.8);
+      color: var(--murekkep);
+    }
+    .zm-ozet-butonlar button.ana {
+      background: var(--murekkep);
+      color: #f3eee2;
+    }
+    .zm-ozet-butonlar button:hover {
+      background: #2f3f3f;
+      color: #f9f6ee;
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="sahne"></div>
+  <div id="etiketler"></div>
+  <div id="yukleniyor">ERZİNCAN MAKETİ KURULUYOR…</div>
+  <div id="uyari" hidden></div>
+
+  <div id="mod-bar" hidden>
+    <button id="zm-ac" type="button">Aralık 2024'ü oynat</button>
+    <button id="zm-kapat" type="button" hidden>Canlı 3 güne dön</button>
+  </div>
+
+  <aside id="panel" hidden>
+    <div class="ust-baslik">
+      <div class="marka">
+        <h1>OVA</h1>
+        <span>Erzincan iş planlama</span>
+      </div>
+      <span id="karar-zamani"></span>
+    </div>
+
+    <div class="bolum-baslik">
+      <span>Önümüzdeki günler</span>
+      <span>Ana istasyon PM10</span>
+    </div>
+    <div id="gunler"></div>
+
+    <div class="bolum-baslik">
+      <span>Planlı işler (örnek)</span>
+      <span>Durum</span>
+    </div>
+    <div id="isler"></div>
+  </aside>
+
+  <section id="kart" hidden aria-live="polite">
+    <h2 id="kart-baslik"></h2>
+    <div id="kart-gunler"></div>
+    <p id="kart-oneri"></p>
+    <div class="kart-butonlar">
+      <button id="tasi" type="button" hidden>Taşı</button>
+      <button id="koru" type="button">Kapat</button>
+    </div>
+  </section>
+
+  <div id="kanit" hidden></div>
+
+  <section id="zm-panel" hidden aria-live="polite">
+    <div class="zm-ust">
+      <strong>OVA · Zaman Makinesi</strong>
+      <span id="zm-donem"></span>
+    </div>
+    <div id="zm-zaman"></div>
+    <div class="zm-olcum-kutu">
+      <span class="zm-etiket">Ana istasyon · Erzincan saatlik PM10</span>
+      <div id="zm-pm10"></div>
+      <span id="zm-olcum-not"></span>
+    </div>
+    <div class="zm-duzey-satir">
+      <span id="zm-duzey-rozet" class="zm-rozet"></span>
+      <span id="zm-duzey-not"></span>
+    </div>
+  </section>
+
+  <section id="zm-karar" hidden aria-live="polite">
+    <div class="zm-ust">
+      <strong>16:00 Model Kararı</strong>
+      <span id="zm-karar-saati"></span>
+    </div>
+    <p id="zm-karar-baslik"></p>
+    <p id="zm-karar-detay"></p>
+    <span id="zm-karar-durum" hidden></span>
+    <div id="zm-gercek" hidden></div>
+  </section>
+
+  <div id="zm-bar" hidden>
+    <div class="zm-bar-ust">
+      <div class="zm-bar-sol">
+        <button id="zm-oynat" type="button">Duraklat</button>
+        <button id="zm-ozet-ac" type="button" hidden>Özeti aç</button>
+        <span id="zm-sayac"></span>
+      </div>
+      <span id="zm-hiz-not">1 saat ≈ 0,25 sn · 16:00'da 2 sn duraklama</span>
+    </div>
+    <input id="zm-cubuk" type="range" min="0" max="215" step="1" value="0" aria-label="Aralık 2024 saatlik zaman çubuğu">
+    <div id="zm-cetvel"></div>
+  </div>
+
+  <div id="zm-ozet-kaplama" hidden>
+    <section id="zm-ozet" role="dialog" aria-modal="true" aria-label="Aralık 2024 epizod özeti"></section>
+  </div>
+
+  <div id="kunye">
+    <b>GERÇEK</b> arazi yüksekliği, arazi örtüsü, bina tabanları, yol, demiryolu, pist, akarsu, park ve mezarlık sınırları ·
+    <b>TEMSİLİ</b> kat sayısı, çatı, cephe, tarla parselleri ve ekin, kar sınırı, ağaçların yeri ve türü ·
+    İş listesi ÖRNEK veridir · Pus tüm şehir için tek değerdir (ana istasyon tahmini)<br>
+    Arazi: AWS Terrarium · Örtü: ESA WorldCover 2021 · Bina: Microsoft (ODbL) · © OpenStreetMap katkıcıları (ODbL) · Uydu görüntüsü kullanılmadı
+  </div>
+
+  <script type="module" src="js/maket.js"></script>
+  <script type="module" src="js/maket-katman.js"></script>
+</body>
+</html>

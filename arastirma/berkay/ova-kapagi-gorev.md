@@ -144,7 +144,12 @@ timeout 90 chromium --headless=new --no-sandbox --use-angle=swiftshader --enable
 
 Hepsi repodaki dosyalardan hesaplandı; yeniden üretmek için kullanılan veriler parantez içinde.
 
-### 1. Kapak düz düzlem OLMAMALI: araziyi yumuşakça izlemeli
+### 1. Kapak düz mü, araziyi izleyen mi?
+
+> **Karar (14 Aralık akşam, `web/kapak.html`):** kapak **düz** çizildi. Ova çanağındaki soğuk hava gölünün tavanı
+> yaklaşık yataydır; düz kapak sayesinde yüksekteki mahallelerin kapağın üstünde, alçaktakilerin altında kaldığı
+> görülür ve "bütün şehir aynı renk" olmaz. Bu fark arazi yüksekliğinden hesaplanır, ölçüm değildir; künyede yazıyor.
+> Aşağıdaki "araziyi izleyen kapak" analizi alternatif olarak duruyor.
 
 - Maket gerçek ölçekli: `maket.js` dikey abartma yapmıyor (`meta.json` → `dem.*.olcek = 0.25` yalnızca
   kodlama adımı). İstasyon zemini 1199,75 m.

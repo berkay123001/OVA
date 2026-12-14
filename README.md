@@ -114,6 +114,7 @@ Not: sim.csb.gov.tr yurt dışı adreslerinden açılmıyor. Ağ yoksa güncelle
 | **Plan** | İş listesi; her iş için önerilen gün ve saat, neden o gün |
 | **Asistan** | Tahmine ve iş listesine dayanarak soru yanıtlar |
 | **Kanıt** | Bu sayfadaki sınama sonuçlarının grafikleri |
+| **Gerçek olay** (`kapak.html`) | Aralık 2024'ü gün gün oynatır: ölçüm, hava ve OVA'nın her gün 16:00'da verdiği karar |
 | **Deneme modu** | Değerleri elle değiştirip önerinin nasıl değiştiğini görürsün |
 | **Deney masası** | Eşikleri ve koşulları oynatıp sonucun nasıl değiştiğine bakarsın |
 | **Model mi, sen mi?** | Geçmiş bir günü sen tahmin edersin, modelle yarışırsın |

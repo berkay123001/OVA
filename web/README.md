@@ -10,6 +10,8 @@ python3 -m http.server 8766
 | Sayfa | Ne |
 |---|---|
 | `uygulama.html` | **Ana uygulama.** Özet, harita, plan, asistan, kanıt, deneme modu |
+| `kapak.html` | **Gerçek olay.** Aralık 2024'ü gün gün oynatır; deney masasında koşulları değiştirirsin |
+| `canli.html` | 3B karar ekranı: üç günlük tahmin ve örnek iş listesi harita üzerinde |
 | `maket.html` | Yalnızca 3B Erzincan maketi (`?hafif=1` ya da `?hafif=2` zayıf bilgisayar için) |
 | `planlama.html`, `ova.html` | Önceki arayüz denemeleri |
 | `dijital-ikiz.html` | İlk prototip (MapLibre). Deprem modundaki bazı değerler veriyle desteklenmiyor; ürünün parçası değil |
