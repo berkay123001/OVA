@@ -1,0 +1,363 @@
+{
+  "sema_surumu": "1.0.0",
+  "uretilme_zamani": "2026-12-14T18:35:13+03:00",
+  "istasyon": "Erzincan",
+  "yontem": "Toplamsal eğri modeli (her etken için ayrı eğri, ridge). Katkılar istatistiksel ilişkidir; kaynak envanteri ya da nedensellik kanıtı değildir.",
+  "basarim": {
+    "egitim_gun": 455,
+    "test_donemi": "2026-01-01 sonrası",
+    "test_gun": 336,
+    "test_r2": 0.22,
+    "test_mae": 13.2,
+    "egitim_r2": 0.51
+  },
+  "ortalama_gun_pm10": 46.1,
+  "etkenler": {
+    "kuruluk": {
+      "ad": "Yağışsız geçen gün sayısı",
+      "kimin_elinde": "doğa (tahmin edilir)"
+    },
+    "durgunluk": {
+      "ad": "Havanın sıkışması (karışım yüksekliği)",
+      "kimin_elinde": "doğa (tahmin edilir)"
+    },
+    "ruzgar": {
+      "ad": "Rüzgâr",
+      "kimin_elinde": "doğa (tahmin edilir)"
+    },
+    "isinma": {
+      "ad": "Isınma ihtiyacı (soğuk)",
+      "kimin_elinde": "insan (ısınma)"
+    },
+    "hafta_ici": {
+      "ad": "Hafta içi hareketliliği",
+      "kimin_elinde": "insan (trafik ve iş)"
+    }
+  },
+  "kis_asim_gunleri": {
+    "gun_sayisi": 151,
+    "ortalama_pm10": 76.6,
+    "ortalama_katki": {
+      "kuruluk": 1.5,
+      "durgunluk": 11.7,
+      "ruzgar": -0.3,
+      "isinma": 3.5,
+      "hafta_ici": -0.0
+    },
+    "arti_katki_payi_yuzde": {
+      "kuruluk": 9,
+      "durgunluk": 70,
+      "ruzgar": 0,
+      "isinma": 21,
+      "hafta_ici": 0
+    }
+  },
+  "aralik_2024": [
+    {
+      "tarih": "2024-12-01",
+      "olculen_pm10": 39.7,
+      "model_aciklamasi": 61.0,
+      "kosullar": {
+        "kuru_gun": 6,
+        "karisim_m": 38,
+        "ruzgar_kmsa": 0.8,
+        "sicaklik_c": -8.1,
+        "hafta_ici": false
+      },
+      "katkilar": {
+        "kuruluk": 6.7,
+        "durgunluk": 26.2,
+        "ruzgar": -6.6,
+        "isinma": -11.8,
+        "hafta_ici": 0.5
+      }
+    },
+    {
+      "tarih": "2024-12-02",
+      "olculen_pm10": 98.7,
+      "model_aciklamasi": 63.0,
+      "kosullar": {
+        "kuru_gun": 7,
+        "karisim_m": 56,
+        "ruzgar_kmsa": 1.5,
+        "sicaklik_c": -7.8,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": 9.5,
+        "durgunluk": 24.0,
+        "ruzgar": -5.1,
+        "isinma": -11.3,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2024-12-03",
+      "olculen_pm10": 141.8,
+      "model_aciklamasi": 73.1,
+      "kosullar": {
+        "kuru_gun": 8,
+        "karisim_m": 62,
+        "ruzgar_kmsa": 4.2,
+        "sicaklik_c": -8.5,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": 13.0,
+        "durgunluk": 23.3,
+        "ruzgar": 3.3,
+        "isinma": -12.4,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2024-12-04",
+      "olculen_pm10": 98.3,
+      "model_aciklamasi": 82.5,
+      "kosullar": {
+        "kuru_gun": 9,
+        "karisim_m": 60,
+        "ruzgar_kmsa": 4.1,
+        "sicaklik_c": -4.5,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": 14.1,
+        "durgunluk": 23.5,
+        "ruzgar": 3.1,
+        "isinma": -4.1,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2024-12-05",
+      "olculen_pm10": 94.0,
+      "model_aciklamasi": 78.0,
+      "kosullar": {
+        "kuru_gun": 10,
+        "karisim_m": 70,
+        "ruzgar_kmsa": 2.6,
+        "sicaklik_c": -2.1,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": 12.1,
+        "durgunluk": 22.3,
+        "ruzgar": -1.9,
+        "isinma": -0.5,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2024-12-06",
+      "olculen_pm10": 137.6,
+      "model_aciklamasi": 74.7,
+      "kosullar": {
+        "kuru_gun": 10,
+        "karisim_m": 83,
+        "ruzgar_kmsa": 2.3,
+        "sicaklik_c": -2.6,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": 12.1,
+        "durgunluk": 20.8,
+        "ruzgar": -3.0,
+        "isinma": -1.1,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2024-12-07",
+      "olculen_pm10": 185.9,
+      "model_aciklamasi": 82.6,
+      "kosullar": {
+        "kuru_gun": 10,
+        "karisim_m": 68,
+        "ruzgar_kmsa": 3.7,
+        "sicaklik_c": -2.0,
+        "hafta_ici": false
+      },
+      "katkilar": {
+        "kuruluk": 12.1,
+        "durgunluk": 22.6,
+        "ruzgar": 1.7,
+        "isinma": -0.4,
+        "hafta_ici": 0.5
+      }
+    },
+    {
+      "tarih": "2024-12-08",
+      "olculen_pm10": 176.9,
+      "model_aciklamasi": 87.8,
+      "kosullar": {
+        "kuru_gun": 10,
+        "karisim_m": 58,
+        "ruzgar_kmsa": 4.7,
+        "sicaklik_c": 0.5,
+        "hafta_ici": false
+      },
+      "katkilar": {
+        "kuruluk": 12.1,
+        "durgunluk": 23.8,
+        "ruzgar": 4.2,
+        "isinma": 1.1,
+        "hafta_ici": 0.5
+      }
+    },
+    {
+      "tarih": "2024-12-09",
+      "olculen_pm10": 124.7,
+      "model_aciklamasi": 76.2,
+      "kosullar": {
+        "kuru_gun": 10,
+        "karisim_m": 75,
+        "ruzgar_kmsa": 1.6,
+        "sicaklik_c": 1.0,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": 12.1,
+        "durgunluk": 21.8,
+        "ruzgar": -4.9,
+        "isinma": 1.3,
+        "hafta_ici": -0.2
+      }
+    }
+  ],
+  "son_gunler": [
+    {
+      "tarih": "2026-12-07",
+      "olculen_pm10": 12.0,
+      "model_aciklamasi": 22.0,
+      "kosullar": {
+        "kuru_gun": 0,
+        "karisim_m": 564,
+        "ruzgar_kmsa": 4.4,
+        "sicaklik_c": -3.4,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": -16.9,
+        "durgunluk": -8.5,
+        "ruzgar": 3.7,
+        "isinma": -2.2,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2026-12-08",
+      "olculen_pm10": 7.0,
+      "model_aciklamasi": 13.6,
+      "kosullar": {
+        "kuru_gun": 0,
+        "karisim_m": 437,
+        "ruzgar_kmsa": 3.4,
+        "sicaklik_c": -8.0,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": -16.9,
+        "durgunluk": -4.4,
+        "ruzgar": 0.7,
+        "isinma": -11.7,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2026-12-09",
+      "olculen_pm10": 28.8,
+      "model_aciklamasi": 37.7,
+      "kosullar": {
+        "kuru_gun": 1,
+        "karisim_m": 57,
+        "ruzgar_kmsa": 2.0,
+        "sicaklik_c": -11.2,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": -14.2,
+        "durgunluk": 23.9,
+        "ruzgar": -3.8,
+        "isinma": -14.1,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2026-12-10",
+      "olculen_pm10": 82.4,
+      "model_aciklamasi": 35.8,
+      "kosullar": {
+        "kuru_gun": 0,
+        "karisim_m": 68,
+        "ruzgar_kmsa": 2.6,
+        "sicaklik_c": -9.7,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": -16.9,
+        "durgunluk": 22.6,
+        "ruzgar": -2.1,
+        "isinma": -13.7,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2026-12-11",
+      "olculen_pm10": 111.6,
+      "model_aciklamasi": 44.9,
+      "kosullar": {
+        "kuru_gun": 0,
+        "karisim_m": 53,
+        "ruzgar_kmsa": 2.8,
+        "sicaklik_c": -5.8,
+        "hafta_ici": true
+      },
+      "katkilar": {
+        "kuruluk": -16.9,
+        "durgunluk": 24.3,
+        "ruzgar": -1.6,
+        "isinma": -6.9,
+        "hafta_ici": -0.2
+      }
+    },
+    {
+      "tarih": "2026-12-12",
+      "olculen_pm10": 63.1,
+      "model_aciklamasi": 55.0,
+      "kosullar": {
+        "kuru_gun": 1,
+        "karisim_m": 54,
+        "ruzgar_kmsa": 3.3,
+        "sicaklik_c": -3.3,
+        "hafta_ici": false
+      },
+      "katkilar": {
+        "kuruluk": -14.2,
+        "durgunluk": 24.2,
+        "ruzgar": 0.4,
+        "isinma": -2.1,
+        "hafta_ici": 0.5
+      }
+    },
+    {
+      "tarih": "2026-12-13",
+      "olculen_pm10": 41.0,
+      "model_aciklamasi": 62.5,
+      "kosullar": {
+        "kuru_gun": 2,
+        "karisim_m": 45,
+        "ruzgar_kmsa": 3.2,
+        "sicaklik_c": -1.7,
+        "hafta_ici": false
+      },
+      "katkilar": {
+        "kuruluk": -9.1,
+        "durgunluk": 25.3,
+        "ruzgar": -0.2,
+        "isinma": -0.1,
+        "hafta_ici": 0.5
+      }
+    }
+  ]
+}
