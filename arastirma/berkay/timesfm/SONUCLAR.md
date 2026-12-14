@@ -50,12 +50,27 @@ Senaryo: toz çıkaran iş ertesi güne planlı; model D+1, D+2, D+3 arasından 
 
 Yıllara göre (model, en temiz gün): 2025'te 108 → 73, 2026'da 58 → 27.
 
+### 16:00 kuralıyla (ürünün gerçek karar anı)
+
+Kaynak: `model/artifacts/daily_backtest_1600.parquet`. Erzincan (merkez), 640 karar günü.
+
+| Yöntem | Kirli güne (>50) denk gelen iş | Taşınan iş | İş günü ort. PM10 |
+|---|---|---|---|
+| Sabit takvim | 165 | 0 | 40,1 |
+| Model, en temiz günü seçer | 99 | 357 | 34,3 |
+| Model, fark 10 birimden büyükse taşır | 113 | 120 | 35,5 |
+| Model, fark 15 birimden büyükse taşır | 131 | 71 | 36,8 |
+| Hava tahmini kullanmayan model | 125 | 328 | 36,9 |
+| Geleceği bilsek (üst sınır) | 73 | – | – |
+
+Yıllara göre (model, en temiz gün): 2025'te 107 → 72, 2026'da 58 → 27. Trafik istasyonu: 328 → 229.
+
 ### Erzincan - Trafik, 688 karar günü
 
 Sabit takvim 329 → model 218 (fark 10 birim kuralıyla 226, 224 tarih değişikliği).
 
 Kayıtlar:
-- Hesap gün sonu kararıyla yapıldı; 16:00 kuralıyla yeniden ölçülmeli.
+- İlk tablo gün sonu kararıyla, "16:00 kuralıyla" başlıklı tablo ürünün gerçek karar anıyla hesaplandı.
 - "Her gün bir iş planlı" varsayımıyla yapılmış bir benzetim; gerçek belediye iş programı değil.
 
 ## Dosyalar
