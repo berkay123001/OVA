@@ -2,8 +2,8 @@
   "sema_surumu": "1.0.0",
   "ornek_veri": false,
   "zaman_dilimi": "Europe/Istanbul",
-  "uretilme_zamani": "2026-12-14T14:09:12+03:00",
-  "veri_durumu": "onbellek",
+  "uretilme_zamani": "2026-12-14T14:21:55+03:00",
+  "veri_durumu": "canli",
   "kaynak": "sim.csb.gov.tr",
   "esik_pm10_ugm3": 50.0,
   "istasyonlar": [
@@ -16,14 +16,14 @@
       "boylam": 39.4953,
       "pm25_sensoru": false,
       "uyari": "Bu istasyonda PM2.5 ve CO sensörü bulunmamaktadır; ilgili ölçüm alanları null döner.",
-      "olcum_zamani": "2026-12-14T11:00:00+03:00",
+      "olcum_zamani": "2026-12-14T14:00:00+03:00",
       "olcumler": {
-        "PM10": 29.0,
+        "PM10": 36.0,
         "PM25": null,
-        "NO2": 74.57,
-        "SO2": 16.38,
+        "NO2": 68.69,
+        "SO2": 15.7,
         "CO": null,
-        "O3": 24.32
+        "O3": 28.33
       },
       "son_24s_1600": {
         "karar_zamani": "2026-12-13T16:00:00+03:00",
@@ -44,13 +44,13 @@
       "boylam": 39.497,
       "pm25_sensoru": true,
       "uyari": "İkincil istasyon: 2024'ten itibaren bu noktada yerel bir iri toz artışı (PM10 - PM2.5 farkında yükselme) gözlenmektedir; şehir geneli için ana ölçüt Erzincan istasyonudur. Bu istasyonda O3 sensörü bulunmamaktadır.",
-      "olcum_zamani": "2026-12-14T11:00:00+03:00",
+      "olcum_zamani": "2026-12-14T14:00:00+03:00",
       "olcumler": {
-        "PM10": 46.59,
-        "PM25": 15.8,
-        "NO2": 132.56,
-        "SO2": 14.9,
-        "CO": 1972.39,
+        "PM10": 67.7,
+        "PM25": 27.6,
+        "NO2": 114.29,
+        "SO2": 11.42,
+        "CO": 1559.08,
         "O3": null
       },
       "son_24s_1600": {
