@@ -1,0 +1,10 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+data/raw/
+*.tif
+*.pbf
+.DS_Store
