@@ -11,7 +11,9 @@ import { ciplerKur } from './uygulama-cipler.js';
 import { sahneKur, RENK } from './uygulama-sahne.js';
 import { denemeBaslat, denemeGunleri, denemeMenuHtml, denemeGuncelle, ciktiYaz } from './uygulama-deneme.js';
 import { geriTestYukle, gecmisUfuklar, eylemPaketiHtml, gecmisMenuHtml, seritMetni, varsayilanEsikler, GECMIS_ILK, GECMIS_SON,
-  surecOlaylari, surecHtml, zamanSeridiHtml, gunEkle, OYNAT_GUN, OYNAT_PLAN_MS, OYNAT_OLCUM_MS } from './uygulama-eylem.js';
+  surecOlaylari, surecHtml, zamanSeridiHtml, gunEkle, OYNAT_GUN, OYNAT_PLAN_MS, OYNAT_OLCUM_MS,
+  havaYukle, nedenHtml, kesitKur } from './uygulama-eylem.js';
+import { oyunGunleri, yeniOyun, oyunHtml } from './uygulama-oyun.js';
 
 const MAKET_BEKLEME_MS = 90000;
 const MAKET_YOKLAMA_MS = 100;
@@ -112,7 +114,8 @@ async function baslat() {
       const sablon = brifingMetni(gunler, isler, v.degerler);
       html = ozetHtml(v, d, asistanMetni(`brifing|${d.gecmis ?? ''}|${isler.map((is) => `${is.gun}${is.saat}`).join('')}`, null, null, sablon));
       const surec = d.gecmis ? surecHtml(surecOlaylari(geriTest, d.oynat?.bas ?? d.gecmis, d.gecmis, d.karne, d.esikler, v.esik), d.oynat?.calisiyor) : '';
-      const paket = eylemPaketiHtml(v, d, geriTest, surec);
+      const neden = d.gecmis && havaVeri ? nedenHtml(havaVeri, geriTest, gunler[d.gun].hedef_tarihi, v.esik) : '';
+      const paket = eylemPaketiHtml(v, d, geriTest, surec, neden);
       html = html.includes('<section class="asistan') ? html.replace('<section class="asistan', `${paket}<section class="asistan`) : html + paket;
     } else if (d.sekme === 'harita') {
       const i = isler.findIndex((is) => is.no === d.seciliIs);
@@ -128,7 +131,7 @@ async function baslat() {
   }
 
   /* ---------- Tüm görünümü güncelle ---------- */
-  let sahne3b = null, cipler = null, istasyonKayitlari = [];
+  let sahne3b = null, cipler = null, istasyonKayitlari = [], kapak = null;
   const cizelge = cizelgeKur(el('cizelge'), { saatDegisti: (h) => { d.saat = h; guncelle(false); } });
 
   function baglamCiz() {
@@ -139,6 +142,8 @@ async function baslat() {
 
   function sahneyiGuncelle() {
     if (!sahne3b) return;
+    /* ova kapağı yalnız geçmiş oynatılırken: o günün saatlik hava modeli verisi */
+    if (d.gecmis && havaVeri) kapak?.ayarla(havaVeri, gunler[d.gun].hedef_tarihi); else kapak?.kapat();
     isler.forEach((is, i) => {
       const de = v.degerler[i], bugun = is.gun === d.gun;
       const toz = bugun && is.toz ? (de.kirliGun ? 1 : de.saatSorunu ? 0.6 : 0) : 0;
@@ -231,7 +236,8 @@ async function baslat() {
   });
 
   /* ---------- Geçmişi oynat + eylem paketi ---------- */
-  let geriTest = null;
+  let geriTest = null, havaVeri = null;
+  havaYukle().then((h) => { havaVeri = h; if (d.gecmis) { panelCiz(); sahneyiGuncelle(); } }).catch(() => {});
   const tahminAsil = { karar: ham.tahmin.karar_zamani, ufuklar: ham.tahmin.istasyonlar.map((i) => i.ufuklar) };
   const olcumAsil = ham.guncel.istasyonlar.map((i) => ({ PM10: i.olcumler.PM10, zaman: i.olcum_zamani }));
   geriTestYukle().then((g) => { geriTest = g; if (d.sekme === 'ozet') panelCiz(); }).catch(() => {});
@@ -271,11 +277,19 @@ async function baslat() {
     guncelle();
   }
   /* ---------- Canlı oynatma: her adım ya bir 16:00 kararı ya da ertesi günün ölçümü ---------- */
-  const seritKutu = el('zaman-seridi');
+  const seritKutu = el('zaman-seridi'), sunumYazi = el('sunum-yazi');
+  const SUNUM = q.get('sunum') === '1';
+  document.body.classList.toggle('sunum', SUNUM);
   function zamanSeridiCiz() {
     seritKutu.hidden = !(d.gecmis && geriTest);
     document.body.classList.toggle('zaman-seridi-acik', !seritKutu.hidden);
     if (!seritKutu.hidden) seritKutu.innerHTML = zamanSeridiHtml(geriTest, d.oynat?.bas ?? d.gecmis, d.gecmis, d.karne, v.esik, d.oynat?.calisiyor);
+    /* sunum modu: kayıt için en son süreç olayı büyük altyazı olarak */
+    if (SUNUM) {
+      const son = d.gecmis && geriTest ? surecOlaylari(geriTest, d.oynat?.bas ?? d.gecmis, d.gecmis, d.karne, d.esikler, v.esik).at(-1) : null;
+      sunumYazi.hidden = !son;
+      if (son) sunumYazi.innerHTML = `<small>${kac(son.zaman)}</small><b>${kac(son.baslik)}</b><span>${kac(son.metin)}</span>`;
+    }
   }
   const ADIM_SAYISI = OYNAT_GUN * 2;
   async function adimaGit(adim) {
@@ -403,6 +417,39 @@ async function baslat() {
   acKapa(el('katman-ac'), el('katman-menu'));
   acKapa(el('deneme-ac'), denemeMenu);
   acKapa(el('gecmis-ac'), gecmisMenu);
+
+  /* ---------- Model mi, sen mi? (jüri oyunu, geri testten gerçek kış günleri) ---------- */
+  const oyunPerde = el('oyun'), oyunKart = el('oyun-kart');
+  let oyun = null, oyunHavuz = null;
+  const oyunCiz = () => { oyunKart.innerHTML = oyunHtml(oyun, havaVeri, oyunHavuz, v.esik); };
+  async function oyunAc() {
+    geriTest ??= await geriTestYukle();
+    havaVeri ??= await havaYukle().catch(() => null);
+    oyunHavuz ??= oyunGunleri(geriTest);
+    oynatDuraklat();
+    oyun = yeniOyun(oyunHavuz);
+    oyunPerde.hidden = false; oyunCiz();
+    oyunKart.querySelector('[data-oyun="alarm"]')?.focus();
+  }
+  function oynatDuraklat() { if (d.oynat?.calisiyor) { oynatDurdur(); zamanSeridiCiz(); panelCiz(); } }
+  const oyunKapat = () => { oyunPerde.hidden = true; oyun = null; el('oyun-ac').focus(); };
+  el('oyun-ac').addEventListener('click', oyunAc);
+  oyunPerde.addEventListener('click', async (e) => {
+    if (e.target === oyunPerde) return oyunKapat();
+    const b = e.target.closest('[data-oyun]');
+    if (!b || !oyun) return;
+    const t = oyun.turlar[oyun.i];
+    switch (b.dataset.oyun) {
+      case 'alarm': case 'yok': t.sen = b.dataset.oyun === 'alarm'; break;
+      case 'sonraki': oyun.i++; break;
+      case 'yeniden': oyun = yeniOyun(oyunHavuz); break;
+      case 'kapat': return oyunKapat();
+      case 'harita': { const tarih = b.dataset.tarih; oyunKapat(); await gecmisUygula(tarih); karneAc(true); return; }
+    }
+    oyunCiz();
+    oyunKart.querySelector('.dugme.ana')?.focus();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !oyunPerde.hidden) oyunKapat(); });
   el('katman-hassas').checked = d.katmanHassas;
   el('katman-hassas').addEventListener('change', (e) => { d.katmanHassas = e.target.checked; guncelle(false); });
   if (q.get('panel') === '0') document.body.classList.add('panel-kapali');
@@ -425,6 +472,7 @@ async function baslat() {
   /* ---------- 3B sahne ---------- */
   const maket = await maketHazir();
   sahne3b = sahneKur(maket, ham.meta);
+  kapak = kesitKur();
   cipler = ciplerKur(el('cipler'), sahne3b, { isTiklandi: (no) => eylem.isSec(no) });
   istasyonKayitlari = ham.tahmin.istasyonlar.filter((i) => i.rol === 'ana' || i.rol === 'ikincil').map((ist) => sahne3b.istasyonEkle(ist));
   istasyonKayitlari.forEach((s) => cipler.istasyonCipi(s));
@@ -457,6 +505,7 @@ async function baslat() {
   function kare(t) {
     const dt = Math.min(KARE_DT_SINIRI, (t - once) / 1000); once = t;
     sahne3b.kare(dt, t / 1000);
+    kapak.kare(dt);
     cipler.kare();
     requestAnimationFrame(kare);
   }

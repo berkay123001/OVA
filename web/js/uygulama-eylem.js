@@ -2,7 +2,7 @@
  * GERÇEK: geçmiş tarihlerdeki tahminler ve ölçümler geritest.json'dan (16:00 kararı); okul/hastane sayıları hassas_yerler.json (OSM).
  * ÖRNEK: kurumlar, eşikler ve eylem metinleri; kurumla birlikte belirlenecek değerlerdir ve ekranda öyle etiketlenir.
  */
-import { json, yuzde, sayi, tarihUzun, gunAdi } from './uygulama-veri.js';
+import { json, yuzde, sayi, tarihUzun, gunAdi, saatYaz } from './uygulama-veri.js';
 import { kac } from './uygulama-panel.js';
 import { riskSeviyesi } from './uygulama-deneme.js';
 
@@ -18,7 +18,7 @@ export const HAZIR_TARIHLER = [
 /* Kurum başına bir eşik: önlemi ucuz olan erken, pahalı olan ancak çok emin olunca davranır (maliyet-kayıp modeli). */
 export const KURUMLAR = [
   { id: 'okul', ad: 'Okullar', kim: 'İl Milli Eğitim', esik: 0.2,
-    eylem: 'Beden eğitimi ve açık hava etkinlikleri kapalı alana alınır.', hedef: (s) => `${s.okul} okul ve anaokuluna bildirim`, harita: true },
+    eylem: 'Beden eğitimi ve açık hava etkinlikleri kapalı alana alınır.', hedef: (s) => `${s.okul} okul ve anaokuluna bildirim${s.pencere ? ` · dışarı için en temiz saatler ${s.pencere} (kış ortalaması, ölçüm)` : ''}`, harita: true },
   { id: 'vatandas', ad: 'Hassas gruplar', kim: 'İl Sağlık · muhtarlıklar', esik: 0.3,
     eylem: 'Astım ve KOAH hastaları, yaşlılar ve çocuklar için: dışarıda efor yapmayın.', hedef: (s) => `${s.hastane} hastane, aile hekimleri ve muhtarlıklar üzerinden`, harita: true },
   { id: 'fen', ad: 'Toz çıkaran işler', kim: 'Belediye Fen İşleri', esik: 0.4,
@@ -84,13 +84,14 @@ const SONUC = {
 };
 const sonucBul = (aktif, kirli) => (aktif ? (kirli ? 'yakalandi' : 'bosa') : (kirli ? 'kacti' : 'gereksiz'));
 
-export function eylemPaketiHtml(v, d, gt, surec = '') {
+export function eylemPaketiHtml(v, d, gt, surec = '', neden = '') {
   const g = v.gunler[d.gun];
   const sinir = v.esik;
   const sayilar = {
     okul: v.hassas.yerler.filter((y) => y.tur === 'okul' || y.tur === 'anaokulu').length,
     hastane: v.hassas.yerler.filter((y) => y.tur === 'hastane').length,
     tozIsi: v.isler.filter((is) => is.ilkGun === d.gun && is.toz).length,
+    pencere: temizPencere(v.gunIci),
   };
   const karneAcik = d.gecmis && d.karne && g.gercek_pm10 != null;
   const kirli = karneAcik && g.gercek_pm10 > sinir;
@@ -122,6 +123,7 @@ export function eylemPaketiHtml(v, d, gt, surec = '') {
 
   return `<section class="eylem-paketi">
     <div class="bolum-baslik"><span>Eylem paketi · ${kac(g.ad)} <span class="etiket-ornek">örnek</span></span><small>aşım ${yuzde(g.asim_olasiligi)} · ${aktifSay} kurum devrede</small></div>
+    ${neden}
     ${surec}
     ${sonucSatiri}
     ${d.gecmis && !karneAcik && !d.oynat ? '<button class="dugme ana tam" data-karne type="button">Zamanı ileri sar: gerçekte ne ölçüldü?</button>' : ''}
@@ -229,5 +231,113 @@ export function zamanSeridiHtml(gt, bas, simdi, olcumAcik, sinir, oynuyor) {
   }
   return `<div class="zs-ust"><b>${tarihUzun(simdi)} ${olcumAcik ? `→ ${tarihUzun(gunEkle(simdi, 1))} ölçüldü` : '16:00 · yeni tahmin geldi'}</b><span>çubuk: o ana kadarki en güncel aşım olasılığı · sayı: ölçülen PM10</span>
     <button id="zs-oynat" type="button">${oynuyor ? 'Duraklat' : 'Oynat'}</button><button id="zs-geri" type="button" aria-label="Bir adım geri">◀</button><button id="zs-ileri" type="button" aria-label="Bir adım ileri">▶</button></div>
-    <div class="zs-gunler">${hucreler.join('')}</div>`;
+    <div class="zs-govde">${kesitHtml()}<div class="zs-gunler">${hucreler.join('')}</div></div>`;
+}
+
+/* ---------- Temiz pencere: kış ortalamasında okul saatleri içinde en düşük PM10'lu 3 saat (gun_ici.json, ölçüm) ---------- */
+const PENCERE_SAAT = 3, OKUL_BAS = 9, OKUL_BIT = 17;
+export function temizPencere(gunIci) {
+  const s = new Map((gunIci?.saatler ?? []).map((x) => [x.saat, x.pm10_ort]));
+  let en = null;
+  for (let b = OKUL_BAS; b + PENCERE_SAAT <= OKUL_BIT; b++) {
+    const d = Array.from({ length: PENCERE_SAAT }, (_, i) => s.get(b + i));
+    if (d.some((x) => x == null)) continue;
+    const ort = d.reduce((a, x) => a + x, 0) / PENCERE_SAAT;
+    if (!en || ort < en.ort) en = { b, ort };
+  }
+  return en ? `${saatYaz(en.b)}–${saatYaz(en.b + PENCERE_SAAT)}` : null;
+}
+
+/* ---------- Hava modeli: ova kapağı (sınır tabakası yüksekliği) ve rüzgâr — Open-Meteo, ~11 km, tüm şehir için tek değer ---------- */
+let hava = null;
+export async function havaYukle() {
+  if (!hava) hava = json('data/hava_saatlik.json').then((h) => {
+    const saat = new Map(h.saatler.map((x) => [x.t, x]));
+    return { saat, kaynak: h.kaynak };
+  });
+  return hava;
+}
+const YON = ['kuzey', 'kuzeydoğu', 'doğu', 'güneydoğu', 'güney', 'güneybatı', 'batı', 'kuzeybatı'];
+const yonAdi = (der) => YON[Math.round((((der % 360) + 360) % 360) / 45) % 8];
+export function gunHavasi(hv, t) {
+  if (!hv) return null;
+  const xs = Array.from({ length: 24 }, (_, i) => hv.saat.get(`${t}T${String(i).padStart(2, '0')}:00`)).filter(Boolean);
+  if (xs.length < 20) return null;
+  const ruz = xs.reduce((a, x) => a + (x.wind_speed_10m ?? 0), 0) / xs.length;
+  let u = 0, w = 0;
+  for (const x of xs) { const r = (x.wind_direction_10m ?? 0) * Math.PI / 180; u += Math.sin(r) * (x.wind_speed_10m ?? 0); w += Math.cos(r) * (x.wind_speed_10m ?? 0); }
+  const gunduz = xs.filter((x) => { const h = Number(x.t.slice(11, 13)); return h >= 10 && h <= 15; }).map((x) => x.boundary_layer_height ?? 0);
+  const gece = xs.filter((x) => Number(x.t.slice(11, 13)) < 9).map((x) => x.boundary_layer_height ?? 0);
+  return { ruzgar: ruz, yon: yonAdi(Math.atan2(u, w) * 180 / Math.PI), gunduzKapak: Math.max(...gunduz), geceKapak: Math.min(...gece) };
+}
+
+/* Gün tipi: kış günlerinde (Kasım–Mart) ortalama rüzgâra göre geri testte sınırın aşılma oranı */
+const RUZGAR_SINIF = [{ ust: 4, ad: 'durgun (4 km/s altı)' }, { ust: 7, ad: 'hafif (4–7 km/s)' }, { ust: Infinity, ad: 'rüzgârlı (7 km/s ve üstü)' }];
+const KIS_AYLAR = [11, 12, 1, 2, 3];
+let tipBellek = null;
+function gunTipiOranlari(hv, gt, sinir) {
+  if (!tipBellek) {
+    tipBellek = RUZGAR_SINIF.map(() => ({ n: 0, asim: 0 }));
+    for (const s of gt.satirlar) {
+      if (s.rol !== 'ana' || s.ufuk_gun !== 1 || s.gercek_pm10 == null || !KIS_AYLAR.includes(Number(s.hedef_tarihi.slice(5, 7)))) continue;
+      const h = gunHavasi(hv, s.hedef_tarihi);
+      if (!h) continue;
+      const k = tipBellek[RUZGAR_SINIF.findIndex((c) => h.ruzgar < c.ust)];
+      k.n++; if (s.gercek_pm10 > sinir) k.asim++;
+    }
+  }
+  return tipBellek;
+}
+export function nedenHtml(hv, gt, t, sinir) {
+  const h = gunHavasi(hv, t);
+  if (!h || !gt) return '';
+  const i = RUZGAR_SINIF.findIndex((c) => h.ruzgar < c.ust);
+  const o = gunTipiOranlari(hv, gt, sinir)[i];
+  const kis = KIS_AYLAR.includes(Number(t.slice(5, 7)));
+  return `<div class="neden-tip"><div class="bolum-baslik"><span>Neden? · ${kac(gunAdi(t))} ${tarihUzun(t)}</span><small>hava modeli · Open-Meteo, ~11 km</small></div>
+    <p><b>${kac(RUZGAR_SINIF[i].ad)}</b> bir gün: rüzgâr ortalama ${sayi(h.ruzgar)} km/s, ${kac(h.yon)} yönünden. Ova kapağı gece ${sayi(h.geceKapak)} m'ye iniyor, gündüz en çok ${sayi(h.gunduzKapak)} m'ye çıkıyor.</p>
+    ${kis && o.n ? `<p class="tip-oran">Kışın bu tip günlerde sınırın aşılma oranı <b>%${Math.round(100 * o.asim / o.n)}</b> <small>(geri test 2025–2026, ${o.n} kış günü)</small></p>` : ''}</div>`;
+}
+
+/* ---------- Ova kesiti: şematik vadi, kapak yüksekliği ve rüzgâr, saat saat (tüm şehir için tek model değeri) ---------- */
+const KESIT_GUN_S = 10, KESIT_UST_M = 2000;
+const ZEMIN_Y = 86, TEPE_Y = 10, SOL = [[0, 12], [58, ZEMIN_Y]], SAG = [[202, ZEMIN_Y], [260, 16]];
+const kesitY = (h) => ZEMIN_Y - Math.sqrt(Math.min(KESIT_UST_M, Math.max(0, h)) / KESIT_UST_M) * (ZEMIN_Y - TEPE_Y);
+const solX = (y) => SOL[0][0] + (SOL[1][0] - SOL[0][0]) * (y - SOL[0][1]) / (SOL[1][1] - SOL[0][1]);
+const sagX = (y) => SAG[0][0] + (SAG[1][0] - SAG[0][0]) * (ZEMIN_Y - y) / (ZEMIN_Y - SAG[1][1]);
+const BINALAR = [[70, 8], [78, 13], [88, 6], [96, 17], [106, 10], [114, 21], [124, 12], [133, 15], [142, 7], [150, 18], [160, 9], [168, 12], [178, 6], [186, 10]];
+export function kesitHtml() {
+  const olcek = [50, 200, 500, 1000].map((h) => `<line x1="262" x2="268" y1="${kesitY(h)}" y2="${kesitY(h)}"/><text x="272" y="${kesitY(h) + 3}">${h}</text>`).join('');
+  return `<div class="zs-kesit"><svg viewBox="0 0 300 100" aria-label="Ova kesiti: kapak yüksekliği ve rüzgâr">
+    <path class="k-pus" id="k-pus" d=""/>
+    <path class="k-dag" d="M${SOL[0]} L${SOL[1]} L${SAG[0]} L${SAG[1]} L260,100 L0,100 Z"/>
+    ${BINALAR.map(([x, h]) => `<rect class="k-bina" x="${x}" y="${ZEMIN_Y - h}" width="6" height="${h}"/>`).join('')}
+    <line class="k-kapak" id="k-kapak" x1="0" x2="0" y1="0" y2="0"/>
+    <text class="k-etiket" id="k-etiket" x="130" y="0" text-anchor="middle"></text>
+    <g class="k-olcek">${olcek}<text x="262" y="8">m</text></g>
+    <g id="k-ruzgar" transform="translate(30 24)"><circle r="11"/><path d="M0,-8 L4,4 L0,1.5 L-4,4 Z"/></g>
+    <text class="k-ruzgar-yazi" id="k-ruzgar-yazi" x="46" y="27"></text>
+    <text class="k-saat" id="k-saat" x="130" y="97" text-anchor="middle"></text>
+  </svg><small>ova kesiti · şematik · hava modeli</small></div>`;
+}
+export function kesitKur() {
+  let hv = null, gun = null, saat = 0, h = 200;
+  const el = {};
+  const al = (id) => { if (!el[id]?.isConnected) el[id] = document.getElementById(id); return el[id]; };
+  function kare(dt) {
+    if (!hv || !gun || !al('k-kapak')) return;
+    saat = (saat + dt * 24 / KESIT_GUN_S) % 24;
+    const x = hv.saat.get(`${gun}T${String(Math.floor(saat)).padStart(2, '0')}:00`);
+    if (!x) return;
+    h += ((x.boundary_layer_height ?? 0) - h) * Math.min(1, dt * 2.5);
+    const y = kesitY(h), xl = solX(y), xr = sagX(y);
+    const k = al('k-kapak'); k.setAttribute('x1', xl); k.setAttribute('x2', xr); k.setAttribute('y1', y); k.setAttribute('y2', y);
+    const pus = al('k-pus'); pus.setAttribute('d', `M${xl},${y} L${xr},${y} L${SAG[0]} L${SOL[1]} Z`);
+    pus.style.opacity = (0.18 + 0.55 * (1 - Math.min(1, h / 800))).toFixed(2);
+    const e = al('k-etiket'); e.setAttribute('y', Math.max(TEPE_Y + 8, y - 4)); e.textContent = `ova kapağı ${sayi(x.boundary_layer_height ?? 0)} m`;
+    al('k-saat').textContent = `${tarihUzun(gun)} · ${saatYaz(Math.floor(saat))}`;
+    al('k-ruzgar').setAttribute('transform', `translate(30 24) rotate(${((x.wind_direction_10m ?? 0) + 180) % 360})`);
+    al('k-ruzgar-yazi').textContent = `rüzgâr ${sayi(x.wind_speed_10m ?? 0)} km/s`;
+  }
+  return { ayarla(veri, tarih) { hv = veri; if (gun !== tarih) { gun = tarih; saat = 0; } }, kapat() { gun = null; }, kare };
 }
