@@ -10,6 +10,7 @@ import { json, sayi } from './uygulama-veri.js';
 
 const K = Math.PI / 180 * 6371008.8;
 const BOLGE_SAYISI = 3;
+const TOZ_ADET = 10, TOZ_YARICAP_M = 380;   // bölge başına hafif toz bulutu
 const OKUL_ETIKET = 3, SINIR = 50, SIS_BOY_M = 600, SIS_YUKSEKLIK_M = 35;
 const CIP_YUKSEKLIK_M = 6;
 const kac = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -66,7 +67,7 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
   const okullar = hassas.filter((y) => y.tur === 'okul' || y.tur === 'anaokulu');
   const sisDoku = sisDokusu();
   const sisler = okullar.map((o) => {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sisDoku, color: '#8f7f6c', transparent: true, opacity: 0, depthWrite: false, fog: false }));
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sisDoku, color: '#a8977f', transparent: true, opacity: 0, depthWrite: false, fog: false }));
     sp.position.copy(sahne3b.yerel(o.dogu, o.kuzey)); sp.position.y += SIS_YUKSEKLIK_M;
     sp.scale.set(SIS_BOY_M, SIS_BOY_M * 0.55, 1); sp.renderOrder = 9; sp.visible = false;
     maket.sahne.add(sp);
@@ -83,7 +84,7 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
     for (const x of degerli) {
       const asim = Math.max(0, (x.deger - SINIR) / SINIR);
       x.sp.visible = asim > 0;
-      x.sp.material.opacity = Math.min(0.85, 0.45 + asim * 0.9);
+      x.sp.material.opacity = Math.min(0.45, 0.22 + asim * 0.3);
     }
     const kirli = degerli.filter((x) => x.deger > SINIR).sort((a, b) => b.deger - a.deger);
     okulCipleri.forEach((c, i) => {
@@ -93,6 +94,34 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
       c.el.innerHTML = `<span class="sira">O</span>${kac(x.o.ad)} · kirli <b>~${sayi(x.deger)}</b><small>ÖRNEK</small>`;
       c.el.title = `Okul bölgesi (ÖRNEK): göreli risk ${sayi(x.deger)} µg/m³, sınır ${SINIR}. Okulda ölçüm yok; değer şehir tahmininin arazi + bina + yol verisine göre dağıtılmasıdır.`;
     });
+  }
+
+  /* Kirli bölgelerde çok hafif, yavaş kıpırdayan toz (TEMSİLÎ): yalnız sınırı aşan bölgelerde */
+  let tohum = 3;
+  const rnd = () => { tohum = (tohum * 16807) % 2147483647; return tohum / 2147483647; };
+  const tozlar = Array.from({ length: BOLGE_SAYISI * TOZ_ADET }, () => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sisDoku, color: '#b9a17c', transparent: true, opacity: 0, depthWrite: false, fog: false }));
+    const boy = 160 + rnd() * 220;
+    sp.scale.set(boy, boy * 0.6, 1); sp.visible = false; sp.renderOrder = 9;
+    maket.sahne.add(sp);
+    return { sp, aci: rnd() * Math.PI * 2, uzak: Math.sqrt(rnd()) * TOZ_YARICAP_M, faz: rnd() * 6.28, hiz: 0.04 + rnd() * 0.05, merkez: null, guc: 0 };
+  });
+  function tozGuncelle(liste) {
+    tozlar.forEach((t, i) => {
+      const b = liste[Math.floor(i / TOZ_ADET)];
+      const asim = b ? Math.max(0, (b.deger - SINIR) / SINIR) : 0;
+      t.guc = asim > 0 ? Math.min(0.18, 0.07 + asim * 0.15) : 0;
+      t.sp.visible = t.guc > 0;
+      t.merkez = b ? sahne3b.yerel(b.dogu, b.kuzey) : null;
+    });
+  }
+  function tozKare(t) {
+    for (const z of tozlar) {
+      if (!z.sp.visible || !z.merkez) continue;
+      const a = z.aci + t * z.hiz;
+      z.sp.position.set(z.merkez.x + Math.cos(a) * z.uzak, z.merkez.y + 18 + Math.sin(t * 0.3 + z.faz) * 8, z.merkez.z + Math.sin(a) * z.uzak);
+      z.sp.material.opacity = z.guc * (0.7 + 0.3 * Math.sin(t * 0.5 + z.faz));
+    }
   }
 
   const cipler = Array.from({ length: BOLGE_SAYISI }, () => {
@@ -109,10 +138,12 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
     durum = { ...durum, kapakH: kapakH ?? null };
     const goster = durum.risk && kapakH != null;
     O.U.gorunur.value = goster ? 1 : 0;
-    if (!goster) { cipler.forEach((c) => { c.nokta = null; c.el.hidden = true; }); sisGuncelle(false); return; }
+    if (!goster) { cipler.forEach((c) => { c.nokta = null; c.el.hidden = true; }); sisGuncelle(false); tozGuncelle([]); return; }
     R.guncelle(kapakH, pm);
     sisGuncelle(true);
-    R.enRiskliler(BOLGE_SAYISI).forEach((b, i) => {
+    const enRiskli = R.enRiskliler(BOLGE_SAYISI);
+    tozGuncelle(enRiskli);
+    enRiskli.forEach((b, i) => {
       const c = cipler[i];
       c.nokta = sahne3b.yerel(b.dogu, b.kuzey);
       c.el.hidden = false;
@@ -124,12 +155,13 @@ export async function riskHaritasiKur({ maket, meta, hassas, istasyonlar, kok, s
 
   function katman({ risk = durum.risk }) {
     durum = { ...durum, risk };
-    if (!risk) { O.U.gorunur.value = 0; cipler.forEach((c) => { c.el.hidden = true; }); sisGuncelle(false); }
+    if (!risk) { O.U.gorunur.value = 0; cipler.forEach((c) => { c.el.hidden = true; }); sisGuncelle(false); tozGuncelle([]); }
   }
 
   /* Çipler noktanın altına; istasyon ve iş çipleriyle çakışırsa aşağı kayar, ekran kenarından taşmaz */
   const kesisir = (a, b) => a.x < b.right && b.left < a.x + a.w && a.y < b.bottom && b.top < a.y + a.h;
   function kare(t) {
+    tozKare(t);
     const dolu = [...kok.querySelectorAll('.cip.istasyon, .cip:not(.bolge-cip):not(.hassas)')].filter((e) => e.style.visibility !== 'hidden').map((e) => e.getBoundingClientRect());
     for (const c of [...okulCipleri, ...cipler]) {
       if (!c.nokta || c.el.hidden) continue;

@@ -18,7 +18,7 @@ export function planHtml(v) {
       const burada = g.i === is.gun;
       const sinif = `hucre${burada ? ' dolu' : ''}${g.kirli ? ' kirli-sutun' : ''}`;
       const icerik = burada ? `<span>${saatYaz(is.saat)}<small>${kac(de.kisa)}</small></span>` : '';
-      const baslik = burada ? `${is.tur}: ${g.ad} ${saatYaz(is.saat)}` : `${g.ad} gününe taşı`;
+      const baslik = burada ? `${is.tur}: ${g.ad} ${saatYaz(is.saat)} · haritada aç` : `${g.ad} gününe taşı`;
       return `<td><button class="${sinif}" style="--r:${durumRengi(de.durum)}" data-hucre="${is.no}:${g.i}" type="button" title="${kac(baslik)}">${icerik}</button></td>`;
     }).join('');
     return `<tr><td class="is-hucre"><div class="is-ad">${is.no} · ${kac(is.tur)}</div><div class="is-alt">${kac(is.cadde)}</div></td>${hucreler}</tr>`;

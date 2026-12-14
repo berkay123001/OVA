@@ -216,7 +216,8 @@ async function baslat() {
     uygula() { isler.forEach((is, i) => { if (v.degerler[i].durum === 'tasi' && is.karar !== 'tasindi') { degerlendir(); eylem.tasiSessiz(i); } }); guncelle(); },
     tasiSessiz(i) { const de = v.degerler[i]; Object.assign(isler[i], { gun: de.yeniGun, saat: de.yeniSaat, karar: 'tasindi' }); },
     sifirla() { isler.forEach((is) => Object.assign(is, { gun: is.ilkGun, saat: is.ilkSaat, karar: null })); guncelle(); },
-    hucre(no, gun) { const is = isBul(no); if (is.gun === gun) return; Object.assign(is, { gun, karar: 'elle' }); guncelle(); },
+    hucre(no, gun) { const is = isBul(no); if (is.gun === gun) { eylem.isSec(no); return; }   // dolu hücre: işi haritada aç
+      Object.assign(is, { gun, karar: 'elle' }); guncelle(); },
   };
 
   /* ---------- Deneme modu ---------- */
@@ -357,9 +358,10 @@ async function baslat() {
     const h = e.target.closest('[data-gecmis],[data-gecmis-don]');
     if (!h) return;
     gecmisMenu.hidden = true;
-    gecmisUygula(h.dataset.gecmis ?? null);
+    // gün seçilince oynatma kendiliğinden başlar (şeritteki Oynat düğmesi dar ekranda görünmeyebiliyor)
+    gecmisUygula(h.dataset.gecmis ?? null).then(() => { if (d.gecmis) oynatBaslat(); });
   });
-  gecmisMenu.addEventListener('change', (e) => { if (e.target.dataset.gecmisTarih != null && e.target.value) { gecmisMenu.hidden = true; gecmisUygula(e.target.value); } });
+  gecmisMenu.addEventListener('change', (e) => { if (e.target.dataset.gecmisTarih != null && e.target.value) { gecmisMenu.hidden = true; gecmisUygula(e.target.value).then(() => { if (d.gecmis) oynatBaslat(); }); } });
   el('gecmis-karne').addEventListener('click', () => karneAc());
   el('gecmis-don').addEventListener('click', () => gecmisUygula(null));
   icerik.addEventListener('input', (e) => {
