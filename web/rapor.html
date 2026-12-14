@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="acik">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>OVA Karar Raporu · Erzincan PM10</title>
+  <link rel="stylesheet" href="css/pafta.css">
+  <link rel="stylesheet" href="css/kanit.css">
+  <link rel="stylesheet" href="css/rapor.css">
+</head>
+<body>
+  <nav class="arac" aria-label="Rapor araçları">
+    <a class="arac-dugme" href="uygulama.html">← Uygulamaya dön</a>
+    <form class="arac-tarih" id="tarih-form">
+      <label for="tarih-sec">Karar günü</label>
+      <input type="date" id="tarih-sec" name="tarih">
+      <button class="arac-dugme" type="submit">Göster</button>
+      <a class="arac-dugme" href="rapor.html">Bugünün kararı</a>
+    </form>
+    <button class="arac-dugme ana" id="pdf-kaydet" type="button" title="Açılan pencerede hedef olarak &quot;PDF olarak kaydet&quot;i seçin">⬇ PDF indir</button>
+  </nav>
+
+  <main class="belge" id="belge" aria-live="polite">
+    <p class="yukleniyor">Rapor hazırlanıyor…</p>
+  </main>
+
+  <script type="module" src="js/rapor.js"></script>
+</body>
+</html>

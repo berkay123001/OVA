@@ -1,15 +1,12 @@
 /* OVA uygulaması – Plan (üç günlük iş çizelgesi) ve Kanıt (geçmiş başarım galerisi) sekmeleri. */
 import { yuzde, tarihKisa, saatYaz, puan, KIS_KACINILACAK_SAATLER } from './uygulama-veri.js';
 import { kac, durumRengi, sayacHtml, kanitSatiri } from './uygulama-panel.js';
+import { kanitGrafikleri, kanitTarihi, KANIT_GRAFIK_LISTESI } from './kanit-grafik.js';
+import { tarihUzun } from './kanit-svg.js';
 
-/* Grafikler sunum/grafikler'den kopyalandı; başlık ve alt yazılar grafiklerin kendisindekiyle aynıdır */
-export const KANIT_GRAFIKLERI = [
-  { dosya: 'gorsel/kanit/4-is-planlama.png', baslik: 'İşi üç günden en temizine koymak', alt: 'Erzincan ana istasyon · 640 karar günü, 2025–2026 · benzetim: her gün bir iş varsayıldı' },
-  { dosya: 'gorsel/kanit/1-hata.png', baslik: 'Model, basit yöntemlerden daha az yanılıyor', alt: 'Erzincan ana istasyon · 653 gün geri test · karar saati 16:00' },
-  { dosya: 'gorsel/kanit/2-guvenilirlik.png', baslik: 'Model "kirli olacak" dediğinde gerçekten kirli oluyor', alt: 'Erzincan ana istasyon · yarın tahmini · sınır 50 µg/m³' },
-  { dosya: 'gorsel/kanit/3-gecen-kis.png', baslik: 'Geçen kış: tahmin ile gerçek ölçüm', alt: 'Erzincan ana istasyon · Kasım 2025 – Şubat 2026 · 120 gün' },
-  { dosya: 'gorsel/kanit/5-gun-ici.png', baslik: 'Kışın kirlilik gün içinde neredeyse iki kat değişiyor', alt: 'Erzincan ana istasyon · saatlik resmî ölçüm, 2023–2026 · kış: Kasım–Mart, yaz: Haziran–Ağustos' },
-];
+/* Kanıt grafikleri artık seçili karar gününe göre geri test verisinden o an çiziliyor (kanit-grafik.js).
+ * Bu liste yalnızca sıra ve sayı içindir: uygulama-ana.js ?kanit=0..n-1 parametresini buna göre sınırlar. */
+export const KANIT_GRAFIKLERI = KANIT_GRAFIK_LISTESI;
 
 export function planHtml(v) {
   const bekleyen = v.isler.filter((is, i) => v.degerler[i].durum === 'tasi' && is.karar !== 'tasindi').length;
@@ -40,12 +37,19 @@ export function planHtml(v) {
     <p class="not"><b>Kural:</b> en temiz gün, planlı günden en az ${puan(v.tasimaEsigi)} puan daha düşük aşım ihtimali taşıyorsa iş oraya alınır; kışın ${sabah} arası açık hava işi öğleden sonraya alınır. Boş hücreye tıklayarak işi elle taşıyabilirsiniz.</p>`;
 }
 
-export function kanitHtml(v, secili) {
-  const g = KANIT_GRAFIKLERI[secili] || KANIT_GRAFIKLERI[0];
+/* kaynak: { geriTest, tarih } — tarih: geçmiş seçiliyse o gün, değilse bugünün karar tarihi */
+export function kanitHtml(v, secili, { geriTest, tarih } = {}) {
+  if (!geriTest) return `${kanitSatiri(v)}<div class="kanit-yukleniyor">Geri test verisi yükleniyor…</div>`;
+  const grafikler = kanitGrafikleri({ geriTest, gunIci: v.gunIci, ucGun: v.ucGun, tarih, esik: v.esik });
+  if (!grafikler.length) return `${kanitSatiri(v)}<div class="kanit-yukleniyor">Geri testte kayıt bulunamadı.</div>`;
+  const i = Math.min(Math.max(0, secili), grafikler.length - 1), g = grafikler[i];
+  const k = kanitTarihi(geriTest, tarih);
+  const gun = k.tam ? `<b>${tarihUzun(k.kullanilan)}</b> 16:00 kararına göre çizildi`
+    : `<b>${tarihUzun(k.kullanilan)}</b> 16:00 kararına göre çizildi (seçilen ${tarihUzun(tarih)} geri testte yok, en yakın gün)`;
   return `
     ${kanitSatiri(v)}
-    <div class="galeri-baslik">${kac(g.baslik)}</div>
-    <figure class="galeri-ana"><img src="${g.dosya}" alt="${kac(g.baslik)}"></figure>
+    <div class="kanit-ust"><div class="galeri-baslik">${kac(g.baslik)}</div><div class="kanit-gun">${gun}</div></div>
+    <figure class="kanit-cizim" data-kanit-grafik="${kac(g.id)}">${g.svg}</figure>
     <div class="galeri-alt">${kac(g.alt)}</div>
-    <div class="kanit-kucukler kucukler">${KANIT_GRAFIKLERI.map((k, i) => `<button class="kanit-kucuk${i === secili ? ' secili' : ''}" data-kanit="${i}" type="button" title="${kac(k.baslik)}"><img src="${k.dosya}" alt=""></button>`).join('')}</div>`;
+    <div class="kg-kucukler">${grafikler.map((x, j) => `<button class="kg-kucuk${j === i ? ' secili' : ''}" data-kanit="${j}" type="button" title="${kac(x.baslik)}" aria-pressed="${j === i}"><div class="kg-kucuk-resim" aria-hidden="true">${x.svg}</div><span>${kac(KANIT_GRAFIK_LISTESI[j]?.kisa ?? x.baslik)}</span></button>`).join('')}</div>`;
 }
