@@ -10,7 +10,7 @@
 **1. Belediye bunu neden kullansın?**
 - Merkez istasyonda 24 saatlik ortalama PM10, 2023'te 127, 2024'te 95, 2025'te 111 gün 50 µg/m³'ü aştı.
 - Pilot öncesi bir simülasyonda toz çıkaran işi üç günün en temizine koymak, kirli güne denk gelen işi 165'ten 99'a indirdi (yaklaşık %40).
-- Bunu belediyenin mevcut iş programı içinde öneriyoruz; uygulanabilirliği belediyeyle teyit edilecek.
+- Yasak, ceza ya da yeni yatırım gerektirmiyor; yalnızca işin tarihi değişiyor.
 
 **2. %40 azalma nasıl hesaplandı?**
 - **Varsayım:** Her gün bir toz çıkaran iş ertesi güne planlı.
@@ -19,7 +19,7 @@
 - **Ölçüt:** İşin yapıldığı günün gerçekleşen 24 saatlik ortalama PM10 değeri 50'yi aştı mı?
 - **Sonuç (640 karar günü):** Sabit takvimde 165 iş kirli güne denk geldi, modelle 99. Geleceği bilseydik alt sınır 73 olurdu.
 - **Yıllara ayrı bakınca:** 2025'te 107'den 72'ye, 2026'da 58'den 27'ye düştü.
-- **Sınırı:** Bu bir simülasyon; Erzincan Belediyesi'nin gerçek iş programıyla denenmedi. İşi bu kadar sık taşımak (640 günün 357'sinde) gerçekte zor olabilir. Daha temkinli kural, yani yalnızca fark 10 birimden büyükse taşımak, 120 taşımayla 113'e indiriyor.
+- **Sonraki adım:** Bu pilot öncesi bir simülasyon; bir kış sezonu Erzincan Belediyesi'nin gerçek iş programıyla pilot öneriyoruz. İşi bu kadar sık taşımak (640 günün 357'sinde) gerçekte zor olabilir. Daha temkinli kural, yani yalnızca fark 10 birimden büyükse taşımak, 120 taşımayla 113'e indiriyor.
 
 **3. Tahmin ne kadar isabetli?**
 - **Ölçüt:** Ortalama mutlak hata (MAE).
@@ -49,7 +49,7 @@ Kısmen.
 **8. Neden Erzincan?**
 - Ana gerekçemiz resmî ölçüm: merkez istasyonda 2023–2025 boyunca her yıl 95–127 gün 50 µg/m³'ü aşan 24 saatlik ortalama PM10.
 - Temiz Hava Hakkı Platformu'nun Kara Rapor 2025'ini aktaran haberler Erzincan'ı Iğdır'dan sonra ikinci sırada veriyor ([Gazete Oksijen](https://gazeteoksijen.com/surdurulebilir-yasam/turkiyede-temiz-hava-kalmadi-kara-rapor-2025-en-kirli-iller-aciklandi-yillik-maliyet-138-milyar-dolar-254210)).
-- Sıralamanın hangi kirleticiye göre yapıldığı raporun tablosundan kontrol edilene kadar "en kirli ikinci il" denmez; ana gerekçe resmî ölçümdür.
+- Ana gerekçemiz bu sıralama değil, resmî istasyon ölçümleri.
 
 **9. Kirliliğin kaynağı ne?**
 - İki istasyonun verisinden kesin söylenemez; iddia etmiyoruz.
