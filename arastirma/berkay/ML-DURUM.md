@@ -1,6 +1,6 @@
 # ML tarafı nasıl gidiyor? (ekip için kısa özet)
 
-Son güncelleme: 14 Aralık 2026, öğleden sonra.
+Son güncelleme: 14 Aralık 2026, 15:45. Sayılar modelin çıktı dosyalarından bağımsız olarak yeniden hesaplandı.
 
 ## Tek cümleyle
 
@@ -21,8 +21,8 @@ Model çalışıyor ve bitti sayılır: her gün saat 16:00'da Erzincan için ö
 
 ### 1. "Yarının değerini ne kadar tutturuyor?" → İyi
 
-Erzincan merkez istasyonunda ortalama 7,6 birim yanılıyor (tipik günlük değer 40 civarı).
-"Yarın bugün gibi olur" diyen basit yöntem 11,6 birim yanılıyor. Yani model yaklaşık üçte bir daha isabetli.
+Erzincan merkez istasyonunda, saat 16:00'da verilen yarın tahmini ortalama 8,8 birim yanılıyor (tipik günlük değer 40 civarı).
+Aynı saatte "yarın, son 24 saat gibi olur" diyen basit yöntem 14,2 birim yanılıyor. Yani model yaklaşık yüzde 40 daha isabetli.
 
 ### 2. "Üç günden hangisi daha temiz?" → Çok iyi, sunumun ana sayısı bu
 
@@ -40,9 +40,11 @@ Belediye toz çıkaran bir işi (asfalt kazıma, kazı, yol süpürme) üç gün
 
 En zor soru bu: saat 16:00'da hava temiz görünüyor ama ertesi gün sınır aşılıyor. İki yılda böyle 72 gün var.
 
-- Model bunların yaklaşık 27–29'unu yakalıyor (yüzde 40 civarı).
+- Model bunların 27'sini yakalıyor (yüzde 38), 15 de yanlış alarm veriyor.
+- Alarm eşiğini biraz düşürünce 34'ünü yakalıyor, yanlış alarm 21'e çıkıyor.
 - Basit yöntemler 0 ile 14 arasında yakalıyor.
-- Yani model basit yöntemlerden belirgin şekilde iyi ama bu günlerin yarıdan fazlasını hâlâ kaçırıyor.
+- Tüm kirli günlere bakınca (sürpriz olsun olmasın) 167 günün 108'i önceden uyarılmış.
+- Yani model basit yöntemlerden belirgin şekilde iyi ama sürpriz günlerin yarıdan fazlasını hâlâ kaçırıyor.
 
 Bu yüzden ürünü "ani kirlilik alarmı" olarak değil, "işi hangi güne koyalım" aracı olarak anlatıyoruz.
 
@@ -51,7 +53,8 @@ Bu yüzden ürünü "ani kirlilik alarmı" olarak değil, "işi hangi güne koya
 | Deneme | Sonuç |
 |---|---|
 | Google'ın TimesFM 2.5 ve 3.0 modelleri (eğitimsiz) | Bizim modelden kötü |
-| TimesFM 3.0'ı Türkiye'nin 176 istasyonuyla eğitmek | Yaklaştı (8,8) ama geçemedi (bizimki 7,6) |
+| TimesFM 3.0'ı Türkiye'nin 176 istasyonuyla eğitmek | Yaklaştı ama geçemedi (aynı sınavda TimesFM 8,8, bizimki 7,6; bu sınav gün sonu kararıyla yapıldı) |
+| Eğitim verisini 2018'e kadar uzatmak | Ortalamada fark yok, son kışta kötüleştirdi; 2023 sonrası veriyle devam |
 | Başka bir model türü (CatBoost) ve beş yeni girdi | 2026'da fark yaratmadı |
 | Zor günlere eğitimde daha çok ağırlık vermek | Fark yaratmadı |
 
