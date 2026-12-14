@@ -54,9 +54,17 @@ Kötü gün tahmini, belediyenin günlük işlerini önceden planlamasına yarar
 
 ## Demo önerisi: 7 Aralık 2024'ü yeniden oynatmak
 
-En kötü olay (Trafik istasyonunda günlük 368, saatlik 698 µg/m³). **"Sistem 5 Aralık'ta çalışıyor olsaydı ne derdi?"** Geri testten gelen gerçek tahmin, seviye ve devreye girecek önlemler gösterilir. Sonra gerçekleşen ölçüm gösterilir. Gösterilen her şey gerçek veriye dayanır, bu sahne ancak tahmin geri testi tamamlanınca kurulabilir.
+En kötü olay. **Merkez istasyonu rakamı kullanılmalı: günlük PM10 203 µg/m³.** Trafik istasyonundaki 368 değeri, 2024'ten beri o noktada görülen yerel toz kaynağı nedeniyle şehri temsil etmeyebilir (Berkay, 75c92e3). **"Sistem 5 Aralık'ta çalışıyor olsaydı ne derdi?"** Geri testten gelen gerçek tahmin, seviye ve devreye girecek önlemler gösterilir. Sonra gerçekleşen ölçüm gösterilir. Gösterilen her şey gerçek veriye dayanır, bu sahne ancak tahmin geri testi tamamlanınca kurulabilir.
+
+## Berkay'ın güncellemesinden sonra (75c92e3)
+
+- **Rakip var:** Bakanlığın NEFES yazılımında Erzincan'ın 3B haritası ve tahmin çalışmaları zaten mevcut. "3B harita + tahmin" tek başına yenilik değil. Farkımız tahmini **eyleme ve ölçüme** bağlamak: protokol, önlem karnesi, temiz hava noktaları.
+- **Bağlanacak plan:** Erzincan 2025–2029 Temiz Hava Eylem Planı'na göre merkezde katı yakıt denetimini belediye yapıyor ve kışın denetim personelinin artırılması öngörülüyor. Protokolün "denetim ekiplerini kötü günlere planla" adımı bu plana doğrudan oturuyor (Codex kaynağı, bağımsız doğrulanmadı).
+- **Kanıtlı tahmin rakamı:** Katı geri testte model, ertesi gün için "yarın = bugün" kıyasını %14–22 geçiyor. Sunumda bu alt-üst aralık kullanılmalı.
 
 ## Söylemeyeceklerimiz
+
+- "İlk 3B hava kalitesi sistemi." NEFES var.
 
 - "Kirliliği %X azaltacağız." Kanıtımız yok.
 - "Kirliliğin kaynağı kömür." İstasyon verisi bunu ayırmıyor.
