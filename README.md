@@ -115,6 +115,9 @@ Not: sim.csb.gov.tr yurt dışı adreslerinden açılmıyor. Ağ yoksa güncelle
 | **Asistan** | Tahmine ve iş listesine dayanarak soru yanıtlar |
 | **Kanıt** | Bu sayfadaki sınama sonuçlarının grafikleri |
 | **Deneme modu** | Değerleri elle değiştirip önerinin nasıl değiştiğini görürsün |
+| **Deney masası** | Eşikleri ve koşulları oynatıp sonucun nasıl değiştiğine bakarsın |
+| **Model mi, sen mi?** | Geçmiş bir günü sen tahmin edersin, modelle yarışırsın |
+| **Rapor / PDF** | Günün kararını tek sayfa rapor olarak verir |
 
 ## Dürüst sınırlar
 
@@ -132,12 +135,13 @@ Not: sim.csb.gov.tr yurt dışı adreslerinden açılmıyor. Ağ yoksa güncelle
 | `model/artifacts/models_production/` | Eğitilmiş üretim modelleri |
 | `web/` | Arayüz: `uygulama.html` (ana uygulama), `maket.html` (3B maket), `web/data/*.json` (modelin çıktıları). Sayfa listesi: [`web/README.md`](web/README.md) |
 | `sunum/` | Sunum dosyası ve grafikler |
+| `sunum-video/` | Tanıtım videosu: [`ova-tanitim.mp4`](sunum-video/ova-tanitim.mp4) |
 | `arastirma/` | Araştırma notları. Özet: [`arastirma/00-bulgular-ozeti.md`](arastirma/00-bulgular-ozeti.md) |
 | `tasarim/` | Logo, kimlik ve stil referansları |
 | `veri/` | İndirilen resmî istasyon verisi |
 | `docs/gorsel/` | Bu sayfadaki görseller |
 
-Daha fazlası: [`ML-DURUM.md`](arastirma/berkay/ML-DURUM.md) (model, sade anlatım) · [`1600-protokol-ve-karar-olcumleri.md`](arastirma/berkay/1600-protokol-ve-karar-olcumleri.md) (16:00 kuralı ve ölçümler) · [`arastirma/salih/`](arastirma/salih/) (protokol ve ürün tasarımı) · [`arastirma/sila/`](arastirma/sila/) (etkilenen gruplar, önlemler)
+Daha fazlası: [`ML-DURUM.md`](arastirma/berkay/ML-DURUM.md) (model, sade anlatım) · [`1600-protokol-ve-karar-olcumleri.md`](arastirma/berkay/1600-protokol-ve-karar-olcumleri.md) (16:00 kuralı ve ölçümler) · [`arastirma/salih/`](arastirma/salih/) (protokol ve ürün tasarımı) · [`arastirma/sila/`](arastirma/sila/) (etkilenen gruplar, önlemler) · [`arastirma/beyzanur/`](arastirma/beyzanur/) (önlemlerin dayanağı, jüri soruları)
 
 ## Takım
 
