@@ -537,8 +537,8 @@ def binalari_hazirla(osm: OsmVeri, isgal):
         ce, cn = float(E.mean()), float(N.mean())
         if not (e0 < ce < e1 and n0 < cn < n1):
             continue
-        alan = 0.5 * float(np.sum(p[:, 0] * np.roll(p[:, 1], 1) - np.roll(p[:, 0], 1) * p[:, 1]))
-        if alan < 0:
+        alan = 0.5 * float(np.sum(np.roll(p[:, 0], 1) * p[:, 1] - p[:, 0] * np.roll(p[:, 1], 1)))  # işaretli alan
+        if alan < 0:  # saat yönündeyse çevir: halka saat yönünün tersine (dış normal doğru yöne baksın)
             p, alan = p[::-1], -alan
         if alan < 12:
             continue

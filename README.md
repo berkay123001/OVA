@@ -6,6 +6,19 @@ Erzincan için 3 günlük hava kirliliği erken uyarı sistemi, 3D şehir arayü
 
 Repo adı ilk fikirden (Elazığ) kaldı; proje Erzincan için.
 
+## Nereden başlamalı
+
+| Ne arıyorsun | Dosya |
+|---|---|
+| ML tarafı nasıl gidiyor (kısa, sade) | `arastirma/berkay/ML-DURUM.md` |
+| 3B maket (çalıştır: `cd web && python3 -m http.server 8000`, sonra `http://localhost:8000/maket.html`) | `web/maket.html`, `web/js/maket.js` |
+| Modelin ürettiği veriler ve alan açıklamaları | `web/data/*.json`, `web/data/SEMA.md` |
+| Model kodu | `model/` |
+| 16:00 kararı ölçümleri | `arastirma/berkay/1600-protokol-ve-karar-olcumleri.md` |
+| TimesFM denemesi, "üç günden en temizini seç" sonucu | `arastirma/berkay/timesfm/SONUCLAR.md` |
+| Protokol ve ürün tasarımı notları | `arastirma/salih/` |
+| Etkilenen gruplar, önlemler, kirleticiler | `arastirma/sila/` |
+
 ## Klasörler
 
 - `arastirma/` — araştırma notları; herkes `arastirma/<isim>/` altına yazar
