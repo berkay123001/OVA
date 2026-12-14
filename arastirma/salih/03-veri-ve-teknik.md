@@ -20,7 +20,9 @@ https://air-quality-api.open-meteo.com/v1/air-quality?latitude=39.75&longitude=3
 https://api.open-meteo.com/v1/forecast?latitude=39.75&longitude=39.49&hourly=temperature_2m,temperature_850hPa,boundary_layer_height,wind_speed_10m&forecast_days=2&timezone=Europe/Istanbul
 ```
 
-**Kar konusu için:** Aynı forecast endpoint'i `snowfall`, `snow_depth` ve `freezing_level_height` değişkenlerini de veriyor. Elazığ'ın koordinatlarıyla (yaklaşık 38.67, 39.22) aynı şekilde çağrılabilir. Bu değişkenleri bu ağdan ayrıca denemedim.
+**Kar konusu için:** Aynı forecast endpoint'i `snowfall`, `snow_depth` ve `freezing_level_height` değişkenlerini de veriyor. Bu değişkenleri bu ağdan ayrıca denemedim.
+
+**Sonradan çalıştığı görülenler:** `maps.mail.ru` Overpass yedek sunucusu, USGS FDSN, GEM fay GeoJSON'u (GitHub), AWS Terrarium arazi karoları, unpkg (MapLibre). Hepsi `scripts/veri_indir.py` içinde kullanılıyor ve sonuçlar `web/data/` altında.
 
 ## Önerilen teknik yığın (12 saatlik demo)
 

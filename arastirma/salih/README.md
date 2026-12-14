@@ -2,16 +2,15 @@
 
 14 Aralık 2026, hackathon günü. Konu seçimi aşamasındaki araştırma ve fikirler.
 
-> **Konu uyumu:** Repo README'sindeki konu *Elazığ – karla mücadele önceliklendirme*.
-> Bu klasördeki notların çoğu ise **Erzincan** üzerine (ilk duyuruyu Erzincan diye anlamıştım).
-> Yöntemler ve veri kaynakları Elazığ'a da aynen uygulanabilir, ama rakamlar Erzincan'a ait.
-> Kar konusu için doğrudan işe yarayanlar `03-veri-ve-teknik.md` içinde.
+> **Şehir: Erzincan.** Repo adındaki "Elazığ" bir yanlışlık, tüm çalışma Erzincan üzerine.
+> Çalışan 3B simülasyon iskeleti: [`web/`](../../web/README.md) (deprem + hava kirliliği modları, internetsiz çalışır).
 
 | Dosya | İçerik |
 |---|---|
 | [01-fikir-havuzu.md](01-fikir-havuzu.md) | 3B haritaya uygun akıllı şehir fikirleri, puanlama, yurt dışında kazanan benzer projeler |
 | [02-hava-kirliligi.md](02-hava-kirliligi.md) | "Ova Kapanı" konsepti: inversiyon tahmini + 3B hava dijital ikizi, kaynaklarla |
 | [03-veri-ve-teknik.md](03-veri-ve-teknik.md) | Hangi veri bu ağdan çekilebiliyor, hangisi çekilemiyor; önerilen teknik yığın |
+| [04-gemini-incelemesi-ve-veriler.md](04-gemini-incelemesi-ve-veriler.md) | Gemini sohbetindeki makalelerin doğrulaması, arayüz önerileri, veriden çıkan somut rakamlar |
 
 ## Jürinin isteği (duyurudan)
 
