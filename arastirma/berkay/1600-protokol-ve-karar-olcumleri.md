@@ -199,3 +199,13 @@ Tüm modeller ve 3 zorunlu kıyas her istasyon×ufuk diliminde **birebir aynı g
 | `Erzincan - Trafik` (`ikincil`) | `d+3` | `692` | `0.8000` | `0.6879` (`%68.8`) | **`0.8454` (`%84.5`)** | `40.92` | `56.08` | `%67.6 → %85.1` | `%70.0 → %84.0` |
 
 **Sonuç:** Ana istasyon `Erzincan`'da nedensel CQR düzeltmesi `%64.9–%67.8` olan eksik kapsamayı doğrudan **`%80.55` (`d+1`), `%80.59` (`d+2`) ve `%82.82` (`d+3`)** düzeyine taşımıştır. `web/data/` ihracatı için hem `kapsama_hedef` (`0.80`) hem de ölçülen `kapsama_gercek` ve ham/CQR alt-üst sınırları üretim paketlerine ve geri test tablolarına kaydedilmiştir.
+
+---
+
+## 6. Eğitim Verisini 2018–2022 Dönemine Genişletme Deneyi Özeti (İŞ 7)
+
+`sim.csb.gov.tr` arşivinden her iki istasyon için `2018-01-01 .. 2022-12-31` resmi saatlik ölçümleri (`87.648` satır) ve Open-Meteo meteoroloji serileri (`43.824` saat) indirilerek (`model/expand_pre2023.py`), **`2025-01-01 .. 2026-12-13` test penceresi bit düzeyinde sabit tutulmak** kaydıyla `16:00_karar` modelleri `2018+` üzerinden yeniden eğitilmiştir (tam rapor: `arastirma/berkay/2018-2022-veri-genisletme-deneyi.md`):
+
+- **Yapısal Rejim Bulgusu (`2018–2026`):** `Erzincan` (ana) yıllık PM10 medyanı `2018–2022`'de `42.22–63.96 µg/m³` iken `2023–2026`'da `30.67–39.58 µg/m³` bandına düşmüştür. `Erzincan - Trafik` (ikincil) günlük iri parçacık (`PM10 - PM2.5`) medyanı ise `2018–2023` arasındaki **6 yıl boyunca `16.56–23.96 µg/m³`** bandında sabit kaldıktan sonra `2024–2025`'te `38.28–45.05 µg/m³` düzeyine çıkmıştır.
+- **Karşılaştırma Sonucu (`2023+` vs `2018+`):** 5 yıllık eski veriyi eklemek `Erzincan` `d+1` toplam MAE'de yalnızca marjinal bir değişim (`8.752 → 8.649 µg/m³`, `-0.103`, sürpriz gün `27/72 → 28/72`) sağlarken; güncel `DJF 2025–2026` kış diliminde MAE'yi **`10.832 → 11.924 µg/m³` (`+1.092`)** kötüleştirmekte, `Erzincan` `d+2` (`9.524 → 9.585`, `+0.061`), `d+3` (`9.777 → 9.855`, `+0.078`) ve `NoFutWeather` (`10.108 → 10.315`, `+0.207`) hatalarını artırmakta ve `Erzincan - Trafik` istasyonunda yakalanan sürpriz gün sayısını **`57/100`'den `52/100`'e (`-5` gün)** düşürmektedir (`2026` MAE `9.987 → 10.168`, `DJF 2025–2026` MAE `15.397 → 16.854`).
+- **Karar:** Eski rejim kayması ve `2024-01-23` öncesinde çok değişkenli `_previous_day{2,3,4}` NWP arşivinin bulunmaması nedeniyle `2018–2022` verisi net operasyonel üstünlük sağlamadığından, güncel rejimi temsil eden **`2023+` eğitim penceresi birincil üretim modeli olarak korunmuştur.**
