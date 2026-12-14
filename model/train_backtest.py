@@ -54,7 +54,14 @@ from model.config import (
     THRESHOLD_PM10,
     ensure_dirs,
 )
-from model.features import make_daily_dataset, make_hourly_dataset, precompute_daily_tables
+from model.features import (
+    assert_strict_1600_causality,
+    make_daily_1600_dataset,
+    make_daily_dataset,
+    make_hourly_dataset,
+    precompute_1600_tables,
+    precompute_daily_tables,
+)
 
 warnings.filterwarnings("ignore")
 
@@ -283,6 +290,10 @@ def run_daily_walk_forward(
         if te_mask.sum() == 0:
             continue
         assert meta.loc[tr_mask, "target_date"].max() < meta.loc[te_mask, "issue_date"].min(), "BOUNDARY OVERLAP!"
+        if "decision_time" in meta.columns:
+            max_tr_end = meta.loc[tr_mask, "target_date"].max() + pd.Timedelta(hours=23)
+            min_te_dec = meta.loc[te_mask, "decision_time"].min()
+            assert max_tr_end < min_te_dec, "16:00 DECISION-HOUR FOLD OVERLAP!"
         jobs.append((X.loc[tr_mask], meta.loc[tr_mask, "y_true"], X.loc[te_mask]))
         fold_indices.append(X.index[te_mask])
 
@@ -762,12 +773,309 @@ def run_midnight_backtest(
     return summary
 
 
+def run_1600_backtest(
+    data_dir: Path = DATA_DIR,
+    artifacts_dir: Path = ARTIFACTS_DIR,
+    min_issue_override: str | None = None,
+    save_artifacts: bool = True,
+    metrics_filename: str = "backtest_metrics_1600.json",
+    preds_filename: str = "daily_backtest_1600.parquet",
+    replay_filename: str = "replay_2024_12_1600.json",
+    save_prod_models: bool = True,
+    n_jobs: int | None = None,
+) -> dict:
+    """Run strict 16:00 TRT (16:00_karar) expanding walk-forward backtest and save separate *_1600 artifacts."""
+    ensure_dirs(data_dir=data_dir, artifacts_dir=artifacts_dir)
+    if n_jobs is None:
+        n_jobs = min(16, os.cpu_count() or 4)
+
+    t_all = time.time()
+    print("=== ERZINCAN PM10 — STRICT 16:00 TRT (16:00_karar) WALK-FORWARD BACKTEST ===", flush=True)
+    df = pd.read_parquet(data_dir / "erzincan_aq_aligned_hourly.parquet")
+    df_cut = df[df["time"] <= CUTOFF_STR].copy()
+    pr = pd.read_parquet(data_dir / "open_meteo_previous_runs_hourly.parquet")
+    pr_cut = pr[pr["time"] <= CUTOFF_STR].set_index("time").sort_index()
+    print(f"Loaded aligned AQ ({len(df_cut):,} rows) + Previous-Runs NWP ({len(pr_cut):,} rows).", flush=True)
+
+    # Programmatic 54-case black-box post-16:00 perturbation audit before training a single fold
+    t_aud = time.time()
+    assert_strict_1600_causality(df_cut, pr_cut)
+    print(f"Verified 54/54 black-box post-16:00 causality assertions in {time.time() - t_aud:.2f}s.", flush=True)
+
+    tables_1600 = precompute_1600_tables(df_cut, pr_cut)
+    base_min_issue = min_issue_override or str(df_cut["time"].min().date())
+
+    summary: dict = {
+        "metadata": {
+            "protocol": "16:00_karar",
+            "decision_hour_trt": "16:00",
+            "station_timestamp_semantics": (
+                "sim.csb.gov.tr ReadTime=HH:00 is period-ending (HH-1:00..HH:00], "
+                "verified against official daily 00:00..23:00 averages and live telemetry; "
+                "strictly ReadTime <= d 16:00:00 used, ZERO 17:00..23:00 station or Day-0 data."
+            ),
+            "weather_forecast_semantics": (
+                "open_meteo_previous_runs_hourly _previous_day1/2/3 (initialized 12Z = 15:00 TRT, "
+                "available before 16:00 TRT). ZERO future CAMS, ZERO future BLH (Day-0 BLH strictly <= d 16:00)."
+            ),
+            "train_min_issue_date": base_min_issue,
+            "cutoff_complete_day": TEST_END,
+            "test_period": [TEST_START, TEST_END],
+            "daily_walk_forward": (
+                "24 monthly expanding folds, zero-overlap target_date < m_start - h "
+                "(train_target_end 23:00 < test_decision_min 16:00)"
+            ),
+            "completeness_rule": ">=18 valid hours per 24h window, zero target imputation",
+            "threshold_ugm3": THRESHOLD_PM10,
+            "timezone": "Europe/Istanbul (+03:00)",
+        },
+        "daily": {},
+        "daily_slices": {},
+        "quantile_coverage": {},
+    }
+
+    daily_pred_rows: list[pd.DataFrame] = []
+    replay_2024_12: dict = {}
+    prod_dir = artifacts_dir / "models_production"
+
+    daily_1600_specs = [
+        ("NoFutWeather 16:00 HGB (Alt Sinir)", "no_fut_weather", "hgb_log", base_min_issue),
+        ("NoFutWeather 16:00 Blend (Alt)", "no_fut_weather", "blend", base_min_issue),
+        ("PrevRuns Pure>=24 HGB", "prev_runs_pure", "hgb_log", PURE_PREV_START),
+        ("PrevRuns Pure>=24 Blend", "prev_runs_pure", "blend", PURE_PREV_START),
+        ("PrevRuns FullHist HGB", "prev_runs_fullhist", "hgb_log", base_min_issue),
+        ("PrevRuns FullHist Blend (OPER)", "prev_runs_fullhist", "blend", base_min_issue),
+    ]
+
+    with Parallel(n_jobs=n_jobs) as parallel:
+        for st in STATIONS:
+            slug = STATION_SLUGS[st]
+            summary["daily"][st] = {}
+            summary["daily_slices"][st] = {}
+            summary["quantile_coverage"][st] = {}
+
+            for h in HORIZONS_DAYS:
+                t0 = time.time()
+                hkey = f"d+{h}"
+                summary["daily"][st][hkey] = {}
+
+                X_oper, meta_ref = make_daily_1600_dataset(tables_1600, st, h, "prev_runs_fullhist")
+                X_pure, meta_pure = make_daily_1600_dataset(tables_1600, st, h, "prev_runs_pure")
+
+                eval_mask = (
+                    (meta_ref["target_date"] >= TEST_START)
+                    & (meta_ref["target_date"] <= TEST_END)
+                    & meta_ref["y_true"].notna()
+                    & meta_ref["y_last24h_1600"].notna()
+                    & meta_ref["y_pers_dun"].notna()
+                    & meta_ref["y_roll7"].notna()
+                )
+                yt = meta_ref.loc[eval_mask, "y_true"]
+                print(
+                    f"\n--- [16:00] {st} | {hkey} | n={len(yt)}, exc(>50)={(yt > 50).sum()} "
+                    f"({100 * (yt > 50).mean():.1f}%) ---",
+                    flush=True,
+                )
+
+                for bname, col in [
+                    ("Last-24h at 16:00 ((d-1 16..d 16])", "y_last24h_1600"),
+                    ("Completed Yesterday (d-1 00..23)", "y_pers_dun"),
+                    ("Last-7 Completed Days (d-7..d-1)", "y_roll7"),
+                ]:
+                    yp = meta_ref.loc[eval_mask, col]
+                    m = compute_metrics(yt, yp)
+                    summary["daily"][st][hkey][bname] = m
+                    print(fmt_row(bname, m), flush=True)
+
+                preds_map: dict[str, pd.Series] = {}
+                for cname, dmode, mtype, min_iss in daily_1600_specs:
+                    X_c, meta_c = make_daily_1600_dataset(tables_1600, st, h, dmode)
+                    preds = run_daily_walk_forward(X_c, meta_c, h, mtype, parallel, min_issue_date=min_iss)
+                    preds_map[cname] = preds
+                    m = compute_metrics(yt, preds.loc[eval_mask])
+                    summary["daily"][st][hkey][cname] = m
+                    print(fmt_row(cname, m), flush=True)
+
+                probs_oper = run_daily_walk_forward(
+                    X_oper, meta_ref, h, "clf_ens", parallel, min_issue_date=base_min_issue
+                )
+                probs_pure = run_daily_walk_forward(
+                    X_pure, meta_pure, h, "clf_ens", parallel, min_issue_date=PURE_PREV_START
+                )
+                for lbl, pr_ser, p_ref, thr in [
+                    ("PrevRuns FullHist Clf (P>=0.50)", probs_oper, preds_map["PrevRuns FullHist Blend (OPER)"], 0.50),
+                    ("PrevRuns FullHist Clf (P>=0.35)", probs_oper, preds_map["PrevRuns FullHist Blend (OPER)"], 0.35),
+                    ("PrevRuns Pure>=24 Clf (P>=0.50)", probs_pure, preds_map["PrevRuns Pure>=24 HGB"], 0.50),
+                ]:
+                    mc = compute_metrics(yt, p_ref.loc[eval_mask], prob=pr_ser.loc[eval_mask], prob_thr=thr)
+                    summary["daily"][st][hkey][lbl] = mc
+                    print(fmt_row(lbl, mc, is_clf=True), flush=True)
+
+                q_oper = run_daily_walk_forward(
+                    X_oper, meta_ref, h, "quantiles", parallel, min_issue_date=base_min_issue
+                )
+                q_ev = q_oper.loc[eval_mask]
+                cov80 = float(((yt >= q_ev["p10"]) & (yt <= q_ev["p90"])).mean())
+                width80 = float((q_ev["p90"] - q_ev["p10"]).mean())
+                summary["quantile_coverage"][st][hkey] = {
+                    "model": "PrevRuns 16:00 FullHist Quantiles (Raw)",
+                    "target_coverage": 0.80,
+                    "empirical_coverage_p10_p90": round(cov80, 4),
+                    "mean_interval_width_ugm3": round(width80, 2),
+                }
+
+                daily_pred_rows.append(
+                    pd.DataFrame(
+                        {
+                            "protocol": "16:00_karar",
+                            "station_name": st,
+                            "horizon_days": h,
+                            "issue_date": meta_ref.loc[eval_mask, "issue_date"].values,
+                            "decision_time": meta_ref.loc[eval_mask, "decision_time"].values,
+                            "target_date": meta_ref.loc[eval_mask, "target_date"].values,
+                            "y_true": yt.values,
+                            "y_last24h_1600": meta_ref.loc[eval_mask, "y_last24h_1600"].values,
+                            "y_pers_dun": meta_ref.loc[eval_mask, "y_pers_dun"].values,
+                            "y_pers": meta_ref.loc[eval_mask, "y_pers_dun"].values,
+                            "y_roll7": meta_ref.loc[eval_mask, "y_roll7"].values,
+                            "y_pred_nofut_hgb": preds_map["NoFutWeather 16:00 HGB (Alt Sinir)"].loc[eval_mask].values,
+                            "y_pred_nofut": preds_map["NoFutWeather 16:00 Blend (Alt)"].loc[eval_mask].values,
+                            "y_pred_prevruns_pure_hgb": preds_map["PrevRuns Pure>=24 HGB"].loc[eval_mask].values,
+                            "y_pred_prevruns_pure": preds_map["PrevRuns Pure>=24 Blend"].loc[eval_mask].values,
+                            "y_pred_prevruns_fullhist_hgb": preds_map["PrevRuns FullHist HGB"].loc[eval_mask].values,
+                            "y_pred_prevruns_oper": preds_map["PrevRuns FullHist Blend (OPER)"].loc[eval_mask].values,
+                            "y_p10_oper": q_ev["p10"].values,
+                            "y_p50_oper": q_ev["p50"].values,
+                            "y_p90_oper": q_ev["p90"].values,
+                            "prob_gt50_oper": probs_oper.loc[eval_mask].values,
+                            "prob_gt50_pure": probs_pure.loc[eval_mask].values,
+                        }
+                    )
+                )
+
+                tdates = meta_ref.loc[eval_mask, "target_date"]
+                slices = {
+                    "winter_kas_mar_2025_2026": tdates.dt.month.isin([11, 12, 1, 2, 3]),
+                    "djf_2025_2026": (tdates >= "2025-12-01") & (tdates <= "2026-02-28"),
+                    "summer_haz_agu_2025_2026": tdates.dt.month.isin([6, 7, 8]),
+                }
+                summary["daily_slices"][st][hkey] = {}
+                for sname, smask in slices.items():
+                    if smask.sum() < 10:
+                        continue
+                    summary["daily_slices"][st][hkey][sname] = {
+                        "last24h_1600": compute_metrics(
+                            yt[smask], meta_ref.loc[eval_mask, "y_last24h_1600"][smask]
+                        ),
+                        "completed_yesterday": compute_metrics(
+                            yt[smask], meta_ref.loc[eval_mask, "y_pers_dun"][smask]
+                        ),
+                        "rolling_7d": compute_metrics(yt[smask], meta_ref.loc[eval_mask, "y_roll7"][smask]),
+                        "no_fut_weather": compute_metrics(
+                            yt[smask], preds_map["NoFutWeather 16:00 Blend (Alt)"].loc[eval_mask][smask]
+                        ),
+                        "prev_runs_pure_hgb": compute_metrics(
+                            yt[smask], preds_map["PrevRuns Pure>=24 HGB"].loc[eval_mask][smask]
+                        ),
+                        "prev_runs_oper": compute_metrics(
+                            yt[smask], preds_map["PrevRuns FullHist Blend (OPER)"].loc[eval_mask][smask]
+                        ),
+                    }
+
+                # Strictly causal Dec 2024 episode replay under 16:00 protocol
+                rep_tr = (
+                    (meta_ref["issue_date"] >= pd.Timestamp(base_min_issue))
+                    & (meta_ref["target_date"] < (pd.Timestamp("2024-12-01") - pd.Timedelta(days=h)))
+                    & meta_ref["y_true"].notna()
+                )
+                rep_te = (
+                    (meta_ref["target_date"] >= "2024-12-01")
+                    & (meta_ref["target_date"] <= "2024-12-15")
+                    & meta_ref["y_true"].notna()
+                )
+                if rep_te.sum() > 0:
+                    assert (
+                        meta_ref.loc[rep_tr, "target_date"].max() + pd.Timedelta(hours=23)
+                        < meta_ref.loc[rep_te, "decision_time"].min()
+                    ), "16:00 REPLAY BOUNDARY OVERLAP!"
+                    rp_op = fit_predict_daily_fold(
+                        X_oper.loc[rep_tr], meta_ref.loc[rep_tr, "y_true"], X_oper.loc[rep_te], "blend"
+                    )
+                    rpr_op = fit_predict_daily_fold(
+                        X_oper.loc[rep_tr], meta_ref.loc[rep_tr, "y_true"], X_oper.loc[rep_te], "clf_ens"
+                    )
+                    rq_op = fit_predict_daily_fold(
+                        X_oper.loc[rep_tr], meta_ref.loc[rep_tr, "y_true"], X_oper.loc[rep_te], "quantiles"
+                    )
+                    replay_2024_12.setdefault(st, {})[hkey] = [
+                        {
+                            "protocol": "16:00_karar",
+                            "issue_date": str(meta_ref.loc[idx_r, "issue_date"].date()),
+                            "decision_time": str(meta_ref.loc[idx_r, "decision_time"]),
+                            "target_date": str(meta_ref.loc[idx_r, "target_date"].date()),
+                            "y_true": round(float(meta_ref.loc[idx_r, "y_true"]), 2),
+                            "y_last24h_1600": round(float(meta_ref.loc[idx_r, "y_last24h_1600"]), 2)
+                            if pd.notna(meta_ref.loc[idx_r, "y_last24h_1600"])
+                            else None,
+                            "y_pers_dun": round(float(meta_ref.loc[idx_r, "y_pers_dun"]), 2)
+                            if pd.notna(meta_ref.loc[idx_r, "y_pers_dun"])
+                            else None,
+                            "y_pers": round(float(meta_ref.loc[idx_r, "y_pers_dun"]), 2)
+                            if pd.notna(meta_ref.loc[idx_r, "y_pers_dun"])
+                            else None,
+                            "y_roll7": round(float(meta_ref.loc[idx_r, "y_roll7"]), 2)
+                            if pd.notna(meta_ref.loc[idx_r, "y_roll7"])
+                            else None,
+                            "y_pred_prevruns_oper": round(float(rp_op[k]), 2),
+                            "y_p10_oper": round(float(rq_op[k, 0]), 2),
+                            "y_p50_oper": round(float(rq_op[k, 1]), 2),
+                            "y_p90_oper": round(float(rq_op[k, 2]), 2),
+                            "prob_gt50_oper": round(float(rpr_op[k]), 4),
+                        }
+                        for k, idx_r in enumerate(X_oper.index[rep_te])
+                    ]
+
+                if save_artifacts and save_prod_models:
+                    fit_and_save_prod_bundle(
+                        X_oper,
+                        meta_ref,
+                        st,
+                        h,
+                        prod_dir / f"daily_{slug}_d{h}_1600_prevruns.joblib",
+                        min_issue=base_min_issue,
+                        protocol="16:00_karar",
+                    )
+                print(f"  Completed [16:00] {st} {hkey} in {time.time() - t0:.1f}s", flush=True)
+
+    daily_pred_df = pd.concat(daily_pred_rows, ignore_index=True)
+    if save_artifacts:
+        daily_pred_df.to_parquet(artifacts_dir / preds_filename, index=False)
+        with open(artifacts_dir / replay_filename, "w", encoding="utf-8") as f:
+            json.dump(replay_2024_12, f, ensure_ascii=False, indent=2)
+        with open(artifacts_dir / metrics_filename, "w", encoding="utf-8") as f:
+            json.dump(summary, f, ensure_ascii=False, indent=2)
+
+    print(f"\n16:00 TRT backtest completed in {time.time() - t_all:.1f}s -> {artifacts_dir}", flush=True)
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Erzincan PM10 walk-forward training & backtest.")
+    parser.add_argument(
+        "--protocol",
+        choices=["1600", "midnight", "both"],
+        default="1600",
+        help="Decision-hour protocol to execute (default: 1600; midnight artifacts preserved).",
+    )
     parser.add_argument("--with-hourly", action="store_true", help="Also run Track 2 hourly/roll24 walk-forward.")
     parser.add_argument("--n-jobs", type=int, default=None, help="Parallel worker count.")
     args = parser.parse_args()
-    run_midnight_backtest(data_dir=DATA_DIR, artifacts_dir=ARTIFACTS_DIR, run_hourly=args.with_hourly, n_jobs=args.n_jobs)
+    if args.protocol in ("1600", "both"):
+        run_1600_backtest(data_dir=DATA_DIR, artifacts_dir=ARTIFACTS_DIR, n_jobs=args.n_jobs)
+    if args.protocol in ("midnight", "both"):
+        run_midnight_backtest(
+            data_dir=DATA_DIR, artifacts_dir=ARTIFACTS_DIR, run_hourly=args.with_hourly, n_jobs=args.n_jobs
+        )
 
 
 if __name__ == "__main__":
