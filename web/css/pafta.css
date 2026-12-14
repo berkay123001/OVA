@@ -1,0 +1,135 @@
+/* OVA pafta dili: açık maket sahnesinin üstünde iki panel teması.
+   uygulama.css'ten sonra yüklenir, yalnızca renk ve yüzeyi değiştirir. Tema <html data-tema="acik|koyu"> ile seçilir (js/tema.js).
+   Kural: doygun renk yalnızca veri skalasında (uygun → taşı → kirli). */
+
+/* ---------- Açık tema: kâğıt zemin, mürekkep yazı ---------- */
+:root, :root[data-tema="acik"] {
+  color-scheme: light;
+  --zemin: #f6f3ec;
+  --ters: #1f2a2a;            /* seçili düğme zemini */
+  --ters-yazi: #f6f3ec;
+  --yuzey: #ffffff;           /* giriş kutusu, sohbet balonu */
+  --cip-zemin: rgba(246, 243, 236, 0.96);
+
+  --cam: rgba(246, 243, 236, 0.95);
+  --cam-koyu: rgba(239, 235, 226, 0.97);
+  --cam-acik: rgba(31, 42, 42, 0.035);
+  --cam-hover: rgba(31, 42, 42, 0.07);
+  --cizgi: rgba(31, 42, 42, 0.13);
+  --cizgi-guclu: rgba(31, 42, 42, 0.26);
+  --yazi: #1f2a2a;
+  --soluk: #4f5a58;
+  --silik: #7a827f;
+  --vurgu: #1f2a2a;
+  --vurgu-koyu: rgba(31, 42, 42, 0.08);
+
+  --uygun: #3e7c6b;
+  --tasi: #c98a24;
+  --ertele: #c8452e;
+  --dusuk: #3e7c6b;
+  --orta: #c98a24;
+  --yuksek: #c8452e;
+
+  --golge: 0 1px 0 rgba(31, 42, 42, 0.05), 0 8px 22px rgba(31, 42, 42, 0.09);
+  --cip-golge: 0 1px 0 rgba(31, 42, 42, 0.08), 0 3px 10px rgba(31, 42, 42, 0.14);
+  --bulanik: none;
+  --yaricap: 10px;
+}
+
+/* ---------- Koyu tema: sıcak kömür panel, krem yazı; sahne de maket.js'te koyu maket olur ---------- */
+:root[data-tema="koyu"] {
+  color-scheme: dark;
+  --zemin: #241e19;
+  --ters: #f2ebe0;
+  --ters-yazi: #241e19;
+  --yuzey: #322a23;
+  --cip-zemin: rgba(36, 30, 25, 0.92);
+
+  --cam: rgba(36, 30, 25, 0.95);
+  --cam-koyu: rgba(30, 25, 21, 0.97);
+  --cam-acik: rgba(242, 235, 224, 0.04);
+  --cam-hover: rgba(242, 235, 224, 0.08);
+  --cizgi: rgba(242, 235, 224, 0.11);
+  --cizgi-guclu: rgba(242, 235, 224, 0.22);
+  --yazi: #f2ebe0;
+  --soluk: #cfc5b7;
+  --silik: #9b9083;
+  --vurgu: #f2ebe0;
+  --vurgu-koyu: rgba(242, 235, 224, 0.1);
+
+  --uygun: #5fa58e;
+  --tasi: #e0a53f;
+  --ertele: #e2634b;
+  --dusuk: #5fa58e;
+  --orta: #e0a53f;
+  --yuksek: #e2634b;
+
+  --golge: 0 10px 28px rgba(20, 14, 8, 0.35);
+  --cip-golge: 0 3px 12px rgba(20, 14, 8, 0.35);
+}
+
+html, body { background: #e7e6e2; color: var(--yazi); }
+:root[data-tema="koyu"], :root[data-tema="koyu"] body { background: #221e1a; }
+.cam { border-color: var(--cizgi-guclu); }
+#yukleniyor { background: #ece9e1; }
+:root[data-tema="koyu"] #yukleniyor { background: #241e19; }
+.yuk-logo, .ray-logo { color: var(--yazi); }
+#ray { border-color: var(--cizgi-guclu); }
+.ray-dugme.etkin { background: var(--ters); color: var(--ters-yazi); }
+
+#panel-icerik, .mesajlar { scrollbar-color: var(--cizgi-guclu) transparent; }
+.etiket-ornek { color: var(--zemin); background: var(--soluk); }
+.alarm-rozet { color: #fff; background: var(--ertele); }
+.gun.secili { box-shadow: inset 0 0 0 1px var(--yazi); border-color: var(--yazi); }
+.nokta { box-shadow: 0 0 0 3px color-mix(in srgb, var(--r, #888) 18%, transparent); }
+
+.sayac, .neden { background: color-mix(in srgb, var(--ertele) 8%, var(--zemin)); border-color: color-mix(in srgb, var(--ertele) 45%, transparent); }
+.sayac.temiz, .neden.uygun { background: color-mix(in srgb, var(--uygun) 8%, var(--zemin)); border-color: color-mix(in srgb, var(--uygun) 45%, transparent); }
+
+.dugme.ana { background: var(--ters); border-color: var(--ters); color: var(--ters-yazi); }
+.dugme.ana:hover { opacity: 0.88; background: var(--ters); }
+.metin-dugme { text-decoration: underline; text-underline-offset: 2px; }
+.is-satir.secili { border-color: var(--cizgi-guclu); }
+.is-no, .cip .no { color: #fff; }
+
+.cubuk { background: var(--cam-hover); }
+.cubuk .esik { background: var(--yazi); }
+.gerekce li, .asistan p { color: var(--yazi); }
+.asistan input, .sohbet-form input { background: var(--yuzey); color: var(--yazi); }
+.asistan-ust .ai { background: var(--ters); color: var(--ters-yazi); }
+.hucre { border-color: var(--cizgi); }
+.hucre.kirli-sutun { background: color-mix(in srgb, var(--ertele) 6%, transparent); }
+.plan-tablo th.kirli small { color: var(--ertele); }
+.anahtar span { background: var(--cizgi-guclu); }
+.lejant i { box-shadow: none; }
+.rozet { background: var(--cam-acik); border-color: var(--cizgi); color: var(--yazi); }
+.k-satir .etk { background: var(--cam-hover); }
+.k-satir .etk.oneri { color: #fff; }
+.k-satir.oneri-gun { border-color: color-mix(in srgb, var(--uygun) 55%, transparent); background: color-mix(in srgb, var(--uygun) 8%, transparent); }
+.deneme-gun { border-top-color: var(--cizgi); }
+
+/* 3B üstü çipler */
+.cip { background: var(--cip-zemin); color: var(--yazi); box-shadow: var(--cip-golge); }
+.cip.baska-gun { box-shadow: var(--cip-golge); }
+.cip.secili { background: var(--r); color: #fff; }
+.cip.secili .no { background: #fff; color: var(--r); }
+.cip.hassas { border-color: var(--cizgi-guclu); box-shadow: var(--cip-golge); --r: #6b7ca0; }
+.cip.hassas .ik { background: #6b7ca0; color: #fff; }
+
+/* sohbet */
+.soru-hap { border-color: var(--cizgi-guclu); background: var(--cam-acik); color: var(--yazi); }
+.soru-hap:hover { background: var(--cam-hover); }
+.balon.ben { background: var(--ters); color: var(--ters-yazi); }
+.balon.o { background: var(--yuzey); color: var(--yazi); }
+.yaziyor span { background: var(--yazi); }
+
+#uyari { background: var(--ertele); border-color: var(--ertele); color: #fff; }
+#deneme-serit { background: #f1dcae; color: #1f2a2a; }
+#deneme-serit button { background: #1f2a2a; color: #f6f3ec; }
+body.deneme #deneme-ac { background: color-mix(in srgb, var(--tasi) 25%, var(--zemin)); border-color: var(--tasi); }
+
+/* tema düğmesi (js/tema.js ekler) */
+.tema-dugme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
+/* koyu sahnede çipler zemine karışmasın: ince açık kenar */
+:root[data-tema="koyu"] .cip:not(.secili) { border: 1px solid rgba(242, 235, 224, 0.28); }
