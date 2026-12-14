@@ -7,9 +7,11 @@ node_modules/
 data/raw/
 model/data/
 model/data_raw/
-model/artifacts/
+model/artifacts/*
+!model/artifacts/models_production/
 *.parquet
 *.joblib
+!model/artifacts/models_production/*.joblib
 *.tif
 *.pbf
 .DS_Store

@@ -18,7 +18,7 @@
   <img src="docs/gorsel/uygulama.gif" alt="OVA uygulaması: özet, harita, plan, asistan ve kanıt ekranları" width="92%">
 </p>
 
-> Repo adı ilk fikirden (Elazığ) kaldı; proje Erzincan için.
+<p align="center"><sub>Hackathon'26 · Takım 10 · APEX · GDG on Campus Erzincan Binali Yıldırım Üniversitesi · 14 Aralık 2026</sub></p>
 
 ---
 
@@ -91,7 +91,7 @@ flowchart LR
 ```bash
 # 1) Arayüz
 cd web && python3 -m http.server 8766
-# tarayıcıda: http://localhost:8766/uygulama.html      (zayıf bilgisayar: ?hafif=1)
+# tarayıcıda: http://localhost:8766/      (zayıf bilgisayar: ?hafif=1)
 
 # 2) Tahmini güncelle (ölçümü ve hava tahminini çeker, modeli çalıştırır)
 python model/update_daily.py
@@ -130,28 +130,23 @@ Not: sim.csb.gov.tr yurt dışı adreslerinden açılmıyor. Ağ yoksa güncelle
 |---|---|
 | `model/` | Veri indirme, özellik üretimi, eğitim, sınama, günlük güncelleme, asistan servisi |
 | `model/artifacts/models_production/` | Eğitilmiş üretim modelleri |
-| `web/` | Arayüz: `uygulama.html` (ana uygulama), `maket.html` (3B maket), `web/data/*.json` (modelin çıktıları; alan açıklamaları `web/data/SEMA.md`) |
+| `web/` | Arayüz: `uygulama.html` (ana uygulama), `maket.html` (3B maket), `web/data/*.json` (modelin çıktıları). Sayfa listesi: [`web/README.md`](web/README.md) |
 | `sunum/` | Sunum dosyası ve grafikler |
-| `arastirma/` | Araştırma notları; herkes `arastirma/<isim>/` altına yazar. Özet: [`arastirma/00-bulgular-ozeti.md`](arastirma/00-bulgular-ozeti.md) |
+| `arastirma/` | Araştırma notları. Özet: [`arastirma/00-bulgular-ozeti.md`](arastirma/00-bulgular-ozeti.md) |
 | `tasarim/` | Logo, kimlik ve stil referansları |
 | `veri/` | İndirilen resmî istasyon verisi |
 | `docs/gorsel/` | Bu sayfadaki görseller |
 
 Daha fazlası: [`ML-DURUM.md`](arastirma/berkay/ML-DURUM.md) (model, sade anlatım) · [`1600-protokol-ve-karar-olcumleri.md`](arastirma/berkay/1600-protokol-ve-karar-olcumleri.md) (16:00 kuralı ve ölçümler) · [`arastirma/salih/`](arastirma/salih/) (protokol ve ürün tasarımı) · [`arastirma/sila/`](arastirma/sila/) (etkilenen gruplar, önlemler)
 
-## Ekip ve çalışma kuralı
+## Takım
 
-[berkay123001](https://github.com/berkay123001) · [lsaliherenl](https://github.com/lsaliherenl) · [silaberk](https://github.com/silaberk) · [BeyzanurKarademirli](https://github.com/BeyzanurKarademirli)
+APEX · Takım 10
 
-- Herkes **kendi branch'ine** push eder (`berkay`, `salih`, `beyzanur`, `sila`). `main`'e doğrudan push yok; birleştirmeyi Berkay yapar.
-- Araştırma notları kaynak linkleriyle birlikte yazılır.
-
-```bash
-git clone git@github.com:berkay123001/elazig-akilli-sehir.git
-cd elazig-akilli-sehir
-git checkout <kendi-branch'in>
-git merge main
-```
+- Berkay · [berkay123001](https://github.com/berkay123001)
+- Salih Eren · [lsaliherenl](https://github.com/lsaliherenl)
+- Sıla · [silaberk](https://github.com/silaberk)
+- Beyzanur · [BeyzanurKarademirli](https://github.com/BeyzanurKarademirli)
 
 ## Veri kaynakları
 

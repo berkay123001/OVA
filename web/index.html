@@ -1,45 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Erzincan Dijital İkiz</title>
-  <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="css/stil.css">
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=uygulama.html">
+<title>OVA</title>
 </head>
-<body>
-  <div id="harita"></div>
-
-  <header id="ust">
-    <div class="marka">
-      <span class="nokta"></span>
-      <div>
-        <strong>Erzincan Dijital İkiz</strong>
-        <small id="durum">Veriler yükleniyor…</small>
-      </div>
-    </div>
-    <nav id="modlar"></nav>
-  </header>
-
-  <aside id="panel"></aside>
-
-  <footer id="zaman" hidden>
-    <button id="oynat" title="Oynat / durdur">▶</button>
-    <input id="kaydirici" type="range" min="0" max="0" value="0">
-    <span id="zaman-etiket"></span>
-  </footer>
-
-  <div id="ipucu" hidden></div>
-
-  <script src="vendor/maplibre-gl.js"></script>
-  <script src="js/motor.js"></script>
-  <script src="js/mod-deprem.js"></script>
-  <script src="js/mod-hava.js"></script>
-  <script>
-    Motor.baslat().catch(hata => {
-      document.getElementById('durum').textContent = 'Hata: ' + hata.message;
-      console.error(hata);
-    });
-  </script>
-</body>
+<body><a href="uygulama.html">OVA uygulamasını aç</a></body>
 </html>
