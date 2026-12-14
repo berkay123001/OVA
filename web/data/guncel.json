@@ -1,0 +1,67 @@
+{
+  "sema_surumu": "1.0.0",
+  "ornek_veri": false,
+  "zaman_dilimi": "Europe/Istanbul",
+  "uretilme_zamani": "2026-12-14T15:11:44+03:00",
+  "veri_durumu": "canli",
+  "kaynak": "sim.csb.gov.tr",
+  "esik_pm10_ugm3": 50.0,
+  "istasyonlar": [
+    {
+      "istasyon_id": "e21efb2b-6f82-4f00-8d1e-ea94cacdcfff",
+      "istasyon_kodu": "TR240141",
+      "istasyon_adi": "Erzincan",
+      "rol": "ana",
+      "enlem": 39.7433,
+      "boylam": 39.4953,
+      "pm25_sensoru": false,
+      "uyari": "Bu istasyonda PM2.5 ve CO sensörü bulunmamaktadır; ilgili ölçüm alanları null döner.",
+      "olcum_zamani": "2026-12-14T15:00:00+03:00",
+      "olcumler": {
+        "PM10": 31.0,
+        "PM25": null,
+        "NO2": 54.56,
+        "SO2": 21.68,
+        "CO": null,
+        "O3": 32.03
+      },
+      "son_24s_1600": {
+        "karar_zamani": "2026-12-13T16:00:00+03:00",
+        "pencere_baslangic": "2026-12-12T17:00:00+03:00",
+        "pencere_bitis": "2026-12-13T16:00:00+03:00",
+        "pm10_ortalama": 50.67,
+        "gecerli_saat": 24,
+        "yeterli_veri": true,
+        "asim_50": true
+      }
+    },
+    {
+      "istasyon_id": "4a5df435-f064-4031-b824-61c84f4aa309",
+      "istasyon_kodu": "TR240231",
+      "istasyon_adi": "Erzincan - Trafik",
+      "rol": "ikincil",
+      "enlem": 39.7465,
+      "boylam": 39.497,
+      "pm25_sensoru": true,
+      "uyari": "İkincil istasyon: 2024'ten itibaren bu noktada yerel bir iri toz artışı (PM10 - PM2.5 farkında yükselme) gözlenmektedir; şehir geneli için ana ölçüt Erzincan istasyonudur. Bu istasyonda O3 sensörü bulunmamaktadır.",
+      "olcum_zamani": "2026-12-14T15:00:00+03:00",
+      "olcumler": {
+        "PM10": 57.98,
+        "PM25": 21.63,
+        "NO2": 136.9,
+        "SO2": 14.63,
+        "CO": 1671.44,
+        "O3": null
+      },
+      "son_24s_1600": {
+        "karar_zamani": "2026-12-13T16:00:00+03:00",
+        "pencere_baslangic": "2026-12-12T17:00:00+03:00",
+        "pencere_bitis": "2026-12-13T16:00:00+03:00",
+        "pm10_ortalama": 67.8,
+        "gecerli_saat": 24,
+        "yeterli_veri": true,
+        "asim_50": true
+      }
+    }
+  ]
+}

@@ -5,6 +5,11 @@ __pycache__/
 .venv/
 node_modules/
 data/raw/
+model/data/
+model/data_raw/
+model/artifacts/
+*.parquet
+*.joblib
 *.tif
 *.pbf
 .DS_Store

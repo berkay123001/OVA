@@ -1,0 +1,2182 @@
+{
+  "sema_surumu": "1.0.0",
+  "ornek_veri": false,
+  "zaman_dilimi": "Europe/Istanbul",
+  "uretilme_zamani": "2026-12-14T15:11:03+03:00",
+  "protokol_birincil": "16:00_karar",
+  "yonetmelik_referansi": {
+    "gunluk_pm10_esik_ugm3": 50.0,
+    "yillik_en_cok_asim_gun": 35,
+    "kaynak": "Hava Kalitesi Değerlendirme ve Yönetimi Yönetmeliği"
+  },
+  "istasyonlar": [
+    {
+      "istasyon_id": "e21efb2b-6f82-4f00-8d1e-ea94cacdcfff",
+      "istasyon_kodu": "TR240141",
+      "istasyon_adi": "Erzincan",
+      "rol": "ana",
+      "enlem": 39.7433,
+      "boylam": 39.4953,
+      "pm25_sensoru": false,
+      "uyari": "Bu istasyonda PM2.5 ve CO sensörü bulunmamaktadır; ilgili ölçüm alanları null döner."
+    },
+    {
+      "istasyon_id": "4a5df435-f064-4031-b824-61c84f4aa309",
+      "istasyon_kodu": "TR240231",
+      "istasyon_adi": "Erzincan - Trafik",
+      "rol": "ikincil",
+      "enlem": 39.7465,
+      "boylam": 39.497,
+      "pm25_sensoru": true,
+      "uyari": "İkincil istasyon: 2024'ten itibaren bu noktada yerel bir iri toz artışı (PM10 - PM2.5 farkında yükselme) gözlenmektedir; şehir geneli için ana ölçüt Erzincan istasyonudur. Bu istasyonda O3 sensörü bulunmamaktadır."
+    }
+  ],
+  "metrikler": {
+    "tarihsel_ozet": {
+      "erzincan_gecerli_gun": {
+        "deger": 1377,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan' ve pm10 != null satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_asim_gun": {
+        "deger": 392,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan' ve asim_50 == true satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_gecerli_gun": {
+        "deger": 1393,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik' ve pm10 != null satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_asim_gun": {
+        "deger": 646,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik' ve asim_50 == true satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2023_gecerli_gun": {
+        "deger": 354,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2023-') ve pm10 != null satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2023_asim_gun": {
+        "deger": 127,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2023-') ve asim_50 == true satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2023_pm10_medyan": {
+        "deger": 38.52,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2023-') ve pm10 != null medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_gecerli_gun": {
+        "deger": 340,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2023-') ve pm10 != null satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_asim_gun": {
+        "deger": 108,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2023-') ve asim_50 == true satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_pm10_medyan": {
+        "deger": 37.25,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2023-') ve pm10 != null medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2024_gecerli_gun": {
+        "deger": 353,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2024-') ve pm10 != null satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2024_asim_gun": {
+        "deger": 95,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2024-') ve asim_50 == true satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2024_pm10_medyan": {
+        "deger": 32.73,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2024-') ve pm10 != null medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_gecerli_gun": {
+        "deger": 348,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2024-') ve pm10 != null satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_asim_gun": {
+        "deger": 199,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2024-') ve asim_50 == true satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_pm10_medyan": {
+        "deger": 56.04,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2024-') ve pm10 != null medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2025_gecerli_gun": {
+        "deger": 334,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2025-') ve pm10 != null satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2025_asim_gun": {
+        "deger": 111,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2025-') ve asim_50 == true satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2025_pm10_medyan": {
+        "deger": 39.58,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2025-') ve pm10 != null medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_gecerli_gun": {
+        "deger": 359,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2025-') ve pm10 != null satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_asim_gun": {
+        "deger": 219,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2025-') ve asim_50 == true satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_pm10_medyan": {
+        "deger": 58.96,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2025-') ve pm10 != null medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2026_gecerli_gun": {
+        "deger": 336,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2026-') ve pm10 != null satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2026_asim_gun": {
+        "deger": 59,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2026-') ve asim_50 == true satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2026_pm10_medyan": {
+        "deger": 30.67,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', tarih.startswith('2026-') ve pm10 != null medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_gecerli_gun": {
+        "deger": 346,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2026-') ve pm10 != null satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_asim_gun": {
+        "deger": 120,
+        "birim": "gün",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2026-') ve asim_50 == true satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_pm10_medyan": {
+        "deger": 41.82,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', tarih.startswith('2026-') ve pm10 != null medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "iri_toz_ozeti": {
+      "trafik_iri_parcacik_medyan": {
+        "deger": 32.54,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik' ve iri_parcacik_pm10_eksi_pm25 != null medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_pm25_medyan": {
+        "deger": 13.21,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik' ve pm25 != null medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2023_y1_pm10_medyan": {
+        "deger": 36.85,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', 2023-01-01 <= tarih <= 2023-06-31 pm10 medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_y1_pm10_medyan": {
+        "deger": 37.05,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2023-01-01 <= tarih <= 2023-06-31 pm10 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_y1_pm25_medyan": {
+        "deger": 21.75,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2023-01-01 <= tarih <= 2023-06-31 pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_y1_iri_parcacik_medyan": {
+        "deger": 13.24,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2023-01-01 <= tarih <= 2023-06-31 iri_parcacik_pm10_eksi_pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2023_y2_pm10_medyan": {
+        "deger": 39.71,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', 2023-07-01 <= tarih <= 2023-12-31 pm10 medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_y2_pm10_medyan": {
+        "deger": 37.48,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2023-07-01 <= tarih <= 2023-12-31 pm10 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_y2_pm25_medyan": {
+        "deger": 17.96,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2023-07-01 <= tarih <= 2023-12-31 pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2023_y2_iri_parcacik_medyan": {
+        "deger": 20.95,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2023-07-01 <= tarih <= 2023-12-31 iri_parcacik_pm10_eksi_pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2024_y1_pm10_medyan": {
+        "deger": 31.51,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', 2024-01-01 <= tarih <= 2024-06-31 pm10 medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_y1_pm10_medyan": {
+        "deger": 46.58,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2024-01-01 <= tarih <= 2024-06-31 pm10 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_y1_pm25_medyan": {
+        "deger": 16.5,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2024-01-01 <= tarih <= 2024-06-31 pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_y1_iri_parcacik_medyan": {
+        "deger": 28.38,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2024-01-01 <= tarih <= 2024-06-31 iri_parcacik_pm10_eksi_pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2024_y2_pm10_medyan": {
+        "deger": 32.77,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', 2024-07-01 <= tarih <= 2024-12-31 pm10 medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_y2_pm10_medyan": {
+        "deger": 64.23,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2024-07-01 <= tarih <= 2024-12-31 pm10 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_y2_pm25_medyan": {
+        "deger": 14.88,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2024-07-01 <= tarih <= 2024-12-31 pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2024_y2_iri_parcacik_medyan": {
+        "deger": 48.89,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2024-07-01 <= tarih <= 2024-12-31 iri_parcacik_pm10_eksi_pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2025_y1_pm10_medyan": {
+        "deger": 34.21,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', 2025-01-01 <= tarih <= 2025-06-31 pm10 medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_y1_pm10_medyan": {
+        "deger": 55.8,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2025-01-01 <= tarih <= 2025-06-31 pm10 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_y1_pm25_medyan": {
+        "deger": 13.94,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2025-01-01 <= tarih <= 2025-06-31 pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_y1_iri_parcacik_medyan": {
+        "deger": 39.8,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2025-01-01 <= tarih <= 2025-06-31 iri_parcacik_pm10_eksi_pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2025_y2_pm10_medyan": {
+        "deger": 41.41,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', 2025-07-01 <= tarih <= 2025-12-31 pm10 medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_y2_pm10_medyan": {
+        "deger": 64.83,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2025-07-01 <= tarih <= 2025-12-31 pm10 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_y2_pm25_medyan": {
+        "deger": 12.12,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2025-07-01 <= tarih <= 2025-12-31 pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2025_y2_iri_parcacik_medyan": {
+        "deger": 51.34,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2025-07-01 <= tarih <= 2025-12-31 iri_parcacik_pm10_eksi_pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2026_y1_pm10_medyan": {
+        "deger": 27.98,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', 2026-01-01 <= tarih <= 2026-06-31 pm10 medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_y1_pm10_medyan": {
+        "deger": 39.92,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2026-01-01 <= tarih <= 2026-06-31 pm10 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_y1_pm25_medyan": {
+        "deger": 8.56,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2026-01-01 <= tarih <= 2026-06-31 pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_y1_iri_parcacik_medyan": {
+        "deger": 30.33,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2026-01-01 <= tarih <= 2026-06-31 iri_parcacik_pm10_eksi_pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "erzincan_2026_y2_pm10_medyan": {
+        "deger": 34.74,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan', 2026-07-01 <= tarih <= 2026-12-31 pm10 medyanı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_y2_pm10_medyan": {
+        "deger": 42.64,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2026-07-01 <= tarih <= 2026-12-31 pm10 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_y2_pm25_medyan": {
+        "deger": 9.25,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2026-07-01 <= tarih <= 2026-12-31 pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "trafik_2026_y2_iri_parcacik_medyan": {
+        "deger": 34.95,
+        "birim": "µg/m³",
+        "kaynak_dosya": "gecmis.json",
+        "hesap_yontemi": "istasyon_adi='Erzincan - Trafik', 2026-07-01 <= tarih <= 2026-12-31 iri_parcacik_pm10_eksi_pm25 medyanı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "geritest_1600_d1_erzincan": {
+      "gecerli_gun_sayisi": {
+        "deger": 653,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "asim_gun_sayisi": {
+        "deger": 167,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında gercek_pm10 > 50 sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_mae": {
+        "deger": 8.752,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_rmse": {
+        "deger": 12.443,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_r2": {
+        "deger": 0.6635,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 1 - sum((gercek_pm10 - tahmin_pm10)^2) / sum((gercek_pm10 - mean(gercek_pm10))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_mae": {
+        "deger": 16.06,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 16.127,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 45.51,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son7g_yuzde": {
+        "deger": 45.73,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_son7g - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1": {
+        "deger": 0.7013,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1_ham": {
+        "deger": 0.7055,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında (asim_olasiligi_ham >= 0.5) vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_ham": {
+        "deger": 0.0993,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.0998,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_ham": {
+        "deger": 0.0295,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi_ham ECE",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_kalibreli": {
+        "deger": 0.0169,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi ECE",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.6493,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.8055,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_ham": {
+        "deger": 24.85,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(ust_sinir_ham - alt_sinir_ham)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_kalibreli": {
+        "deger": 31.99,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(ust_sinir - alt_sinir)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_hava_yok_mae": {
+        "deger": 10.108,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|tahmin_hava_yok - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_1600_mae": {
+        "deger": 14.214,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 (kiyas_son24s_1600 != null) satırlarında mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son24s_1600_yuzde": {
+        "deger": 38.43,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 (kiyas_son24s_1600 != null) satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_hava_yok_son24s_yuzde": {
+        "deger": 28.89,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_hava_yok - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "geritest_1600_d1_trafik": {
+      "gecerli_gun_sayisi": {
+        "deger": 694,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "asim_gun_sayisi": {
+        "deger": 333,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında gercek_pm10 > 50 sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_mae": {
+        "deger": 11.299,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_rmse": {
+        "deger": 15.938,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_r2": {
+        "deger": 0.7268,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 1 - sum((gercek_pm10 - tahmin_pm10)^2) / sum((gercek_pm10 - mean(gercek_pm10))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_mae": {
+        "deger": 21.843,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 22.1,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 48.27,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son7g_yuzde": {
+        "deger": 48.87,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_son7g - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1": {
+        "deger": 0.828,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1_ham": {
+        "deger": 0.8298,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında (asim_olasiligi_ham >= 0.5) vs (gercek_pm10 > 50) F1 skoru",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_ham": {
+        "deger": 0.1148,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.1169,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_ham": {
+        "deger": 0.0218,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi_ham ECE",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_kalibreli": {
+        "deger": 0.0238,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi ECE",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.6859,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.8357,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_ham": {
+        "deger": 35.54,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(ust_sinir_ham - alt_sinir_ham)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_kalibreli": {
+        "deger": 48.81,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(ust_sinir - alt_sinir)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_hava_yok_mae": {
+        "deger": 13.595,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|tahmin_hava_yok - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_1600_mae": {
+        "deger": 18.521,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 (kiyas_son24s_1600 != null) satırlarında mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son24s_1600_yuzde": {
+        "deger": 38.99,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 (kiyas_son24s_1600 != null) satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_hava_yok_son24s_yuzde": {
+        "deger": 26.6,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_hava_yok - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "geritest_1600_d2_erzincan": {
+      "gecerli_gun_sayisi": {
+        "deger": 649,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "asim_gun_sayisi": {
+        "deger": 166,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında gercek_pm10 > 50 sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_mae": {
+        "deger": 9.524,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_rmse": {
+        "deger": 13.344,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_r2": {
+        "deger": 0.6134,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında 1 - sum((gercek_pm10 - tahmin_pm10)^2) / sum((gercek_pm10 - mean(gercek_pm10))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_mae": {
+        "deger": 17.627,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 16.753,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 45.97,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son7g_yuzde": {
+        "deger": 43.15,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında 100 * (mean(|kiyas_son7g - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1": {
+        "deger": 0.6926,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1_ham": {
+        "deger": 0.6923,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında (asim_olasiligi_ham >= 0.5) vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_ham": {
+        "deger": 0.1005,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.101,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_ham": {
+        "deger": 0.0235,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi_ham ECE",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_kalibreli": {
+        "deger": 0.0123,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi ECE",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.6656,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.8059,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_ham": {
+        "deger": 26.84,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean(ust_sinir_ham - alt_sinir_ham)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_kalibreli": {
+        "deger": 35.1,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean(ust_sinir - alt_sinir)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_hava_yok_mae": {
+        "deger": 12.55,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında mean(|tahmin_hava_yok - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_1600_mae": {
+        "deger": 17.46,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 (kiyas_son24s_1600 != null) satırlarında mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son24s_1600_yuzde": {
+        "deger": 45.45,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 (kiyas_son24s_1600 != null) satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_hava_yok_son24s_yuzde": {
+        "deger": 28.13,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=2 satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_hava_yok - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "geritest_1600_d2_trafik": {
+      "gecerli_gun_sayisi": {
+        "deger": 693,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "asim_gun_sayisi": {
+        "deger": 332,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında gercek_pm10 > 50 sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_mae": {
+        "deger": 12.772,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_rmse": {
+        "deger": 18.349,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_r2": {
+        "deger": 0.6383,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında 1 - sum((gercek_pm10 - tahmin_pm10)^2) / sum((gercek_pm10 - mean(gercek_pm10))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_mae": {
+        "deger": 24.555,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 22.898,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 47.99,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son7g_yuzde": {
+        "deger": 44.22,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında 100 * (mean(|kiyas_son7g - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1": {
+        "deger": 0.8119,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1_ham": {
+        "deger": 0.8043,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında (asim_olasiligi_ham >= 0.5) vs (gercek_pm10 > 50) F1 skoru",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_ham": {
+        "deger": 0.1219,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.1264,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_ham": {
+        "deger": 0.0186,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi_ham ECE",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_kalibreli": {
+        "deger": 0.0282,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi ECE",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.6955,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.8557,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_ham": {
+        "deger": 39.46,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean(ust_sinir_ham - alt_sinir_ham)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_kalibreli": {
+        "deger": 52.68,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean(ust_sinir - alt_sinir)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_hava_yok_mae": {
+        "deger": 17.793,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında mean(|tahmin_hava_yok - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_1600_mae": {
+        "deger": 23.133,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 (kiyas_son24s_1600 != null) satırlarında mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son24s_1600_yuzde": {
+        "deger": 44.79,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 (kiyas_son24s_1600 != null) satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_hava_yok_son24s_yuzde": {
+        "deger": 23.08,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=2 satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_hava_yok - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "geritest_1600_d3_erzincan": {
+      "gecerli_gun_sayisi": {
+        "deger": 646,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "asim_gun_sayisi": {
+        "deger": 165,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında gercek_pm10 > 50 sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_mae": {
+        "deger": 9.777,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_rmse": {
+        "deger": 13.826,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_r2": {
+        "deger": 0.5856,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında 1 - sum((gercek_pm10 - tahmin_pm10)^2) / sum((gercek_pm10 - mean(gercek_pm10))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_mae": {
+        "deger": 18.879,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 17.335,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 48.21,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son7g_yuzde": {
+        "deger": 43.6,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında 100 * (mean(|kiyas_son7g - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1": {
+        "deger": 0.6776,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1_ham": {
+        "deger": 0.6752,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında (asim_olasiligi_ham >= 0.5) vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_ham": {
+        "deger": 0.1061,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.106,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_ham": {
+        "deger": 0.0245,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi_ham ECE",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_kalibreli": {
+        "deger": 0.0245,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi ECE",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.678,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.8282,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_ham": {
+        "deger": 28.25,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean(ust_sinir_ham - alt_sinir_ham)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_kalibreli": {
+        "deger": 37.32,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean(ust_sinir - alt_sinir)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_hava_yok_mae": {
+        "deger": 13.61,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında mean(|tahmin_hava_yok - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_1600_mae": {
+        "deger": 18.749,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 (kiyas_son24s_1600 != null) satırlarında mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son24s_1600_yuzde": {
+        "deger": 47.85,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 (kiyas_son24s_1600 != null) satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_hava_yok_son24s_yuzde": {
+        "deger": 27.41,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=3 satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_hava_yok - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "geritest_1600_d3_trafik": {
+      "gecerli_gun_sayisi": {
+        "deger": 692,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "asim_gun_sayisi": {
+        "deger": 330,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında gercek_pm10 > 50 sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_mae": {
+        "deger": 13.199,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_rmse": {
+        "deger": 19.075,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_r2": {
+        "deger": 0.6113,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında 1 - sum((gercek_pm10 - tahmin_pm10)^2) / sum((gercek_pm10 - mean(gercek_pm10))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_mae": {
+        "deger": 26.12,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 23.727,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 49.47,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son7g_yuzde": {
+        "deger": 44.37,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında 100 * (mean(|kiyas_son7g - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1": {
+        "deger": 0.7791,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1_ham": {
+        "deger": 0.7853,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında (asim_olasiligi_ham >= 0.5) vs (gercek_pm10 > 50) F1 skoru",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_ham": {
+        "deger": 0.1326,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.1381,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_ham": {
+        "deger": 0.0217,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi_ham ECE",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_kalibreli": {
+        "deger": 0.0324,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi ECE",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.6879,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.8454,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_ham": {
+        "deger": 40.92,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean(ust_sinir_ham - alt_sinir_ham)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_kalibreli": {
+        "deger": 56.08,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean(ust_sinir - alt_sinir)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_hava_yok_mae": {
+        "deger": 18.92,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında mean(|tahmin_hava_yok - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_1600_mae": {
+        "deger": 25.634,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 (kiyas_son24s_1600 != null) satırlarında mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son24s_1600_yuzde": {
+        "deger": 48.51,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 (kiyas_son24s_1600 != null) satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_hava_yok_son24s_yuzde": {
+        "deger": 26.19,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=3 satırlarında 100 * (mean(|kiyas_son24s_1600 - gercek_pm10|) - mean(|tahmin_hava_yok - gercek_pm10|)) / mean(|kiyas_son24s_1600 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "surpriz_gun_1600_d1_erzincan": {
+      "gecerli_gun_sayisi": {
+        "deger": 653,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "surpriz_gun_sayisi": {
+        "deger": 72,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_toplam_alarm": {
+        "deger": 141,
+        "birim": "adet",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında alarm_verildi == true sayısı (K)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalanan": {
+        "deger": 27,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında (surpriz_gun == true ve alarm_verildi == true) sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_kacirilan": {
+        "deger": 45,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında (surpriz_gun == true ve alarm_verildi == false) sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalama_orani_yuzde": {
+        "deger": 37.5,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * model_surpriz_yakalanan / surpriz_gun_sayisi",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_esit_butce_yakalanan": {
+        "deger": 0,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında kiyas_son24s_1600 azalan sıralamada en yüksek K=141 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_esit_butce_yakalanan": {
+        "deger": 5,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında kiyas_dun azalan sıralamada en yüksek K=141 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_esit_butce_yakalanan": {
+        "deger": 12,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında kiyas_son7g azalan sıralamada en yüksek K=141 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "surpriz_gun_1600_d1_erzincan_2025": {
+      "gecerli_gun_sayisi": {
+        "deger": 325,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "surpriz_gun_sayisi": {
+        "deger": 39,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_toplam_alarm": {
+        "deger": 96,
+        "birim": "adet",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında alarm_verildi == true sayısı (K)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalanan": {
+        "deger": 16,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında (surpriz_gun == true ve alarm_verildi == true) sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_kacirilan": {
+        "deger": 23,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında (surpriz_gun == true ve alarm_verildi == false) sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalama_orani_yuzde": {
+        "deger": 41.03,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında 100 * model_surpriz_yakalanan / surpriz_gun_sayisi",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_esit_butce_yakalanan": {
+        "deger": 0,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında kiyas_son24s_1600 azalan sıralamada en yüksek K=96 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_esit_butce_yakalanan": {
+        "deger": 2,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında kiyas_dun azalan sıralamada en yüksek K=96 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_esit_butce_yakalanan": {
+        "deger": 7,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında kiyas_son7g azalan sıralamada en yüksek K=96 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "surpriz_gun_1600_d1_erzincan_2026": {
+      "gecerli_gun_sayisi": {
+        "deger": 328,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "surpriz_gun_sayisi": {
+        "deger": 33,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_toplam_alarm": {
+        "deger": 45,
+        "birim": "adet",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında alarm_verildi == true sayısı (K)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalanan": {
+        "deger": 11,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında (surpriz_gun == true ve alarm_verildi == true) sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_kacirilan": {
+        "deger": 22,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında (surpriz_gun == true ve alarm_verildi == false) sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalama_orani_yuzde": {
+        "deger": 33.33,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında 100 * model_surpriz_yakalanan / surpriz_gun_sayisi",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_esit_butce_yakalanan": {
+        "deger": 0,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında kiyas_son24s_1600 azalan sıralamada en yüksek K=45 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_esit_butce_yakalanan": {
+        "deger": 3,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında kiyas_dun azalan sıralamada en yüksek K=45 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_esit_butce_yakalanan": {
+        "deger": 5,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında kiyas_son7g azalan sıralamada en yüksek K=45 gün içinde surpriz_gun == true sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "surpriz_gun_1600_d1_trafik": {
+      "gecerli_gun_sayisi": {
+        "deger": 694,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "surpriz_gun_sayisi": {
+        "deger": 100,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_toplam_alarm": {
+        "deger": 324,
+        "birim": "adet",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında alarm_verildi == true sayısı (K)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalanan": {
+        "deger": 57,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında (surpriz_gun == true ve alarm_verildi == true) sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_kacirilan": {
+        "deger": 43,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında (surpriz_gun == true ve alarm_verildi == false) sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalama_orani_yuzde": {
+        "deger": 57.0,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 100 * model_surpriz_yakalanan / surpriz_gun_sayisi",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_esit_butce_yakalanan": {
+        "deger": 0,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında kiyas_son24s_1600 azalan sıralamada en yüksek K=324 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_esit_butce_yakalanan": {
+        "deger": 25,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında kiyas_dun azalan sıralamada en yüksek K=324 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_esit_butce_yakalanan": {
+        "deger": 41,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında kiyas_son7g azalan sıralamada en yüksek K=324 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "surpriz_gun_1600_d1_trafik_2025": {
+      "gecerli_gun_sayisi": {
+        "deger": 351,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "surpriz_gun_sayisi": {
+        "deger": 43,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_toplam_alarm": {
+        "deger": 220,
+        "birim": "adet",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında alarm_verildi == true sayısı (K)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalanan": {
+        "deger": 33,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında (surpriz_gun == true ve alarm_verildi == true) sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_kacirilan": {
+        "deger": 10,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında (surpriz_gun == true ve alarm_verildi == false) sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalama_orani_yuzde": {
+        "deger": 76.74,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında 100 * model_surpriz_yakalanan / surpriz_gun_sayisi",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_esit_butce_yakalanan": {
+        "deger": 3,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında kiyas_son24s_1600 azalan sıralamada en yüksek K=220 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_esit_butce_yakalanan": {
+        "deger": 18,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında kiyas_dun azalan sıralamada en yüksek K=220 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_esit_butce_yakalanan": {
+        "deger": 23,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2025-') satırlarında kiyas_son7g azalan sıralamada en yüksek K=220 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "surpriz_gun_1600_d1_trafik_2026": {
+      "gecerli_gun_sayisi": {
+        "deger": 343,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "surpriz_gun_sayisi": {
+        "deger": 57,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_toplam_alarm": {
+        "deger": 104,
+        "birim": "adet",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında alarm_verildi == true sayısı (K)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalanan": {
+        "deger": 24,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında (surpriz_gun == true ve alarm_verildi == true) sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_kacirilan": {
+        "deger": 33,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında (surpriz_gun == true ve alarm_verildi == false) sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_surpriz_yakalama_orani_yuzde": {
+        "deger": 42.11,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında 100 * model_surpriz_yakalanan / surpriz_gun_sayisi",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son24s_esit_butce_yakalanan": {
+        "deger": 0,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında kiyas_son24s_1600 azalan sıralamada en yüksek K=104 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_esit_butce_yakalanan": {
+        "deger": 10,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında kiyas_dun azalan sıralamada en yüksek K=104 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_esit_butce_yakalanan": {
+        "deger": 17,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='16:00_karar', istasyon_adi='Erzincan - Trafik', ufuk_gun=1, hedef_tarihi.startswith('2026-') satırlarında kiyas_son7g azalan sıralamada en yüksek K=104 gün içinde surpriz_gun == true sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "geritest_gece_yarisi_d1_erzincan": {
+      "gecerli_gun_sayisi": {
+        "deger": 657,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satır sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "asim_gun_sayisi": {
+        "deger": 168,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında gercek_pm10 > 50 sayısı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_mae": {
+        "deger": 7.608,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_rmse": {
+        "deger": 11.113,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_r2": {
+        "deger": 0.7307,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 1 - sum((gercek_pm10 - tahmin_pm10)^2) / sum((gercek_pm10 - mean(gercek_pm10))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_mae": {
+        "deger": 11.633,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 14.823,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 34.59,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son7g_yuzde": {
+        "deger": 48.67,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_son7g - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1": {
+        "deger": 0.7702,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1_ham": {
+        "deger": 0.7702,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında (asim_olasiligi_ham >= 0.5) vs (gercek_pm10 > 50) F1 skoru",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_ham": {
+        "deger": 0.0864,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.0864,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_ham": {
+        "deger": 0.0156,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi_ham ECE",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_kalibreli": {
+        "deger": 0.0156,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi ECE",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.6408,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.6408,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_ham": {
+        "deger": 21.22,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(ust_sinir_ham - alt_sinir_ham)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_kalibreli": {
+        "deger": 21.22,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(ust_sinir - alt_sinir)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_hava_yok_mae": {
+        "deger": 8.467,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan', ufuk_gun=1 satırlarında mean(|tahmin_hava_yok - gercek_pm10|)",
+        "not": "Ana istasyon (Erzincan); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    },
+    "geritest_gece_yarisi_d1_trafik": {
+      "gecerli_gun_sayisi": {
+        "deger": 698,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satır sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "asim_gun_sayisi": {
+        "deger": 334,
+        "birim": "gün",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında gercek_pm10 > 50 sayısı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_mae": {
+        "deger": 9.94,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|tahmin_pm10 - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_rmse": {
+        "deger": 14.384,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında sqrt(mean((tahmin_pm10 - gercek_pm10)^2))",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_r2": {
+        "deger": 0.7785,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 1 - sum((gercek_pm10 - tahmin_pm10)^2) / sum((gercek_pm10 - mean(gercek_pm10))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_dun_mae": {
+        "deger": 15.95,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|kiyas_dun - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "kiyas_son7g_mae": {
+        "deger": 20.474,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_dun_yuzde": {
+        "deger": 37.68,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_dun - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_dun - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "mae_iyilesme_son7g_yuzde": {
+        "deger": 51.45,
+        "birim": "%",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 100 * (mean(|kiyas_son7g - gercek_pm10|) - mean(|tahmin_pm10 - gercek_pm10|)) / mean(|kiyas_son7g - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1": {
+        "deger": 0.8546,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında alarm_verildi vs (gercek_pm10 > 50) F1 skoru",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_f1_ham": {
+        "deger": 0.8546,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında (asim_olasiligi_ham >= 0.5) vs (gercek_pm10 > 50) F1 skoru",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_ham": {
+        "deger": 0.0963,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean((asim_olasiligi_ham - I(gercek_pm10 > 50))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_brier_kalibreli": {
+        "deger": 0.0963,
+        "birim": "birimsiz",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean((asim_olasiligi - I(gercek_pm10 > 50))^2)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_ham": {
+        "deger": 0.0305,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi_ham ECE",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_ece_kalibreli": {
+        "deger": 0.0305,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında 5 eşit kutulu ([0,0.2)..[0.8,1.0]) asim_olasiligi ECE",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_hedef": {
+        "deger": 0.8,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "Üst düzey kapsama_hedef hedef aralığı",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_ham": {
+        "deger": 0.6676,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(alt_sinir_ham <= gercek_pm10 <= ust_sinir_ham)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_kapsama_kalibreli": {
+        "deger": 0.6676,
+        "birim": "oran",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(alt_sinir <= gercek_pm10 <= ust_sinir)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_ham": {
+        "deger": 29.7,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(ust_sinir_ham - alt_sinir_ham)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "aralik_genisligi_kalibreli": {
+        "deger": 29.7,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(ust_sinir - alt_sinir)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      },
+      "model_hava_yok_mae": {
+        "deger": 11.664,
+        "birim": "µg/m³",
+        "kaynak_dosya": "geritest.json",
+        "hesap_yontemi": "protokol='gece_yarisi', istasyon_adi='Erzincan - Trafik', ufuk_gun=1 satırlarında mean(|tahmin_hava_yok - gercek_pm10|)",
+        "not": "İkincil istasyon (Erzincan - Trafik, 2024+ yerel iri toz artışı nedeniyle ayrı raporlanır); geritest.json / gecmis.json üzerinden otomatik hesaplandı."
+      }
+    }
+  }
+}
