@@ -1,0 +1,13 @@
+# APEX
+
+**Hackathon'26 · Takım 10**
+GDG on Campus Erzincan Binali Yıldırım Üniversitesi · 14 Aralık 2026
+
+## Proje
+_Proje adı ve kısa açıklama buraya._
+
+## Takım
+- 
+
+## Çalıştırma
+_Kurulum ve çalıştırma adımları buraya._
