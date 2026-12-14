@@ -71,3 +71,32 @@ Referans görseller `tasarim/referans/` klasöründe. 3D şehir sahnesi ortada, 
 - **Berkay:** Veri hattı, tahmin modeli, denetim.
 - **Salih:** Arayüz.
 - **Beyzanur, Sıla:** Yukarıdaki "henüz doğrulanmayanlar" listesi, kaynak linkleriyle.
+
+## Güncelleme (14 Aralık, öğleden sonra)
+
+### Düzeltme: trafik istasyonu rakamları dikkatle kullanılmalı
+
+Trafik istasyonunda 2024'ten itibaren yerel bir iri toz kaynağı belirmiş görünüyor. Yarıyıl medyanları (µg/m³):
+
+| Dönem | Trafik PM10 | Merkez PM10 | Trafik PM2.5 | Trafik iri parçacık (PM10 − PM2.5) |
+|---|---|---|---|---|
+| 2023 ilk yarı | 37 | 37 | 20,9 | 13 |
+| 2024 ikinci yarı | 64 | 33 | 14,9 | 49 |
+| 2025 ikinci yarı | 65 | 41 | 12,5 | 51 |
+| 2026 ikinci yarı | 43 | 35 | 9,3 | 35 |
+
+- İki istasyon 2023'te aynı düzeydeydi; fark 2024'te açıldı, 2026'da kapanmaya başladı. Neden bilinmiyor (yakında inşaat ya da yol çalışması, cihaz ya da konum değişikliği olabilir).
+- Bu yüzden "trafik istasyonunda 199 ve 219 aşım günü" rakamı şehrin genelini temsil etmeyebilir. Ana rakam olarak Erzincan (merkez) istasyonu kullanılmalı: 2023–2025'te yılda 95–127 aşım günü, yönetmelik sınırı 35.
+- Özetin önceki bölümündeki "trafik istasyonunda yıl boyu süren ayrı bir kaynak var" cümlesi fazla kesin; doğrusu "2024'ten beri o noktada yerel bir iri toz kaynağı var gibi görünüyor".
+- İnce parçacık (PM2.5) 2023'ten 2026'ya yarıdan fazla düşmüş; nedeni doğrulanmadı.
+
+### Codex incelemesinden gelenler (bağımsız doğrulanmadı)
+
+- Yönetmelik günlük 50 µg/m³ sınırını ve yılda en çok 35 aşımı doğruluyor.
+- Erzincan 2025–2029 Temiz Hava Eylem Planı var. Plana göre merkezde katı yakıt denetimini belediye yapıyor ve kışın denetim personelinin artırılması öngörülüyor. Planda 2024 için 98 ve 200 aşım günü yazıyor (bizim hesap 95 ve 199).
+- Bakanlığın NEFES yazılımında Erzincan'ın 3B haritası zaten var ve tahmin çalışmaları 81 ile yayılmış. "İlk 3B hava kalitesi sistemi" denmemeli.
+- Daha katı kurulan bağımsız geri testte (karar saati 16.00, yalnızca o an elde olan hava tahmini) model yarın için basit kıyası %14–22 geçiyor.
+
+### Tahmin modeli denetimi
+
+Gemini'nin geri testinde hedef günün havası gerçekte elde olmayacak kadar isabetli veriyle temsil ediliyor; 2 ve 3 gün sonrası için verilen %47–51 iyileşme üst sınır. Gelecek havayı hiç kullanmayan modelin iyileşmesi %22–26 (alt sınır).
