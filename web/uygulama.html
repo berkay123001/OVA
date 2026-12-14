@@ -6,6 +6,11 @@
   <link rel="icon" href="data:,">
   <title>OVA · Erzincan açık hava iş planlayıcı</title>
   <link rel="stylesheet" href="css/uygulama.css">
+  <link rel="stylesheet" href="css/pafta.css">
+  <link rel="stylesheet" href="css/kanit.css">
+  <link rel="stylesheet" href="css/uygulama-risk.css">
+  <meta name="color-scheme" content="light dark">
+  <script src="js/tema.js"></script>
   <script type="importmap">
     { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
   </script>
@@ -64,6 +69,24 @@
 
   <div id="harita-ust">
     <div id="baglam" class="cam hap"></div>
+    <a id="olay-ac" class="cam hap dugme-hap" href="kapak.html?mod=deney" style="text-decoration:none" title="Deney masası: koşulları sen değiştir, OVA'nın modeli tarayıcıda yeniden hesaplasın. Aralık 2024 olay tekrarı da burada.">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Deney masası
+    </a>
+    <a id="rapor-ac" class="cam hap dugme-hap" href="rapor.html" target="_blank" style="text-decoration:none" title="OVA Karar Raporu: üç günlük tahmin, kurumlara öneri ve kanıt; PDF olarak kaydedilebilir">
+      <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 15.5h7M9 19h4"/></svg>Rapor
+    </a>
+    <a id="pdf-ac" class="cam hap dugme-hap" href="rapor.html?yazdir=1" target="_blank" style="text-decoration:none" title="Seçili kararın raporunu açar ve PDF kaydetme penceresini hemen getirir">
+      <svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>PDF indir
+    </a>
+    <button id="oyun-ac" class="cam hap dugme-hap vurgulu" type="button" title="Gerçek bir kış gününde kararı siz verin, modelle yarışın">
+      <svg viewBox="0 0 24 24"><path d="M6 4h12v4a6 6 0 0 1-12 0z"/><path d="M6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>Model mi, sen mi?
+    </button>
+    <div class="katman-sarmal">
+      <button id="gecmis-ac" class="cam hap dugme-hap" type="button" aria-expanded="false" title="Hangi günün 16:00 kararını göreceğinizi seçin. Üç gün kartı bu karardan +1, +2 ve +3 gün sonrasıdır.">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg><span id="gecmis-ac-yazi">Geçmişi oynat</span>
+      </button>
+      <div id="gecmis-menu" class="cam acilir" hidden></div>
+    </div>
     <div class="katman-sarmal">
       <button id="deneme-ac" class="cam hap dugme-hap" type="button" aria-expanded="false" title="Tahmin değerlerini elle değiştirip kararları deneyin">
         <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Deneme
@@ -76,14 +99,20 @@
       </button>
       <div id="katman-menu" class="cam acilir" hidden>
         <label class="anahtar"><input id="katman-hassas" type="checkbox"><span></span>Okul ve hastaneler <small>OSM</small></label>
+        <label class="anahtar"><input id="katman-risk" type="checkbox" checked><span></span>Göreli risk <small>GÖRELİ</small></label>
         <div class="lejant">
           <span><i style="--r:var(--uygun)"></i>Uygun</span><span><i style="--r:var(--tasi)"></i>Taşı</span><span><i style="--r:var(--ertele)"></i>Ertele</span>
         </div>
-        <p class="not">Toz bulutu, işin yaratacağı tozun <b>temsilî</b> gösterimidir. İstasyon halkaları yalnızca iki ölçüm noktasını gösterir; mahalle düzeyinde veri yoktur.</p>
+        <div class="lejant risk-lejant"><span><i style="--r:#3e7c6b"></i>istasyondan az</span><span><i style="--r:#c98a24"></i>benzer</span><span><i style="--r:#c8452e"></i>fazla</span></div>
+        <p class="not"><b>Göreli risk</b>: şehir tahmini, o saatin kapak yüksekliğine ve bina + yol yoğunluğuna (OSM) göre şehrin içine dağıtılır; kaynak ağırlıkları varsayımdır, <b>ölçüm değildir</b>. Mahalle ölçümü yok.</p>
       </div>
     </div>
   </div>
 
+  <div id="oyun" class="oyun-perde" hidden><section class="oyun-kart cam" role="dialog" aria-modal="true" aria-label="Model mi, sen mi?" id="oyun-kart"></section></div>
+  <div id="sunum-yazi" hidden></div>
+  <section id="zaman-seridi" class="cam" hidden aria-label="Geçmiş oynatma zaman şeridi"></section>
+  <div id="gecmis-serit" hidden><span id="gecmis-yazi"></span><button id="gecmis-karne" type="button">Gerçekte ne ölçüldü?</button><button id="gecmis-don" type="button">Bugüne dön</button></div>
   <div id="deneme-serit" hidden><b>DENEME MODU</b> · değerler elle girildi, model tahmini değil<button type="button" data-deneme-don>Model tahminine dön</button></div>
 
   <section id="cizelge" class="cam" aria-label="Gün içi saat seçimi"></section>

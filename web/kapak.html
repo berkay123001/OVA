@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>OVA · Aralık 2024: Hava temiz görünürken</title>
+  <link rel="stylesheet" href="css/kapak.css">
+  <link rel="stylesheet" href="css/kapak-deney.css">
+  <script src="js/tema.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="sahne"></div>
+  <div id="etiketler" aria-hidden="true"></div>
+
+  <div id="yukleniyor"><div class="yuk-kutu"><span class="logo-yazi">OVA</span><span>Erzincan maketi yükleniyor…</span><i class="yuk-cubuk"></i></div></div>
+
+  <header id="ust" class="cam">
+    <a class="geri" href="uygulama.html" title="OVA ana ekranına dön">← OVA</a>
+    <div class="marka">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 15 L12 8 L16 12 L20 7 L26 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <b>OVA</b><span>Erzincan Hava Operasyon Merkezi</span>
+    </div>
+    <div id="mod-sec" role="tablist" aria-label="Mod">
+      <button type="button" data-mod="tekrar" class="secili">Olay tekrarı</button>
+      <button type="button" data-mod="deney">Deney masası</button>
+    </div>
+    <nav id="bolumler" aria-label="Bölümler"></nav>
+    <div class="ust-sag">
+      <span class="hap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Erzincan</span>
+      <span class="hap saat-hap"><span class="nokta canli"></span><span id="saat">—</span></span>
+      <button id="kunye-ac" class="ikon" type="button" title="Künye: kaynaklar, gerçek ve temsilî öğeler" aria-label="Künye">i</button>
+    </div>
+  </header>
+
+  <aside id="anlik" class="cam panel sol"></aside>
+  <aside id="kararlar" class="cam panel sag"></aside>
+  <aside id="deney-ayar" class="cam panel sol" aria-label="Deney masası: koşullar"></aside>
+  <aside id="deney-cevap" class="cam panel sag" aria-live="polite" aria-label="Modelin cevabı"></aside>
+
+  <div id="cetvel" aria-label="Kapak cetveli">
+    <svg id="cetvel-svg"></svg>
+    <button id="cetvel-tutamac" type="button" title="Kapağı yukarı-aşağı sürükle"><i></i><b>kapak</b></button>
+  </div>
+  <div id="pin-kart" class="cam" hidden></div>
+
+  <div id="altyazi" aria-live="polite"><span class="altyazi-ust">Aralık 2024 · olay tekrarı</span><h2></h2><p></p></div>
+  <div id="alarm-serit" class="cam" hidden><span class="nokta alarm"></span>OVA alarmı etkin · <b></b><small>bildirim akışı temsilîdir</small></div>
+
+  <section id="karar-kart" class="cam" hidden aria-live="assertive"></section>
+
+  <section id="cizelge" class="cam" aria-label="Zaman çizelgesi">
+    <div class="oynatici">
+      <button id="oynat" type="button" aria-label="Oynat"><svg class="ik-oynat" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ik-dur" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <button id="hiz" type="button" title="Oynatma hızı">1×</button>
+    </div>
+    <svg id="cizelge-svg" role="img" aria-label="Saatlik PM10 ve kapak yüksekliği"></svg>
+  </section>
+
+  <div id="ipucu" class="cam" hidden></div>
+
+  <div id="lejant" class="cam" aria-label="Harita açıklaması">
+    <span><i class="lj-pin kirmizi"></i>Sağlık kurumu / anaokulu: kapağın altında, alarm var</span>
+    <span><i class="lj-pin mavi"></i>Sağlık kurumu / anaokulu: kapağın üstünde</span>
+    <span><i class="lj-risk"></i>Renkli zemin: göreli risk (yeşil: istasyondan az, kırmızı: fazla). Arazi + bina + yol verisinden; ölçüm değil</span>
+    <small id="lj-dogrulama"></small>
+    <span><i class="lj-cizgi"></i>Kapağın zemine değdiği çizgi</span>
+  </div>
+
+  <div id="giris">
+    <div class="giris-kutu">
+      <span class="altyazi-ust">OVA · gerçek olay tekrarı</span>
+      <h1>Hava temiz görünürken<br><em>yarını bilmek.</em></h1>
+      <p>Erzincan, <span id="giris-sayi"></span>. Ölçümler, hava modeli ve OVA'nın her gün 16:00'da verdiği kararlar; olduğu gibi.</p>
+      <div class="giris-dugmeler">
+        <button id="giris-basla" type="button"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Aralık 2024'ü oynat</button>
+        <button id="giris-deney" type="button" class="ikincil">Deney masası: koşulları sen değiştir</button>
+      </div>
+      <small>Oynatma: boşluk duraklatır · ← → bölümler · çizelgeyi sürükle. Deney masasında gerçek model tarayıcıda çalışır.</small>
+    </div>
+  </div>
+
+  <div id="ozet" hidden><div id="ozet-icerik" class="cam"></div></div>
+
+  <div id="kunye" class="cam" hidden role="dialog" aria-label="Künye">
+    <button id="kunye-kapat" type="button" class="kk-kapat" aria-label="Kapat">×</button>
+    <h3>Künye</h3>
+    <p><b>Gerçek:</b> saatlik PM10 (ÇŞİDB SIM, iki istasyon) · karışım yüksekliği, yağış ve rüzgâr (Open-Meteo / ERA5 hava modeli; istasyonda ölçülmez) · OVA'nın 16:00 kararları (geri test: her gün yalnızca o ana kadarki veriyle) · okul ve hastaneler © OpenStreetMap katkıcıları.</p>
+    <p><b>Temsilî:</b> kapak yüzeyi ve pus görselleştirmedir; yükseklik ve PM10 değerleri gerçektir. Kapak, ova çanağındaki soğuk hava gölü gibi düz çizilir; bir yerin kapağın altında ya da üstünde görünmesi arazi yüksekliğinden hesaplanır, mahalle ölçümü değildir. PM10 şehir için tek değerdir. Bina katları ve bildirim akışı temsilîdir. Haritada adı yazan noktalar sağlık kurumları ve anaokullarıdır; sayımlarda 25 okul da vardır (OSM).</p>
+    <p><b>Deney masası:</b> OVA'nın üretim modeli (Erzincan, ertesi gün, 16:00 kararı) tarayıcıda aynı hesapla çalışır. Başlangıç günlerinin 123 girdisi gerçektir; değiştirdiğin koşul ona bağlı girdileri birlikte değiştirir. Kurum eşikleri ve öneri metinleri örnektir.</p>
+    <p><b>Göreli risk katmanı:</b> mahalle ölçümü yoktur. Modelin şehir değeri, 250 m'lik hücrelere üç gerçek veriye göre dağıtılır: kapağın altında kalma (arazi yüksekliği + karışım yüksekliği), bina taban alanı (ısınma vekili, OSM) ve yol sınıfı ve uzunluğu (trafik vekili, OSM); sanayi binaları ayrı sayılır. Kaynak ağırlıkları varsayımdır (ısınma 0,55 · trafik 0,30 · sanayi 0,15). İstasyonun bulunduğu hücre ölçümle aynı kalır. Tek sınama noktası trafik istasyonudur; lejantta yazar.</p>
+    <p><b>Gün tipi</b> yalnızca hava koşulundan belirlenir (yağış ve karışım yüksekliği); kirlilik ölçümü kullanılmaz.</p>
+    <p><b>Trafik istasyonu:</b> 2024'ten beri yerel bir iri toz artışı görülüyor; ana istasyondan ayrı okunmalı.</p>
+  </div>
+
+  <div id="uyari" role="alert" hidden></div>
+
+  <script type="module" src="js/maket.js"></script>
+  <script type="module" src="js/kapak-ana.js"></script>
+</body>
+</html>

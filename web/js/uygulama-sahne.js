@@ -5,7 +5,8 @@
 import * as THREE from 'three';
 import { noktaCizgiMesafesi, ETKI_YARICAPI_M } from './uygulama-veri.js';
 
-export const RENK = { uygun: '#34d399', tasi: '#fb923c', ertele: '#f87171', soluk: '#94a3b8', dusuk: '#34d399', orta: '#fbbf24', yuksek: '#f87171' };
+// Veri skalası: css/pafta.css ile aynı (açık maket üstünde okunur, doygun renk yalnızca veride)
+export const RENK = { uygun: '#3e7c6b', tasi: '#c98a24', ertele: '#c8452e', soluk: '#7a827f', dusuk: '#3e7c6b', orta: '#c98a24', yuksek: '#c8452e' };
 const SERIT_YUKSEKLIK_M = 2.5;
 const SERIT_MIN_GENISLIK_M = 14;
 const SERIT_GENISLIK_ORANI = 0.011;     // kamera uzaklığına göre şerit kalınlığı (uzakta da okunur)
@@ -22,6 +23,8 @@ const ACILIS_HEDEF = { dogu: 250, kuzey: 750 };
 const ACILIS_UZAKLIK_M = 5600;
 const UCUS_UZAKLIK_M = 1500;
 const UCUS_MIN_EGIM = THREE.MathUtils.degToRad(32);
+const NOKTA_UCUS_MIN_M = 400;   // tek nokta olsa da çok yaklaşma
+const NOKTA_UCUS_PAY = 1.1;     // kümenin kenarları ekran kenarına yapışmasın
 const GECIS_HIZI = 5;                    // uniform yumuşatma (1/sn) ≈ 300 ms
 const GOK_KIRLI = { zirve: new THREE.Color('#8e9aa6'), ufuk: new THREE.Color('#d6cbb8') };
 const PUS_KIRLI = { renk: new THREE.Color('#cdc4b4'), yakin: 3200, uzak: 30000 };
@@ -48,19 +51,24 @@ function seritMalzemesi() {
   return new THREE.MeshBasicMaterial({ color: RENK.uygun, alphaMap: seritDokusu(), transparent: true, opacity: 0, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: false });
 }
 
+/* Koyu sahnede halkalar ve dolgu sönük kalmasın: tüm bölge malzemeleri bu ortak değerleri paylaşır */
+const KOYU_GUC = { value: 0 };
 function bolgeMalzemesi(yaricap) {
   return new THREE.ShaderMaterial({
     uniforms: { A: { value: new THREE.Vector2() }, B: { value: new THREE.Vector2() }, yaricap: { value: yaricap },
-      renk: { value: new THREE.Color(RENK.soluk) }, opaklik: { value: 0 }, dolgu: { value: 0.14 }, zaman: { value: 0 } },
+      renk: { value: new THREE.Color(RENK.soluk) }, opaklik: { value: 0 }, dolgu: { value: 0.14 }, zaman: { value: 0 }, koyu: KOYU_GUC },
     vertexShader: `varying vec2 vXZ; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vXZ = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: `uniform vec2 A; uniform vec2 B; uniform float yaricap; uniform vec3 renk; uniform float opaklik; uniform float dolgu; uniform float zaman;
+    fragmentShader: `uniform vec2 A; uniform vec2 B; uniform float yaricap; uniform vec3 renk; uniform float opaklik; uniform float dolgu; uniform float zaman; uniform float koyu;
       varying vec2 vXZ;
       void main(){ vec2 ab = B - A; float t = clamp(dot(vXZ - A, ab) / max(dot(ab, ab), 1e-3), 0.0, 1.0);
         float d = length(vXZ - (A + ab * t)) / yaricap;
         float ic = (1.0 - smoothstep(0.0, 1.0, d)) * dolgu;
-        float halka = exp(-pow((d - 1.0) / 0.035, 2.0)) * 0.55;
+        float tarama = step(0.55, fract((vXZ.x + vXZ.y) / 14.0)) * step(d, 1.0);   // şantiye taraması: alan çizgi değil yüzey olarak okunsun
+        ic = ic * 0.7 + tarama * dolgu * 1.6;
+        float halka = exp(-pow((d - 1.0) / mix(0.035, 0.045, koyu), 2.0)) * mix(0.55, 0.95, koyu);
         float nabiz = exp(-pow((d - fract(zaman * 0.25)) / 0.05, 2.0)) * 0.12 * step(d, 1.0);
-        gl_FragColor = vec4(renk, (ic + halka + nabiz) * opaklik); }`,
+        vec3 r = mix(renk, renk * 1.35 + 0.06, koyu);
+        gl_FragColor = vec4(r, (ic * (1.0 + koyu) + halka + nabiz) * opaklik); }`,
     transparent: true, depthTest: false, depthWrite: false,
   });
 }
@@ -154,8 +162,12 @@ export function sahneKur(maket, meta) {
   /* Gök kubbesi (maket.js içindeki ShaderMaterial) ve sis: yalnızca ton değişir */
   let gok = null;
   sahne.traverse((o) => { if (!gok && o.material?.uniforms?.zirve && o.material.uniforms.ufuk) gok = o.material.uniforms; });
-  const gokTemiz = gok ? { zirve: gok.zirve.value.clone(), ufuk: gok.ufuk.value.clone() } : null;
-  const pusTemiz = { renk: sahne.fog.color.clone(), yakin: sahne.fog.near, uzak: sahne.fog.far };
+  // maket.js açık/koyu sahne temasını değiştirince temiz ve kirli tonlar maket.temel'den canlı okunur
+  const T = window.maket?.temel;
+  const gokTemiz = T ? T.gok : gok ? { zirve: gok.zirve.value.clone(), ufuk: gok.ufuk.value.clone() } : null;
+  const pusTemiz = T ? T.pus : { renk: sahne.fog.color.clone(), yakin: sahne.fog.near, uzak: sahne.fog.far };
+  const gokKirli = T ? T.gokKirli : GOK_KIRLI;
+  const pusKirliRenk = T ? T.pusKirli : PUS_KIRLI.renk;
 
   function isEkle(is) {
     const seritMal = seritMalzemesi();
@@ -184,9 +196,7 @@ export function sahneKur(maket, meta) {
     const mal = bolgeMalzemesi(ISTASYON_BOLGE_M);
     mal.uniforms.A.value.set(dogu, -kuzey); mal.uniforms.B.value.set(dogu, -kuzey);
     mal.uniforms.dolgu.value = 0.22;
-    const m = bolgeMesh(dogu, -kuzey, ISTASYON_BOLGE_M * 1.2, yuk(dogu, kuzey) + 1.5, mal);
-    m.renderOrder = 9;
-    sahne.add(m);
+    // istasyon halkası çizilmez: iki ölçüm noktası "bölge" gibi okunuyordu; şehrin içi göreli risk katmanında (uygulama-risk.js)
     const kayit = { ist, mal, dogu, kuzey, hedefRenk: new THREE.Color(RENK.soluk), merkez: new THREE.Vector3(dogu, yuk(dogu, kuzey), -kuzey) };
     istasyonNesneleri.push(kayit);
     return kayit;
@@ -234,6 +244,20 @@ export function sahneKur(maket, meta) {
   }
   addEventListener('resize', () => gorusKaydir(kayma.x, kayma.y));
   const genelBakis = () => ucusBaslat(baslangic.hedef, baslangic.konum);
+  /* Nokta kümesini (ör. bir kurumun okulları) panelin kaplamadığı alana sığdır; bakış yönü korunur */
+  function noktalaraUc(noktalar) {
+    if (!noktalar?.length) return;
+    const kure = new THREE.Box3().setFromPoints(noktalar).getBoundingSphere(new THREE.Sphere());
+    const yaricap = Math.max(NOKTA_UCUS_MIN_M, kure.radius);
+    const tanD = Math.tan(THREE.MathUtils.degToRad(kamera.fov) / 2);
+    const serbest = Math.min(tanD * kamera.aspect * Math.max(0.2, 1 - 2 * kayma.x / innerWidth), tanD * Math.max(0.2, 1 - 2 * kayma.y / innerHeight));
+    const uzaklik = Math.min(kontrol.maxDistance, yaricap * NOKTA_UCUS_PAY / serbest);
+    const yon = kamera.position.clone().sub(kontrol.target);
+    const yatay = Math.hypot(yon.x, yon.z) || 1;
+    const egim = Math.max(UCUS_MIN_EGIM, Math.atan2(yon.y, yatay));
+    const d = new THREE.Vector3(yon.x / yatay * Math.cos(egim), Math.sin(egim), yon.z / yatay * Math.cos(egim)).multiplyScalar(uzaklik);
+    ucusBaslat(kure.center, kure.center.clone().add(d));
+  }
 
   /* Ekran izdüşümü (HTML çipler için) */
   const v = new THREE.Vector3();
@@ -292,17 +316,18 @@ export function sahneKur(maket, meta) {
       s.mal.uniforms.opaklik.value = yumusat(s.mal.uniforms.opaklik.value, 1, dt);
       s.mal.uniforms.zaman.value = t;
     }
+    KOYU_GUC.value = document.documentElement.dataset.tema === 'koyu' ? 1 : 0;
     atmosfer.simdi = yumusat(atmosfer.simdi, atmosfer.hedef, dt * 0.6);
     const a = atmosfer.simdi;
     /* maket.js'in özgün göğü ve sisi üstüne yalnızca şehir geneli kirlilik tonu */
     if (gok) {
-      gok.zirve.value.copy(gokTemiz.zirve).lerp(GOK_KIRLI.zirve, a * 0.55);
-      gok.ufuk.value.copy(gokTemiz.ufuk).lerp(GOK_KIRLI.ufuk, a * 0.7);
+      gok.zirve.value.copy(gokTemiz.zirve).lerp(gokKirli.zirve, a * 0.55);
+      gok.ufuk.value.copy(gokTemiz.ufuk).lerp(gokKirli.ufuk, a * 0.7);
     }
-    sahne.fog.color.copy(pusTemiz.renk).lerp(PUS_KIRLI.renk, a * 0.7);
+    sahne.fog.color.copy(pusTemiz.renk).lerp(pusKirliRenk, a * 0.7);
     sahne.fog.near = THREE.MathUtils.lerp(pusTemiz.yakin, Math.min(pusTemiz.yakin, PUS_KIRLI.yakin), a);
     sahne.fog.far = THREE.MathUtils.lerp(pusTemiz.uzak, Math.min(pusTemiz.uzak, PUS_KIRLI.uzak), a);
   }
 
-  return { gorusKaydir, isEkle, istasyonEkle, isGorunumu, istasyonRengi, atmosferAyarla, iseUc, genelBakis, ekranKoord, yerel, tiklananIs, kare, isNesneleri, ucusta: () => Boolean(ucus) };
+  return { gorusKaydir, isEkle, istasyonEkle, isGorunumu, istasyonRengi, atmosferAyarla, iseUc, noktalaraUc, genelBakis, ekranKoord, yerel, tiklananIs, kare, isNesneleri, ucusta: () => Boolean(ucus) };
 }

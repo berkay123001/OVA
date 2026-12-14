@@ -33,31 +33,31 @@ export function cizelgeKur(kok, { saatDegisti }) {
     let s = '';
     if (kacin.length) {
       const x0 = kacin[0] * sw, x1 = (kacin.at(-1) + 1) * sw;
-      s += `<rect x="${x0}" y="0" width="${x1 - x0}" height="${grafikH}" fill="rgba(248,113,113,0.08)" rx="4"/>`;
-      s += `<text x="${(x0 + x1) / 2}" y="10" fill="#f8a5a5" font-size="10" text-anchor="middle">açık hava işine uygun değil</text>`;
+      s += `<rect x="${x0}" y="0" width="${x1 - x0}" height="${grafikH}" fill="rgba(200,69,46,0.07)" rx="4"/>`;
+      s += `<text x="${(x0 + x1) / 2}" y="10" style="fill:var(--ertele)" font-size="10" text-anchor="middle">açık hava işine uygun değil</text>`;
     }
     for (const p of prof) {
       const ust = p.pm10_ort > v.esik;
       const sec = p.saat === d.saat;
       s += `<rect x="${p.saat * sw + sw * 0.18}" y="${y(p.pm10_ort)}" width="${sw * 0.64}" height="${grafikH - y(p.pm10_ort)}" rx="2.5"
-        fill="${ust ? '#fb923c' : '#60c6f2'}" opacity="${sec ? 1 : 0.5}"/>`;
+        fill="${ust ? '#c98a24' : '#8a9894'}" opacity="${sec ? 1 : 0.5}"/>`;
     }
-    s += `<line x1="0" x2="${W}" y1="${y(v.esik)}" y2="${y(v.esik)}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 4"/>`;
-    s += `<text x="${W - 2}" y="${y(v.esik) - 4}" fill="#a3afbb" font-size="10" text-anchor="end">sınır ${sayi(v.esik)}</text>`;
+    s += `<line x1="0" x2="${W}" y1="${y(v.esik)}" y2="${y(v.esik)}" style="stroke:var(--soluk)" stroke-dasharray="3 4"/>`;
+    s += `<text x="${W - 2}" y="${y(v.esik) - 4}" style="fill:var(--soluk)" font-size="10" text-anchor="end">sınır ${sayi(v.esik)}</text>`;
     /* seçili güne planlı işlerin saat blokları */
     v.isler.forEach((is, i) => {
       if (is.gun !== d.gun) return;
       const de = v.degerler[i], secili = d.seciliIs === is.no;
       const x = is.saat * sw + 1, w = is.sure * sw - 2;
       s += `<rect x="${x}" y="${grafikH + 2}" width="${w}" height="${BLOK_Y - 4}" rx="4" fill="${durumRengi(de.durum)}" opacity="${secili ? 1 : 0.55}"/>`;
-      s += `<text x="${x + 5}" y="${grafikH + BLOK_Y - 4.5}" fill="#0d131a" font-size="8.5" font-weight="700">${is.no}</text>`;
+      s += `<text x="${x + 5}" y="${grafikH + BLOK_Y - 4.5}" fill="#fff" font-size="8.5" font-weight="700">${is.no}</text>`;
     });
     for (let h = 0; h < 24; h += ETIKET_ARALIGI) {
-      s += `<text x="${h * sw + sw / 2}" y="${H - 2}" fill="#6f7c89" font-size="10" text-anchor="middle">${saatYaz(h)}</text>`;
+      s += `<text x="${h * sw + sw / 2}" y="${H - 2}" style="fill:var(--silik)" font-size="10" text-anchor="middle">${saatYaz(h)}</text>`;
     }
     const cx = d.saat * sw + sw / 2;
-    s += `<line x1="${cx}" x2="${cx}" y1="0" y2="${grafikH + BLOK_Y}" stroke="#e8edf2" stroke-width="1.5"/>`;
-    s += `<circle cx="${cx}" cy="${y(profilDegeri(v.gunIci, d.saat))}" r="4" fill="#e8edf2"/>`;
+    s += `<line x1="${cx}" x2="${cx}" y1="0" y2="${grafikH + BLOK_Y}" style="stroke:var(--yazi)" stroke-width="1.5"/>`;
+    s += `<circle cx="${cx}" cy="${y(profilDegeri(v.gunIci, d.saat))}" r="4" style="fill:var(--yazi)"/>`;
     svg.innerHTML = s;
 
     const deger = profilDegeri(v.gunIci, d.saat);
