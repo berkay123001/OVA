@@ -14,7 +14,7 @@
 | Aktif faylar, kayma hızı | GEM Global Active Faults | Fay adı yok. "KAF olası" etiketi bizim çıkarımımız (sağ yanal ve ≥10 mm/yıl) |
 | Arazi yüksekliği | AWS Terrarium (SRTM tabanlı) | |
 | Saatlik PM2.5/PM10/NO2/SO2, sıcaklık, karışım katmanı, rüzgâr | Open-Meteo (CAMS + tarihsel tahmin) | **Model** verisi, ~11 km. Ölçüm değil |
-| 92 gün DSÖ aşımı, kış/yaz 2,3×, inversiyonlu gün +%40, akşam SO2 zirvesi | Yukarıdaki Open-Meteo verisinden **bizim hesabımız** | Yöntem tekrarlanabilir (`scripts/veri_indir.py`), ama "model verisine göre" denmeli |
+| ~~92 gün DSÖ aşımı~~, kış/yaz 2,3×, inversiyonlu gün +%40, akşam SO2 zirvesi | Yukarıdaki Open-Meteo verisinden **bizim hesabımız** | **Düzey olarak kullanılamaz:** model, istasyon ölçümünün 2–5 katı altında kalıyor (bkz. 06). Rakam için istasyon verisi (`veri/`, Berkay) kullanılmalı |
 
 ## ❌ Dayanaksız: kaldırılmalı ya da kaynaklı olanla değiştirilmeli
 
